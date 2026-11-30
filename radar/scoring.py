@@ -238,7 +238,8 @@ def crowd_points(n_new: int | None) -> tuple[int, str | None]:
 _ELECTION = re.compile(
     r"\bwin\b.*\b(election|primary|runoff|race|by-election|popular vote)\b"
     r"|\b(election|electoral|mayoral|presidential|gubernatorial|senate|parliamentary)\b.*\b(margin|winner|seats?)\b"
-    r"|\bmargin of victory\b|\bwin (the )?(most )?seats\b|\bbalance of power\b", re.I)
+    r"|\bmargin of victory\b|\bwin (the )?(most )?seats\b|\bbalance of power\b"
+    r"|\bnext (prime minister|PM|chancellor)\b", re.I)  # chef de gouvernement : vote puis coalition, négociée en public
 _NOT_ELECTION = re.compile(r"\b(nominee|nomination|endorse|drop out|withdraw|run for|announce|candidacy)\b", re.I)
 
 

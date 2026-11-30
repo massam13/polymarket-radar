@@ -157,6 +157,13 @@ class TestSujets(unittest.TestCase):
         self.assertIn("effondrée juste avant", why)
         self.assertEqual(runup_points(price_context([(0, 0.095), (86400, 0.075)], 86400 + 60, paid=0.10))[0], 5)  # initié qui pousse la cote
 
+    def test_election_premier_ministre(self):
+        from radar.scoring import is_election
+        self.assertTrue(is_election("Will Benjamin Netanyahu be the next Prime Minister of Israel?"))
+        self.assertTrue(is_election("Will Friedrich Merz be the next Chancellor of Germany?"))
+        self.assertFalse(is_election("Will Kevin Warsh be the next Fed chair?"))
+        self.assertFalse(is_election("Netanyahu out as Prime Minister by December 31?"))
+
     def test_pari_contre_le_depouillement(self):
         # 28/11/26 : « No » sur Lee Shu-chuan à 3,7 % pendant le dépouillement (67,5 % au dernier relevé) — était à 90
         from radar.scoring import BuyGroup, price_context, score_bet
