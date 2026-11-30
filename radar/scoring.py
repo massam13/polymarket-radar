@@ -175,18 +175,36 @@ def theme_burst(g: BuyGroup, groups: list[BuyGroup], theme_of: dict[str, int]) -
     return max(total, g.cash)
 
 
-def price_context(history: list[tuple[int, float]], first_ts: int, hours: float | None = None) -> dict | None:
-    """Cote de l'issue juste avant le 1er achat, et `hours` plus tôt."""
+def price_context(history: list[tuple[int, float]], first_ts: int, hours: float | None = None,
+                  paid: float | None = None) -> dict | None:
+    """Cote de l'issue juste avant le 1er achat, `hours` plus tôt, et prix payé (`paid`)."""
     hours = config.RUNUP_HOURS if hours is None else hours
     before = [p for t, p in history if t <= first_ts]
     if not before:
         return None
     ref = [p for t, p in history if t <= first_ts - hours * 3600]
-    return {"before": before[-1], "ref": ref[-1] if ref else None, "hours": hours}
+    return {"before": before[-1], "ref": ref[-1] if ref else None, "hours": hours, "paid": paid}
 
 
-def runup_points(ctx: dict | None) -> tuple[int, str | None]:
+def crash_points(ctx: dict | None, counting: bool = False) -> tuple[int | None, str | None]:
+    """Chute entre le dernier relevé horaire et le prix payé : l'issue vient de s'effondrer.
+    Pas de bonus « cote stable » ; malus seulement pendant un dépouillement (`counting`) : le pari va contre le comptage."""
+    if not ctx or ctx.get("paid") is None:
+        return None, None
+    before, paid = ctx["before"], ctx["paid"]
+    drop, ratio = before - paid, before / max(paid, 0.005)
+    if counting and drop >= config.CRASH_COUNT[0] and ratio >= config.CRASH_COUNT[1]:
+        return int(config.CRASH_COUNT_PTS), f"cote effondrée pendant le dépouillement ({before:.1%} → {paid:.1%})"
+    if drop >= config.CRASH[0] and ratio >= config.CRASH[1]:
+        return 0, f"cote effondrée juste avant le pari ({before:.1%} → {paid:.1%})"
+    return None, None
+
+
+def runup_points(ctx: dict | None, counting: bool = False) -> tuple[int, str | None]:
     """Un initié achète avant que la cote bouge. Si elle a déjà monté, le pari suit probablement une info publique."""
+    cp, cw = crash_points(ctx, counting)
+    if cw:
+        return cp, cw
     if not ctx or ctx.get("ref") is None:
         return 0, None
     ref, before = ctx["ref"], ctx["before"]
@@ -230,19 +248,25 @@ def is_election(title: str, slug: str = "") -> bool:
     return bool(_ELECTION.search(text)) and not _NOT_ELECTION.search(title)
 
 
+def election_final_hours(g: "BuyGroup", market: dict | None) -> bool:
+    """Marché « qui gagne l'élection » dans ses dernières heures (soir du vote, dépouillement)."""
+    if not is_election(g.title, g.event_slug or g.slug):
+        return False
+    end = (market or {}).get("endDate") or (market or {}).get("end_date")
+    if not end:
+        return False
+    from datetime import datetime
+    try:
+        end_ts = datetime.fromisoformat(str(end).replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        return False
+    return end_ts - g.last_ts < config.ELECTION_LAST_HOURS * 3600
+
+
 def election_points(g: "BuyGroup", market: dict | None) -> int:
     """Malus « élection », sauf à l'approche de la fin du marché (soir du vote : le dépouillement est connu de quelques-uns)."""
-    if not config.ELECTION_PTS or not is_election(g.title, g.event_slug or g.slug):
+    if not config.ELECTION_PTS or not is_election(g.title, g.event_slug or g.slug) or election_final_hours(g, market):
         return 0
-    end = (market or {}).get("endDate") or (market or {}).get("end_date")
-    if end:
-        from datetime import datetime
-        try:
-            end_ts = datetime.fromisoformat(str(end).replace("Z", "+00:00")).timestamp()
-            if end_ts - g.last_ts < config.ELECTION_LAST_HOURS * 3600:
-                return 0
-        except ValueError:
-            pass
     return int(config.ELECTION_PTS)
 
 
@@ -314,8 +338,8 @@ def score_parts(g: BuyGroup, wallet: dict, market: dict | None, theme_cash: floa
         "un seul ordre" if g.fills == 1 else f"{g.fills} ordres" if g.fills < 3 else f"{g.fills} ordres successifs")
 
     if context:
-        rp, rw = runup_points(context.get("price"))
-        if context.get("price") and context["price"].get("ref") is not None:
+        rp, rw = runup_points(context.get("price"), election_final_hours(g, market))
+        if context.get("price") and (context["price"].get("ref") is not None or rw):
             add("cote d'avant", rp, int(config.STABLE_PTS), rw, rw or "cote en légère hausse avant le pari")
         else:
             add("cote d'avant", 0, int(config.STABLE_PTS), None, "historique de cote indisponible")

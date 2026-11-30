@@ -144,6 +144,31 @@ class TestSujets(unittest.TestCase):
         self.assertEqual(runup_points(price_context([(0, 0.06), (86400, 0.062)], 86400 + 60))[0], 5)
         self.assertEqual(runup_points(price_context([(86400, 0.06)], 86400 + 60))[0], 0)  # pas d'historique 24 h
 
+    def test_cote_effondree_juste_avant(self):
+        from radar.scoring import price_context, runup_points
+        h = [(0, 0.625), (86400, 0.68)]  # Su Chiao-hui : 68 % au dernier relevé, achetée 3,8 % en plein dépouillement
+        pts, why = runup_points(price_context(h, 86400 + 1800, paid=0.038), counting=True)
+        self.assertEqual(pts, -40)
+        self.assertIn("dépouillement", why)
+        self.assertEqual(runup_points(price_context([(86400, 0.68)], 86400 + 60, paid=0.038), counting=True)[0], -40)
+        # hors dépouillement (grâce de Jim Biden, 22,5 % → 6,6 %) : pas de malus, mais pas de bonus « stable » non plus
+        pts, why = runup_points(price_context([(0, 0.20), (86400, 0.225)], 86400 + 60, paid=0.066))
+        self.assertEqual(pts, 0)
+        self.assertIn("effondrée juste avant", why)
+        self.assertEqual(runup_points(price_context([(0, 0.095), (86400, 0.075)], 86400 + 60, paid=0.10))[0], 5)  # initié qui pousse la cote
+
+    def test_pari_contre_le_depouillement(self):
+        # 28/11/26 : « No » sur Lee Shu-chuan à 3,7 % pendant le dépouillement (67,5 % au dernier relevé) — était à 90
+        from radar.scoring import BuyGroup, price_context, score_bet
+        g = BuyGroup("0xw", "0xc", "No", 1, "Will Lee Shu-chuan win the next New Taipei Mayor election?", "s",
+                     "new-taipei-mayor-election-winner", "", cash=1503, shares=40605, fills=7, first_ts=86400 + 1860, last_ts=86400 + 1860)
+        market = {"endDate": "1970-01-02T12:00:00Z", "volume24hr": 1_000_000}
+        wallet = {"age_days": 0.6, "markets_traded": 12, "volume_by_market": {"0xc": 12428}}
+        ctx = {"price": price_context([(0, 0.61), (86400, 0.675)], g.first_ts, paid=g.avg_price)}
+        self.assertLess(score_bet(g, wallet, market, theme_cash=12428, context=ctx)[0], 60)
+        far = dict(market, endDate="1970-03-01T00:00:00Z")  # même chute loin du vote : pas de malus dépouillement
+        self.assertGreaterEqual(score_bet(g, wallet, far, theme_cash=12428, context=ctx)[0], 60)
+
     def test_autres_comptes_sur_la_meme_issue(self):
         from radar.scoring import crowd_points, crowd_wallets
         [g] = group_buys([trade(size=20_000, price=0.1)])

@@ -124,7 +124,7 @@ def bet_context(g, market: dict | None, profiles: dict, now: int) -> dict:
         token = g.token_id or pm.outcome_token(market, g.outcome_index)
         if token:
             hist = pm.price_history(token, g.first_ts - int((config.RUNUP_HOURS + 1) * 3600), g.first_ts + 60)
-            ctx["price"] = price_context(hist, g.first_ts)
+            ctx["price"] = price_context(hist, g.first_ts, paid=g.avg_price)
     except Exception as e:
         print(f"::warning title=Cote KO::{type(e).__name__}: {e}"[:300])
     try:

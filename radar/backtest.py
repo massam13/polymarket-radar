@@ -135,7 +135,7 @@ def replay_context(g, scan: int, tapes: dict, price_cache: dict, seen_cache: dic
                 price_cache[k] = pm.price_history(g.token_id, g.first_ts - int((config.RUNUP_HOURS + 1) * 3600), g.first_ts + 60)
             except Exception:
                 price_cache[k] = []
-        ctx["price"] = price_context(price_cache[k], g.first_ts)
+        ctx["price"] = price_context(price_cache[k], g.first_ts, paid=g.avg_price)
     if crowd:
         tape = tapes.setdefault(g.condition_id, MarketTape(g.condition_id))
         trades = tape.window(g.last_ts - int(config.CROWD_HOURS * 3600), scan)
@@ -223,7 +223,8 @@ def replay_scans(wallet: str, acts: list[dict], crowd: bool = True, tapes: dict 
             if alert:
                 seen[g.key] = g.cash
             rows.append({"scan": scan, "title": g.title, "cash": g.cash, "price": g.avg_price, "score": score,
-                         "alert": alert, "why": why, "age": state["age_days"], "n_markets": len(vol), "ctx": ctx})
+                         "alert": alert, "why": why, "age": state["age_days"], "n_markets": len(vol), "ctx": ctx,
+                         "cid": g.condition_id, "outcome": g.outcome, "outcome_index": g.outcome_index})
     return rows, info
 
 

@@ -43,6 +43,11 @@ RUNUP_HOURS = _num("RUNUP_HOURS", 24)
 RUNUP_STRONG = (0.05, 1.5, -15)    # +5 pts et x1,5 en 24 h avant le 1er achat : -15
 RUNUP_MILD = (0.03, 1.25, -7)      # +3 pts et x1,25 : -7
 STABLE_PTS = _num("STABLE_PTS", 5)  # cote stable avant le pari : +5
+# La cote est relevée toutes les heures : on compare aussi le dernier relevé au prix payé, pour voir une chute de la dernière heure
+CRASH = (0.05, 1.5)                # -5 pts et divisée par 1,5 : pas de bonus « cote stable »
+CRASH_COUNT = (0.10, 2.0)          # élection, dernières 24 h : -10 pts et divisée par 2 = le dépouillement va contre l'issue…
+CRASH_COUNT_PTS = _num("CRASH_COUNT_PTS", -40)  # …et le pari parie contre le comptage : -40
+# Hors élections, pas de malus : des initiés achètent aussi une issue qui vient de chuter avant l'échéance (grâce de Jim Biden)
 
 # --- Élections : le résultat n'est connu de personne avant le vote, un « initié » au sens strict est peu probable ---
 ELECTION_PTS = _num("ELECTION_PTS", -10)           # malus sur les marchés « qui gagne l'élection »…
