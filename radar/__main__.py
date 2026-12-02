@@ -35,7 +35,16 @@ def save_seen(seen: dict, now: int) -> None:
     SEEN_FILE.write_text(json.dumps(keep, indent=1, sort_keys=True) + "\n")
 
 
-def bet_message(g, score, why, market, now: int | None = None, context: dict | None = None) -> str:
+def watched_line(wallet: str, watchlist: dict | None = None) -> str | None:
+    """Ligne « compte surveillé » si le compte est dans watchlist.json, sinon None."""
+    info = (watch.load() if watchlist is None else watchlist).get((wallet or "").lower())
+    if info is None:
+        return None
+    return f"👁 Compte surveillé : {info.get('name') or wallet[:10]}" + (f" ({info['note']})" if info.get("note") else "")
+
+
+def bet_message(g, score, why, market, now: int | None = None, context: dict | None = None,
+                watchlist: dict | None = None) -> str:
     gain = g.payout - g.cash
     who = g.pseudonym or g.wallet[:10]
     window = hhmm(g.first_ts) if g.fills == 1 else f"{hhmm(g.first_ts)} → {hhmm(g.last_ts)}"
@@ -49,6 +58,9 @@ def bet_message(g, score, why, market, now: int | None = None, context: dict | N
         f"Compte : {who} · {g.fills} ordre(s) · {window}",
         "Pourquoi : " + ", ".join(why),
     ]
+    watched = watched_line(g.wallet, watchlist)
+    if watched:
+        lines.insert(0, watched)
     pc = (context or {}).get("price")
     if pc:
         lines.append(f"Cote de l'issue : {pc['ref']:.1%} 24 h avant → {pc['before']:.1%} juste avant le pari"
@@ -65,7 +77,7 @@ def bet_message(g, score, why, market, now: int | None = None, context: dict | N
     return "\n".join(lines)
 
 
-def move_message(m, d1h, outcome, drivers=None, top_profile=None) -> str:
+def move_message(m, d1h, outcome, drivers=None, top_profile=None, watchlist: dict | None = None) -> str:
     v24 = float(m.get("volume24hr") or 0)
     ev = (m.get("events") or [{}])[0].get("slug") or m.get("slug", "")
     lines = [
@@ -81,6 +93,9 @@ def move_message(m, d1h, outcome, drivers=None, top_profile=None) -> str:
         if top_profile and top_profile.get("markets_traded") is not None and not top_profile.get("busy"):
             top += f", {top_profile['markets_traded']} marché(s) tradé(s)"
         lines.append(top)
+        watched = watched_line(drivers.get("top_wallet"), watchlist)
+        if watched:
+            lines.insert(0, watched)
         if drivers["top_share"] >= 0.5:
             lines.append("⚠️ Un seul compte fait l'essentiel du mouvement")
             lines.append(f"https://polymarket.com/profile/{drivers['top_wallet']}")

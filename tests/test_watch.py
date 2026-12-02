@@ -26,5 +26,20 @@ class TestComptesSurveilles(unittest.TestCase):
         self.assertEqual([m["side"] for m in moves], ["SELL"])
 
 
+class TestBandeauSurveille(unittest.TestCase):
+    def test_alerte_d_un_compte_surveille(self):
+        from types import SimpleNamespace
+        from radar.__main__ import bet_message, move_message
+        wl = {W: {"name": "blubb22", "note": "NVIDIA"}}
+        g = SimpleNamespace(payout=10000, cash=1000, pseudonym="blubb22", wallet=W.upper().replace("0X", "0x"), fills=1,
+                            first_ts=1000, last_ts=1000, title="T?", outcome="Yes", shares=10000, avg_price=0.1,
+                            event_slug="e", slug="s", tx=[])
+        text = bet_message(g, 70, ["x"], {}, watchlist=wl)
+        self.assertTrue(text.startswith("👁 Compte surveillé : blubb22 (NVIDIA)\n🚨 Pari suspect"))
+        self.assertNotIn("👁", bet_message(g, 70, ["x"], {}, watchlist={}))
+        drivers = {"wallets": 3, "total": 9000, "top_name": "blubb22", "top_share": 0.6, "top_cash": 5400, "top_wallet": W}
+        self.assertTrue(move_message({"question": "Q?"}, -0.2, "Yes", drivers, watchlist=wl).startswith("👁 Compte surveillé"))
+
+
 if __name__ == "__main__":
     unittest.main()
