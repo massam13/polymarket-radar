@@ -1071,6 +1071,10 @@
   "cash": 1271.865,
   "ts": 1795969853
  },
+ "log:bet:0x8ac5587343a63a2b0df2ba8e70489bbaeb85c897:0x3d94f9a8f744b91b454d0ab910f4e9b3b47842e066cc023747515601e20ecb9e:1": {
+  "cash": 9245.384099813304,
+  "ts": 1796206535
+ },
  "log:bet:0x8c3fe43e4a339f96c87a0aaaacefaefef4f85ceb:0xbfcfea1aee77b3fac2d0d4a3d8cb2cbceb9d5a5b37f04a49a757e94879fb4a58:0": {
   "cash": 1199.9999996139315,
   "ts": 1795701669
@@ -1684,6 +1688,6 @@
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796205663
+  "ts": 1796206535
  }
 }
