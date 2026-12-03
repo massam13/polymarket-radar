@@ -89,3 +89,5 @@
 {"kind": "trap", "key": "trapmsg:0xb2a6d12542220f719d29a7074d135e61e05848666fc445f3479877db2b6ceb15:high", "html": true, "sent_to": ["telegram"], "ts": 1796320966}
 {"kind": "trap", "key": "trapmsg:0xd08aae5eb13b4f8b88c338528c25081f4e86212ca3a190377ba283e4dd229c3b:high", "html": true, "sent_to": ["telegram"], "ts": 1796320966}
 {"kind": "trap", "key": "trapmsg:0xeac0fe4d83534330921e4200446a71e0a86d154a18d4f559bccdedf367eed599:high", "html": true, "sent_to": ["telegram"], "ts": 1796320966}
+{"kind": "trap", "key": "trapmsg:0x30c202d5c6e83306728a9f92494c11abf0da6445a1a0ae0b16bdcc766b4cc8f4:high", "html": true, "sent_to": ["telegram"], "ts": 1796321734}
+{"kind": "trap", "key": "trapmsg:0xbd8dc7a0a900f609d319963c1246b568fa747bba45ed2e35bba1d59cce037243:high", "html": true, "sent_to": ["telegram"], "ts": 1796321734}

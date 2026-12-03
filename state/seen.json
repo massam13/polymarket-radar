@@ -1874,6 +1874,12 @@
   "rule": "This market will resolve to \"Yes\" if the entity specified in the title is publicly confirmed as having made a finding that was a subject of the briefing described below, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
   "ts": 1796311850
  },
+ "trap:0x017f1626f9c4bc5c1be3eae55e5e688d12000000000000000000000000000000": {
+  "created": 1796321567,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if the SM2 curve is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796321734
+ },
  "trap:0x01803a3bd7b1bb2ece48c4b8bf1b667310000000000000000000000000000000": {
   "created": 1796311504,
   "high": false,
@@ -1909,6 +1915,12 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
   "ts": 1796305536
+ },
+ "trap:0x0192fe16490c60fbc29b594c362dbf65b3000000000000000000000000000000": {
+  "created": 1796321568,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if the SM2 curve is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796321734
  },
  "trap:0x019cf0b7901bc707df43766172b2ff0973000000000000000000000000000000": {
   "created": 1796311490,
@@ -1951,6 +1963,12 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if BN254 is broken between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796320966
+ },
+ "trap:0x01abc43b43bff3cad9241e9c6c36b7b97d000000000000000000000000000000": {
+  "created": 1796321566,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if the SM2 curve is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796321734
  },
  "trap:0x01ac97949dcf6d8f2f3d72f8121f2cde7e000000000000000000000000000000": {
   "created": 1796305190,
@@ -2236,9 +2254,9 @@
  },
  "trap:0x30c202d5c6e83306728a9f92494c11abf0da6445a1a0ae0b16bdcc766b4cc8f4": {
   "created": 1796319493,
-  "high": false,
+  "high": true,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Coinbase Global, Inc.",
-  "ts": 1796319937
+  "ts": 1796321734
  },
  "trap:0x320cd25b87045849e88f2c86488f76f432ece5c19c589b212b291e490f64f5ab": {
   "created": 1796319782,
@@ -2572,9 +2590,9 @@
  },
  "trap:0xbd8dc7a0a900f609d319963c1246b568fa747bba45ed2e35bba1d59cce037243": {
   "created": 1796319493,
-  "high": false,
+  "high": true,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Palantir Technologies Inc.",
-  "ts": 1796319937
+  "ts": 1796321734
  },
  "trap:0xc1b34a423191121c2bb3a6a391e493a2cfcdac3bedd11f78524e3efea17e6279": {
   "created": 1796319565,
@@ -2760,6 +2778,10 @@
   "cash": 0,
   "ts": 1796320966
  },
+ "trapmsg:0x30c202d5c6e83306728a9f92494c11abf0da6445a1a0ae0b16bdcc766b4cc8f4:high": {
+  "cash": 0,
+  "ts": 1796321734
+ },
  "trapmsg:0x54e162bd18852dd9bf0b9d95b02b1a6d8c49fea491993dd1d1024f964e5116ad:high": {
   "cash": 0,
   "ts": 1796320966
@@ -2784,6 +2806,10 @@
   "cash": 0,
   "ts": 1796319937
  },
+ "trapmsg:0xbd8dc7a0a900f609d319963c1246b568fa747bba45ed2e35bba1d59cce037243:high": {
+  "cash": 0,
+  "ts": 1796321734
+ },
  "trapmsg:0xd08aae5eb13b4f8b88c338528c25081f4e86212ca3a190377ba283e4dd229c3b:high": {
   "cash": 0,
   "ts": 1796320966
@@ -2801,14 +2827,14 @@
   "ts": 1796319937
  },
  "traps:last": {
-  "ts": 1796320966
+  "ts": 1796321734
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796320966
+  "ts": 1796321734
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796320966
+  "ts": 1796321734
  }
 }
