@@ -811,10 +811,6 @@
   "cash": 4943.769998500535,
   "ts": 1795817734
  },
- "log:bet:0x74471a007ddcc488f6d57b5e86dfb35a8d48a16d:0x56165f5c4392da9f013c5e728cf0eec8c13d41855e0d9d4300680c0a4d480291:0": {
-  "cash": 3781.4940000000006,
-  "ts": 1795723261
- },
  "log:bet:0x74471a007ddcc488f6d57b5e86dfb35a8d48a16d:0x8a5c0b5fc339f2dbaf584def66bcf8bff94d91f0250562e452782fed3d18f821:0": {
   "cash": 1389.2630915452069,
   "ts": 1796238938
@@ -1294,10 +1290,6 @@
  "log:bet:0xbf757eb7d01a681a7305ec584c91c8dad98eb0cf:0x22fa2afb1cbaf3a8dbb1c58c3959fc8d1bb9ff199c33c34a2021492e4f4c5990:1": {
   "cash": 1499.9999994788989,
   "ts": 1796140865
- },
- "log:bet:0xc0df71cee3d45ebfb6d187bd31c3d7316a758dad:0x74dba1ce1ae9dd535414e85f2d9ab5ea32c0fb1acc9b7130b67e6d91217e24e1:0": {
-  "cash": 1400.7091700108222,
-  "ts": 1795723261
  },
  "log:bet:0xc3daa1bb9ce85866fb1a7c3a5d02816798e641fe:0xa5f8a44504de30fa36fff2406b2b27b3d15476ed50448e4fc3ead4861d8a5e3e:0": {
   "cash": 8999.999997441631,
@@ -1910,17 +1902,35 @@
   "rule": "This market will resolve to \"Yes\" if the entity specified in the title is publicly confirmed as having made a finding that was a subject of the briefing described below, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
   "ts": 1796311850
  },
+ "trap:0x017e9b8df6b7f765cb593d7b8ef1dde246000000000000000000000000000000": {
+  "created": 1796328135,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if ChaCha20 is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796328948
+ },
  "trap:0x017f1626f9c4bc5c1be3eae55e5e688d12000000000000000000000000000000": {
   "created": 1796321567,
   "high": false,
   "rule": "This market will resolve to \"Yes\" if the SM2 curve is broken between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796321734
  },
+ "trap:0x0180202bf1f92cfa9dc88c6e4300dfe199000000000000000000000000000000": {
+  "created": 1796328145,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if HQC is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796328948
+ },
  "trap:0x01803a3bd7b1bb2ece48c4b8bf1b667310000000000000000000000000000000": {
   "created": 1796311504,
   "high": false,
   "rule": "This market will resolve to \"Yes\" if it is publicly confirmed that the briefing described below concerned the type of finding specified in the title, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
   "ts": 1796311850
+ },
+ "trap:0x018392a15fa4d7e5475ce8b5e76ea41a73000000000000000000000000000000": {
+  "created": 1796328143,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if ML-KEM is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796328948
  },
  "trap:0x0184917ea2a9fbbf8bb751686efe718308000000000000000000000000000000": {
   "created": 1796320864,
@@ -1957,6 +1967,18 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if the SM2 curve is broken between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796321734
+ },
+ "trap:0x019512bca7fbac30559fed6de000b1ca57000000000000000000000000000000": {
+  "created": 1796328146,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if HQC is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796328948
+ },
+ "trap:0x01977cc1fb4314ebca291a45fc09293388000000000000000000000000000000": {
+  "created": 1796328141,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if ML-KEM is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796328948
  },
  "trap:0x019cf0b7901bc707df43766172b2ff0973000000000000000000000000000000": {
   "created": 1796311490,
@@ -2096,6 +2118,12 @@
   "rule": "This market will resolve to \"Yes\" if secp256k1 is broken between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796320966
  },
+ "trap:0x01cf925a2c1416e341a03c5a8ec7b440e0000000000000000000000000000000": {
+  "created": 1796328146,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if HQC is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796328948
+ },
  "trap:0x01cfb7b2a8a8e8b513903a18922c7d72a4000000000000000000000000000000": {
   "created": 1796320403,
   "high": false,
@@ -2113,6 +2141,12 @@
   "high": false,
   "rule": "org) between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796309141
+ },
+ "trap:0x01dba82e2e583b7ed33c61fd0996f49af0000000000000000000000000000000": {
+  "created": 1796328134,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if ChaCha20 is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796328948
  },
  "trap:0x01deccc5ebe2df4edac3f77c11bdbb0a73000000000000000000000000000000": {
   "created": 1796320852,
@@ -2144,6 +2178,12 @@
   "rule": "org) between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796309141
  },
+ "trap:0x01ef2c3cc8c46b3c87ce5d9be3f4fd67ba000000000000000000000000000000": {
+  "created": 1796328142,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if ML-KEM is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796328948
+ },
  "trap:0x01f1faab1721d5a8229cb0f7326ac2e1bf000000000000000000000000000000": {
   "created": 1796309602,
   "high": false,
@@ -2155,6 +2195,12 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if Curve448 is broken between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796320966
+ },
+ "trap:0x01f4232fcd167f3ca73269d2a9ff6a52f3000000000000000000000000000000": {
+  "created": 1796328136,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if ChaCha20 is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796328948
  },
  "trap:0x01fa2228eadd8604ba8544356b3d3813ad000000000000000000000000000000": {
   "created": 1796308987,
@@ -2909,14 +2955,14 @@
   "ts": 1796319937
  },
  "traps:last": {
-  "ts": 1796328060
+  "ts": 1796328948
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796328060
+  "ts": 1796328948
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796328060
+  "ts": 1796328948
  }
 }
