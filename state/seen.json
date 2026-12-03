@@ -587,6 +587,10 @@
   "cash": 2711.321599537888,
   "ts": 1795855533
  },
+ "log:bet:0x55b4af6a1cff148a307cad8ad098206a028e80ea:0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8:1": {
+  "cash": 1623.7898599741811,
+  "ts": 1796331663
+ },
  "log:bet:0x5652090d21c85a9d1ca5b6a41fe07f3099fb00c9:0x719da011baed5f543e28d07c9ce08dc8d0ea946b64f9a4609176b1c969bd4a45:0": {
   "cash": 1278.3375,
   "ts": 1796107535
@@ -706,10 +710,6 @@
  "log:bet:0x60a92c8620846d81f5ea17b0564e0d4b7c545a71:0xa61a94b6744681fc76126a1da4b3027efebc60f3bcc18e5d4757b059e7b19ac3:0": {
   "cash": 2200.000000014131,
   "ts": 1796088647
- },
- "log:bet:0x60a92c8620846d81f5ea17b0564e0d4b7c545a71:0xa6edf46aad3023c3b440208d9760c4f253510c89cb63ed5a033570ddb7f663d7:1": {
-  "cash": 7029.999999088418,
-  "ts": 1795726860
  },
  "log:bet:0x60a92c8620846d81f5ea17b0564e0d4b7c545a71:0xb89e20d814ec0536b1d0711fa7f6fcbe491fcf8a249db1a630d526495ec3bf9a:1": {
   "cash": 6043.977600973905,
@@ -1656,13 +1656,19 @@
   "ts": 1796061664
  },
  "report:hourly": {
-  "ts": 1796328060
+  "ts": 1796331663
  },
  "trap:0x010147a0f34c1ea2fa5859978cdffe7f37000000000000000000000000000000": {
   "created": 1796311503,
   "high": false,
   "rule": "This market will resolve to \"Yes\" if it is publicly confirmed that the briefing described below concerned the type of finding specified in the title, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
   "ts": 1796311850
+ },
+ "trap:0x0105afc20ac5ef7058c233bacd955248de000000000000000000000000000000": {
+  "created": 1796331250,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
+  "ts": 1796331663
  },
  "trap:0x0105e6fcba932ebd4154950369719d4db1000000000000000000000000000000": {
   "created": 1796320828,
@@ -1675,6 +1681,12 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if secp256k1 is broken between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796320966
+ },
+ "trap:0x010b053fb5cef5590311b3d444ab3a36ca000000000000000000000000000000": {
+  "created": 1796331248,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
+  "ts": 1796331663
  },
  "trap:0x010de3c963a71077a3f4ade04e0b8fa3e4000000000000000000000000000000": {
   "created": 1796305183,
@@ -1712,6 +1724,12 @@
   "rule": "This market will resolve to \"Yes\" if the entity specified in the title is publicly confirmed as having made a finding that was a subject of the briefing described below, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
   "ts": 1796311850
  },
+ "trap:0x011d83e2393a0cdd955066ddd913deec8d000000000000000000000000000000": {
+  "created": 1796331246,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
+  "ts": 1796331663
+ },
  "trap:0x011f2aa6b607358d7b81d7d19add7cc516000000000000000000000000000000": {
   "created": 1796320821,
   "high": false,
@@ -1736,6 +1754,12 @@
   "rule": "This market will resolve to \"Yes\" if Curve448 is broken between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796320966
  },
+ "trap:0x0127f1aea6a7fbdddbd2baf1aa6713aadf000000000000000000000000000000": {
+  "created": 1796331253,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
+  "ts": 1796331663
+ },
  "trap:0x013044e954f5bcbdd47220e11664cd7f4d000000000000000000000000000000": {
   "created": 1796311491,
   "high": false,
@@ -1759,6 +1783,12 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
   "ts": 1796305536
+ },
+ "trap:0x01385dde06f89330d5beea828cdef58125000000000000000000000000000000": {
+  "created": 1796331252,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
+  "ts": 1796331663
  },
  "trap:0x0139eb0d60ef9bcdcc580db21d834fd2b5000000000000000000000000000000": {
   "created": 1796320584,
@@ -1795,6 +1825,18 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if AES is broken between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796324463
+ },
+ "trap:0x014a1d5ce3d5ec6e0d16baf8e898b51730000000000000000000000000000000": {
+  "created": 1796331255,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
+  "ts": 1796331663
+ },
+ "trap:0x014afe9e6b4ed3e65bd105f8b3db569132000000000000000000000000000000": {
+  "created": 1796331255,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
+  "ts": 1796331663
  },
  "trap:0x014ca9be54b0e91a9057ef95ef2dc05918000000000000000000000000000000": {
   "created": 1796320801,
@@ -1868,6 +1910,24 @@
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
   "ts": 1796305536
  },
+ "trap:0x016d45bc5539ea7e5edfccff671434c70e000000000000000000000000000000": {
+  "created": 1796331250,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
+  "ts": 1796331663
+ },
+ "trap:0x016e61a87f6ebed83f6b41ce3f2b4f5a40000000000000000000000000000000": {
+  "created": 1796331252,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
+  "ts": 1796331663
+ },
+ "trap:0x0172b2b362e8ac7f4a4dc68ab7fb52d0e9000000000000000000000000000000": {
+  "created": 1796331249,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
+  "ts": 1796331663
+ },
  "trap:0x01750327bc846fad7504d19f4a23b7e761000000000000000000000000000000": {
   "created": 1796313061,
   "high": false,
@@ -1940,6 +2000,12 @@
   "rule": "This market will resolve to \"Yes\" if ML-KEM is broken between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796328948
  },
+ "trap:0x018488d8d5cef0b343127513c1cabeb34a000000000000000000000000000000": {
+  "created": 1796331249,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
+  "ts": 1796331663
+ },
  "trap:0x0184917ea2a9fbbf8bb751686efe718308000000000000000000000000000000": {
   "created": 1796320864,
   "high": false,
@@ -1970,11 +2036,23 @@
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
   "ts": 1796305536
  },
+ "trap:0x0192e347f1af6d283382d0e8c20f6c0c7d000000000000000000000000000000": {
+  "created": 1796331254,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
+  "ts": 1796331663
+ },
  "trap:0x0192fe16490c60fbc29b594c362dbf65b3000000000000000000000000000000": {
   "created": 1796321568,
   "high": false,
   "rule": "This market will resolve to \"Yes\" if the SM2 curve is broken between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796321734
+ },
+ "trap:0x0193719f71b3b3a0440b7be2d634c51c39000000000000000000000000000000": {
+  "created": 1796331253,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
+  "ts": 1796331663
  },
  "trap:0x019512bca7fbac30559fed6de000b1ca57000000000000000000000000000000": {
   "created": 1796328146,
@@ -1987,6 +2065,12 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if ML-KEM is broken between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796328948
+ },
+ "trap:0x01989e2ae562fb23fb90a88f0831c5d7ed000000000000000000000000000000": {
+  "created": 1796331251,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
+  "ts": 1796331663
  },
  "trap:0x019cf0b7901bc707df43766172b2ff0973000000000000000000000000000000": {
   "created": 1796311490,
@@ -2368,9 +2452,9 @@
  },
  "trap:0x320cd25b87045849e88f2c86488f76f432ece5c19c589b212b291e490f64f5ab": {
   "created": 1796319782,
-  "high": false,
+  "high": true,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during a trading session of December 2026, any 1-minute candle for Silver (XAGUSD) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
+  "ts": 1796331663
  },
  "trap:0x337a2c60d2dcd536fa7954e5f0ec9062081e641a6ed798953810fa4b7cdade04": {
   "created": 1796319782,
@@ -2704,9 +2788,9 @@
  },
  "trap:0xc1b34a423191121c2bb3a6a391e493a2cfcdac3bedd11f78524e3efea17e6279": {
   "created": 1796319565,
-  "high": false,
+  "high": true,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during a trading session of the week of November 30 2026, any 1-minute candle for Silver (XAGUSD) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
+  "ts": 1796331663
  },
  "trap:0xc94ef8044de692e5d6127536203d0625a904642d028c5a686fd515962f335e78": {
   "created": 1796319566,
@@ -2902,6 +2986,10 @@
   "cash": 0,
   "ts": 1796321734
  },
+ "trapmsg:0x320cd25b87045849e88f2c86488f76f432ece5c19c589b212b291e490f64f5ab:high": {
+  "cash": 0,
+  "ts": 1796331663
+ },
  "trapmsg:0x39858a53f97b5b8e1002720a2c846be90b02e0c7310147473af5dc6933639211:high": {
   "cash": 0,
   "ts": 1796325334
@@ -2946,6 +3034,10 @@
   "cash": 0,
   "ts": 1796321734
  },
+ "trapmsg:0xc1b34a423191121c2bb3a6a391e493a2cfcdac3bedd11f78524e3efea17e6279:high": {
+  "cash": 0,
+  "ts": 1796331663
+ },
  "trapmsg:0xd08aae5eb13b4f8b88c338528c25081f4e86212ca3a190377ba283e4dd229c3b:high": {
   "cash": 0,
   "ts": 1796320966
@@ -2971,14 +3063,14 @@
   "ts": 1796319937
  },
  "traps:last": {
-  "ts": 1796330735
+  "ts": 1796331663
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796330735
+  "ts": 1796331663
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796330735
+  "ts": 1796331663
  }
 }
