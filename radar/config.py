@@ -18,6 +18,11 @@ MAX_TAG_LOOKUPS = int(_num("MAX_TAG_LOOKUPS", 400))  # thèmes d'événements r�
 MAKER_MIN_CASH = _num("MAKER_MIN_CASH", 25)       # ordres « maker » relus sur Polygon si un maker a pu miser ≥ 25 $
 MAKER_MAX_TX = int(_num("MAKER_MAX_TX", 3000))     # transactions relues au plus par scan (100 par requête, ~0,5 s)
 
+# --- Pièges de règlement (radar/traps.py) ---
+TRAPS_ENABLED = _num("TRAPS_ENABLED", 1) > 0
+TRAP_HIGH = _num("TRAP_HIGH", 0.85)                # « Oui » au-dessus : le public croit l'événement acquis
+TRAP_ALERT_NEW = _num("TRAP_ALERT_NEW", 0) > 0      # 1 : alerter aussi dès la création (bruyant)
+
 # --- Paris suspects ---
 MIN_GROUP_CASH = _num("MIN_GROUP_CASH", 1000)      # mise cumulée minimale d'un compte sur une issue
 MAX_PRICE = _num("MAX_PRICE", 0.35)                # au-delà, l'issue n'est plus « improbable »

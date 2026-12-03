@@ -9,7 +9,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import chain, config, notify, report, watch
+from . import chain, config, notify, report, traps, watch
 from . import polymarket as pm
 from .scoring import (crowd_wallets, fmt_usd, group_buys, hedged, is_longshot, is_news_topic, price_context, is_same_day_market, market_move, move_drivers,
                       prelim_score, score_bet, score_parts, theme_burst, theme_clusters, theme_keys)
@@ -323,6 +323,11 @@ def run(lookback_min: int, dry_run: bool) -> int:
     # 3) Comptes surveillés : tout achat ou vente, quel que soit le score
     for key, text in watch.check(seen, now):
         alerts.append({"kind": "watch", "key": f"{key}:{now}", "text": text, "html": True})
+
+    # 3 bis) Pièges de règlement : nouveaux marchés qui ne comptent que les faits postérieurs à leur création
+    if config.TRAPS_ENABLED:
+        for key, text in traps.check(seen, now):
+            alerts.append({"kind": "trap", "key": key, "text": text, "html": True})
 
     # 4) Envoi + mémoire
     for a in alerts:
