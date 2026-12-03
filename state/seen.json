@@ -255,6 +255,10 @@
   "cash": 7500.0,
   "ts": 1796138136
  },
+ "log:bet:0x126266f57f9812c42daaf69767f622ad36ce056f:0x3c7507dd1bc657badd37831e75cfe4865eba54f0f237129b22698791b9383f53:0": {
+  "cash": 1549.7546899999998,
+  "ts": 1796329851
+ },
  "log:bet:0x127b821f5ab99c72dc9bd33fcba3924060bde729:0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0:0": {
   "cash": 1089.06000359653,
   "ts": 1796324463
@@ -1178,6 +1182,10 @@
  "log:bet:0xa49becb692927d455924583b5e3e5788246f4c40:0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8:1": {
   "cash": 5500.0,
   "ts": 1796013934
+ },
+ "log:bet:0xa7536b6adb49a4bf3e19eab1d404b0255303051b:0xc102b56c183580b9b30994e543e4612a9f762ee1a07cf3f3e4e4792025116534:0": {
+  "cash": 2175.524059912548,
+  "ts": 1796329851
  },
  "log:bet:0xa9341c3c85880ec0f394d79f2e33e6f863baabc6:0xce610556ec78cfd7894f4169d91fe70e31c2fb49f927fffd7fe7d06530f88d56:0": {
   "cash": 4700.019729639775,
@@ -2660,9 +2668,9 @@
  },
  "trap:0xb079c6dc44b8818c3b14ae49a6516a88012799fcd2205d0ca9417fa9cb6c7dc2": {
   "created": 1796319711,
-  "high": false,
+  "high": true,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for SpaceX (SPCX) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
+  "ts": 1796329851
  },
  "trap:0xb2a6d12542220f719d29a7074d135e61e05848666fc445f3479877db2b6ceb15": {
   "created": 1796319565,
@@ -2744,9 +2752,9 @@
  },
  "trap:0xd28643c73029db5b4554ee3fc76656bcbb8091b67b669be00cc9f4b9bd444d96": {
   "created": 1796319563,
-  "high": false,
+  "high": true,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for SpaceX (SPCX) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
+  "ts": 1796329851
  },
  "trap:0xd4c58840d5b5eb6bab9dbf7c8f7eafc4f57acf29be66a081abfd9fc44639d5d2": {
   "created": 1796319565,
@@ -2922,6 +2930,10 @@
   "cash": 0,
   "ts": 1796319937
  },
+ "trapmsg:0xb079c6dc44b8818c3b14ae49a6516a88012799fcd2205d0ca9417fa9cb6c7dc2:high": {
+  "cash": 0,
+  "ts": 1796329851
+ },
  "trapmsg:0xb2a6d12542220f719d29a7074d135e61e05848666fc445f3479877db2b6ceb15:high": {
   "cash": 0,
   "ts": 1796320966
@@ -2937,6 +2949,10 @@
  "trapmsg:0xd08aae5eb13b4f8b88c338528c25081f4e86212ca3a190377ba283e4dd229c3b:high": {
   "cash": 0,
   "ts": 1796320966
+ },
+ "trapmsg:0xd28643c73029db5b4554ee3fc76656bcbb8091b67b669be00cc9f4b9bd444d96:high": {
+  "cash": 0,
+  "ts": 1796329851
  },
  "trapmsg:0xd5a9bdf617a1b6d879ad26ba94d4cc5cb65ccf2d45bd7b8094394ec6fef428e3:high": {
   "cash": 0,
@@ -2955,14 +2971,14 @@
   "ts": 1796319937
  },
  "traps:last": {
-  "ts": 1796328948
+  "ts": 1796329851
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796328948
+  "ts": 1796329851
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796328948
+  "ts": 1796329851
  }
 }
