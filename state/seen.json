@@ -699,10 +699,6 @@
   "cash": 7029.999999088418,
   "ts": 1795726860
  },
- "log:bet:0x60a92c8620846d81f5ea17b0564e0d4b7c545a71:0xb3486593d447fdbbedaa864b8caec78c29b2376106b4c907a63f168f69c84ca2:0": {
-  "cash": 15999.999999552841,
-  "ts": 1795719671
- },
  "log:bet:0x60a92c8620846d81f5ea17b0564e0d4b7c545a71:0xb89e20d814ec0536b1d0711fa7f6fcbe491fcf8a249db1a630d526495ec3bf9a:1": {
   "cash": 6043.977600973905,
   "ts": 1795908648
@@ -754,6 +750,14 @@
  "log:bet:0x67d657e52db60591b27b411f0ed1dbde811c245e:0x32018ac6e226dbcf3154e78f6f834e381077a23bb412dc9d28f480613e34b21e:1": {
   "cash": 1558.9,
   "ts": 1795827657
+ },
+ "log:bet:0x683a7f0443df0f00d74efe51241c928aee1de2c4:0x67f3f8d0a0ecdfc008c99650284a4674388a8c3029b0eb7ca0abd65dde8d996f:1": {
+  "cash": 1000.000000454019,
+  "ts": 1796325334
+ },
+ "log:bet:0x683a7f0443df0f00d74efe51241c928aee1de2c4:0xa01d48a973e40770719dab42faf1aeae5da4376d9eca46e77265c7551d1be0f7:0": {
+  "cash": 1000.0000003938073,
+  "ts": 1796325334
  },
  "log:bet:0x69788e136500902559a2fb21883ab9baacbd08d8:0xe6bcc2f1dd025ce5e1833190f7c60a71171c94f805df55b9ab0ded695ec93565:0": {
   "cash": 1136.8954,
@@ -1084,8 +1088,8 @@
   "ts": 1796115662
  },
  "log:bet:0x93fb8127a1b21a112b11af936361225df0563e4a:0xf2bf04609e7458df56c9bb4b1e051286dea11da1c944bbc1dafbcc6b76904e52:0": {
-  "cash": 1133.91890026899,
-  "ts": 1796075134
+  "cash": 3365.4577,
+  "ts": 1796325334
  },
  "log:bet:0x94250bf61f0f545d0b69d7514bdd04bdf3429d06:0x910aabbfae28b3569929c31fb5461f4db13f7ddd427bdee1e696d313125838e3:0": {
   "cash": 4565.510719564473,
@@ -1479,10 +1483,6 @@
   "cash": 1924.286899925618,
   "ts": 1795772737
  },
- "log:bet:0xe8dc200c0e3c71d0d96957d5488d2426e0cc3e53:0xeb5cf0ef5953a5d3bc98f4066def7ac8b1fe85a8a1982add4b53b87826695cc9:1": {
-  "cash": 3096.6234,
-  "ts": 1795720533
- },
  "log:bet:0xea3c9016ea74cf5b4a22c80e4dab4b0759163658:0x684e5b72d4e407695397a79ed75ef37273c2655ca2548791a4153233d3744696:0": {
   "cash": 1167.714939278198,
   "ts": 1796213735
@@ -1586,10 +1586,6 @@
  "log:bet:0xf907e0e6545034083906956282d4fce84af2c9c2:0x128e8e725fff25f7ab942cbdae8eca9ed287ea8efc6cfa1cc9b1230f2fca2162:0": {
   "cash": 1914.88,
   "ts": 1795772737
- },
- "log:bet:0xf907e0e6545034083906956282d4fce84af2c9c2:0xeb5cf0ef5953a5d3bc98f4066def7ac8b1fe85a8a1982add4b53b87826695cc9:1": {
-  "cash": 4197.73,
-  "ts": 1795720533
  },
  "log:bet:0xf9278f0a78a89239c717fa0aa15600b6a0de097d:0xecffb867dc6b5421ec726ff8a44de5a538ccbad7dc1ea5c8b175b00293227cb5:0": {
   "cash": 2024.0199997383095,
@@ -2224,9 +2220,9 @@
  },
  "trap:0x14fbcd58e23089f654a15592bcc1767836edc93293271bdcf7a774b52d6b7f81": {
   "created": 1796319711,
-  "high": false,
+  "high": true,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for Robinhood Markets, Inc.",
-  "ts": 1796319937
+  "ts": 1796325334
  },
  "trap:0x1670f427788ecf812593a2977fcf0b2c640f1fe709bdd310e201a0d874dfd516": {
   "created": 1796319712,
@@ -2302,9 +2298,9 @@
  },
  "trap:0x39858a53f97b5b8e1002720a2c846be90b02e0c7310147473af5dc6933639211": {
   "created": 1796319564,
-  "high": false,
+  "high": true,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for the US Dollar Index (DXY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
+  "ts": 1796325334
  },
  "trap:0x3b913e395dc261cd1d1de41002dee5526cf0e9a825d744fe2b8c83adaeac2a76": {
   "created": 1796319639,
@@ -2320,9 +2316,9 @@
  },
  "trap:0x3ed46d8b6ec598a4bdb36c214575890b3693a265ad866709ddd83a5ac0de7f8f": {
   "created": 1796319421,
-  "high": false,
+  "high": true,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Alphabet Inc.",
-  "ts": 1796319937
+  "ts": 1796325334
  },
  "trap:0x402f7c41d64ac105945ca4de4723f72070ffeab5619ef418f9d7a047ad16db8c": {
   "created": 1796319711,
@@ -2686,9 +2682,9 @@
  },
  "trap:0xd5a9bdf617a1b6d879ad26ba94d4cc5cb65ccf2d45bd7b8094394ec6fef428e3": {
   "created": 1796319782,
-  "high": false,
+  "high": true,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for the US Dollar Index (DXY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
+  "ts": 1796325334
  },
  "trap:0xd98363a45b90fa855bb23355885be5ef0f525d72ce035ed85d20675f900d4215": {
   "created": 1796309851,
@@ -2812,6 +2808,10 @@
   "cash": 0,
   "ts": 1796322655
  },
+ "trapmsg:0x14fbcd58e23089f654a15592bcc1767836edc93293271bdcf7a774b52d6b7f81:high": {
+  "cash": 0,
+  "ts": 1796325334
+ },
  "trapmsg:0x24fdc1c096445fac542eb91f2514630522876775d72cfe052a3e5d56e33916b3:high": {
   "cash": 0,
   "ts": 1796320966
@@ -2819,6 +2819,14 @@
  "trapmsg:0x30c202d5c6e83306728a9f92494c11abf0da6445a1a0ae0b16bdcc766b4cc8f4:high": {
   "cash": 0,
   "ts": 1796321734
+ },
+ "trapmsg:0x39858a53f97b5b8e1002720a2c846be90b02e0c7310147473af5dc6933639211:high": {
+  "cash": 0,
+  "ts": 1796325334
+ },
+ "trapmsg:0x3ed46d8b6ec598a4bdb36c214575890b3693a265ad866709ddd83a5ac0de7f8f:high": {
+  "cash": 0,
+  "ts": 1796325334
  },
  "trapmsg:0x5324cdb07c8848d0ddf6ffe722686f080334517bdbbeb4a338790da92f4ba136:high": {
   "cash": 0,
@@ -2856,6 +2864,10 @@
   "cash": 0,
   "ts": 1796320966
  },
+ "trapmsg:0xd5a9bdf617a1b6d879ad26ba94d4cc5cb65ccf2d45bd7b8094394ec6fef428e3:high": {
+  "cash": 0,
+  "ts": 1796325334
+ },
  "trapmsg:0xeac0fe4d83534330921e4200446a71e0a86d154a18d4f559bccdedf367eed599:high": {
   "cash": 0,
   "ts": 1796320966
@@ -2869,14 +2881,14 @@
   "ts": 1796319937
  },
  "traps:last": {
-  "ts": 1796324463
+  "ts": 1796325334
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796324463
+  "ts": 1796325334
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796324463
+  "ts": 1796325334
  }
 }
