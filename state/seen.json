@@ -575,6 +575,10 @@
   "cash": 1977.7500003664636,
   "ts": 1795906859
  },
+ "log:bet:0x55810fae10346dd1101b7921f3cd9b3ec2232ad5:0x7586a96520578acaaaa4ea84a2582f197f84255da1f3392a7aa300386c187b37:0": {
+  "cash": 1119.8794498063353,
+  "ts": 1796328060
+ },
  "log:bet:0x55b396e9059f959204a232a78844a5bd70314dcb:0x10346101feeef8bc3152ace20ca9a165bd9ec5d744dbc1d11c1a9f77a5913e76:0": {
   "cash": 2711.321599537888,
   "ts": 1795855533
@@ -1652,7 +1656,7 @@
   "ts": 1796061664
  },
  "report:hourly": {
-  "ts": 1796324463
+  "ts": 1796328060
  },
  "trap:0x010147a0f34c1ea2fa5859978cdffe7f37000000000000000000000000000000": {
   "created": 1796311503,
@@ -2175,6 +2179,18 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
   "ts": 1796305536
+ },
+ "trap:0x02b1facaa0f6e407b6faa72f0f2c51b59c008000000000000000000000000000": {
+  "created": 1796327886,
+  "high": false,
+  "rule": "If no hourly odds value has been published for the Democratic Party between market creation and the end of the specified window, this market may remain open until December 18, 2026, 11:59 PM ET, and will resolve according to the first window after the specified window for which an hourly odds value ",
+  "ts": 1796328060
+ },
+ "trap:0x02b1facaa0f6e407b6faa72f0f2c51b59c008000000000000000000000000500": {
+  "created": 1796327890,
+  "high": false,
+  "rule": "If no hourly odds value has been published for the Democratic Party between market creation and the end of the specified window, this market may remain open until December 18, 2026, 11:59 PM ET, and will resolve according to the first window after the specified window for which an hourly odds value ",
+  "ts": 1796328060
  },
  "trap:0x02ed4a3e083144570be1b823bbfe56de4eed401f3f3198921c6f02edd20009ae": {
   "created": 1796319421,
@@ -2893,14 +2909,14 @@
   "ts": 1796319937
  },
  "traps:last": {
-  "ts": 1796327134
+  "ts": 1796328060
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796327134
+  "ts": 1796328060
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796327134
+  "ts": 1796328060
  }
 }
