@@ -195,6 +195,10 @@
   "cash": 2323.62,
   "ts": 1795863660
  },
+ "bet:0xdae0ec3a6c9ad2ac53528aa2377196f41f2073b7:0xa203cc908da0d417590e01f89fb651a335650d6b797da76ac28726d5f8c7610b:0": {
+  "cash": 1041.95,
+  "ts": 1796324463
+ },
  "bet:0xea3c9016ea74cf5b4a22c80e4dab4b0759163658:0x684e5b72d4e407695397a79ed75ef37273c2655ca2548791a4153233d3744696:0": {
   "cash": 1167.71,
   "ts": 1796213735
@@ -246,6 +250,10 @@
  "log:bet:0x1027e23d479c489249d7bf94d30de150502d8f1e:0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8:1": {
   "cash": 7500.0,
   "ts": 1796138136
+ },
+ "log:bet:0x127b821f5ab99c72dc9bd33fcba3924060bde729:0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0:0": {
+  "cash": 1089.06000359653,
+  "ts": 1796324463
  },
  "log:bet:0x12d6cccfc7470a3f4bafc53599a4779cbf2cf2a8:0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8:1": {
   "cash": 1800.0,
@@ -1083,6 +1091,10 @@
   "cash": 4565.510719564473,
   "ts": 1795854647
  },
+ "log:bet:0x949ed1461cc5b8b51a6fdcf26bfcfc4e441c2509:0x174ea87d011bfd0b230efc45e0b4d0756d38af91f0ffbab70013a582603c2be8:0": {
+  "cash": 1423.5,
+  "ts": 1796324463
+ },
  "log:bet:0x9524e6caca4da8aa811b57564a0a5a6d9fc286cf:0x162e356bfab7ad18fe4e3029d5811d9a95fce95d93858b42924a3b9ffbcf1a93:1": {
   "cash": 1300.0,
   "ts": 1795979736
@@ -1371,6 +1383,10 @@
   "cash": 2929.6047,
   "ts": 1795862740
  },
+ "log:bet:0xdae0ec3a6c9ad2ac53528aa2377196f41f2073b7:0xa203cc908da0d417590e01f89fb651a335650d6b797da76ac28726d5f8c7610b:0": {
+  "cash": 1041.9499999194572,
+  "ts": 1796324463
+ },
  "log:bet:0xdc41c39b95453c943174f369926018f6963bdd7e:0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0:0": {
   "cash": 1020.6919998975724,
   "ts": 1796068861
@@ -1628,7 +1644,7 @@
   "ts": 1796061664
  },
  "report:hourly": {
-  "ts": 1796320966
+  "ts": 1796324463
  },
  "trap:0x010147a0f34c1ea2fa5859978cdffe7f37000000000000000000000000000000": {
   "created": 1796311503,
@@ -1762,6 +1778,12 @@
   "rule": "This market will resolve to \"Yes\" if it is publicly confirmed that the briefing described below concerned the type of finding specified in the title, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
   "ts": 1796311850
  },
+ "trap:0x014831ef756f16816595d68fb40c63fcde000000000000000000000000000000": {
+  "created": 1796324339,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if AES is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796324463
+ },
  "trap:0x014ca9be54b0e91a9057ef95ef2dc05918000000000000000000000000000000": {
   "created": 1796320801,
   "high": false,
@@ -1797,6 +1819,12 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
   "ts": 1796305536
+ },
+ "trap:0x01564b8ad5b0e16d817fb317f8321af28d000000000000000000000000000000": {
+  "created": 1796324339,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if AES is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796324463
  },
  "trap:0x0158e97e365bd89f8262fe394cdb1f734f000000000000000000000000000000": {
   "created": 1796320809,
@@ -2085,6 +2113,12 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if BLS12-381 is broken between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796320966
+ },
+ "trap:0x01e4e51b1611bde05f85f89ed69fc330ed000000000000000000000000000000": {
+  "created": 1796324338,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if AES is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796324463
  },
  "trap:0x01e839c0c9629e7709ce1a4cf0bec9820e000000000000000000000000000000": {
   "created": 1796320585,
@@ -2835,14 +2869,14 @@
   "ts": 1796319937
  },
  "traps:last": {
-  "ts": 1796323536
+  "ts": 1796324463
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796323536
+  "ts": 1796324463
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796323536
+  "ts": 1796324463
  }
 }
