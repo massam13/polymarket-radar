@@ -219,10 +219,6 @@
   "cash": 2812.634468,
   "ts": 1795824062
  },
- "log:bet:0x051d4a51d80460150acb2a94e82b37e4f5f36aad:0xce610556ec78cfd7894f4169d91fe70e31c2fb49f927fffd7fe7d06530f88d56:0": {
-  "cash": 1356.9999998837936,
-  "ts": 1795717850
- },
  "log:bet:0x0766b18f88e38d4c1c98dd26df19ac901b2373f4:0xc2ea0e9bbe2da497f533cb1fecf389410c2095b1153b602fb81a7662f6ba7830:1": {
   "cash": 1575.0,
   "ts": 1795827657
@@ -1151,10 +1147,6 @@
   "cash": 1162.68131983368,
   "ts": 1796144466
  },
- "log:bet:0xa3fb150b996bd835cac7a0c395500031c5402e84:0x7586a96520578acaaaa4ea84a2582f197f84255da1f3392a7aa300386c187b37:0": {
-  "cash": 1501.0000003648443,
-  "ts": 1795717850
- },
  "log:bet:0xa49becb692927d455924583b5e3e5788246f4c40:0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8:1": {
   "cash": 5500.0,
   "ts": 1796013934
@@ -1858,9 +1850,9 @@
  },
  "trap:0x017aa84541756682fe9e55dbe03581456e000000000000000000000000000000": {
   "created": 1796320140,
-  "high": false,
+  "high": true,
   "rule": "Price action before this market's creation will not be considered.",
-  "ts": 1796320966
+  "ts": 1796322655
  },
  "trap:0x017cd458ce19069e27b649a38aee78bba5000000000000000000000000000000": {
   "created": 1796305186,
@@ -2188,9 +2180,9 @@
  },
  "trap:0x13b53df601303bababd8c7e3e6b889542d7f89f435c7000d0aadbaa9f937ead6": {
   "created": 1796319421,
-  "high": false,
+  "high": true,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Amazon.",
-  "ts": 1796319937
+  "ts": 1796322655
  },
  "trap:0x14fbcd58e23089f654a15592bcc1767836edc93293271bdcf7a774b52d6b7f81": {
   "created": 1796319711,
@@ -2332,9 +2324,9 @@
  },
  "trap:0x5324cdb07c8848d0ddf6ffe722686f080334517bdbbeb4a338790da92f4ba136": {
   "created": 1796319422,
-  "high": false,
+  "high": true,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Meta Platforms, Inc.",
-  "ts": 1796319937
+  "ts": 1796322655
  },
  "trap:0x5454023a82c2f5a0930e29cd4fe670eebf85648dd9b1197d43f8bd4cb566ebf6": {
   "created": 1796319422,
@@ -2774,6 +2766,14 @@
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for Netflix, Inc.",
   "ts": 1796319937
  },
+ "trapmsg:0x017aa84541756682fe9e55dbe03581456e000000000000000000000000000000:high": {
+  "cash": 0,
+  "ts": 1796322655
+ },
+ "trapmsg:0x13b53df601303bababd8c7e3e6b889542d7f89f435c7000d0aadbaa9f937ead6:high": {
+  "cash": 0,
+  "ts": 1796322655
+ },
  "trapmsg:0x24fdc1c096445fac542eb91f2514630522876775d72cfe052a3e5d56e33916b3:high": {
   "cash": 0,
   "ts": 1796320966
@@ -2781,6 +2781,10 @@
  "trapmsg:0x30c202d5c6e83306728a9f92494c11abf0da6445a1a0ae0b16bdcc766b4cc8f4:high": {
   "cash": 0,
   "ts": 1796321734
+ },
+ "trapmsg:0x5324cdb07c8848d0ddf6ffe722686f080334517bdbbeb4a338790da92f4ba136:high": {
+  "cash": 0,
+  "ts": 1796322655
  },
  "trapmsg:0x54e162bd18852dd9bf0b9d95b02b1a6d8c49fea491993dd1d1024f964e5116ad:high": {
   "cash": 0,
@@ -2827,14 +2831,14 @@
   "ts": 1796319937
  },
  "traps:last": {
-  "ts": 1796321734
+  "ts": 1796322655
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796321734
+  "ts": 1796322655
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796321734
+  "ts": 1796322655
  }
 }
