@@ -1624,7 +1624,7 @@
   "ts": 1796061664
  },
  "report:hourly": {
-  "ts": 1796306465
+  "ts": 1796310065
  },
  "trap:0x010de3c963a71077a3f4ade04e0b8fa3e4000000000000000000000000000000": {
   "created": 1796305183,
@@ -1710,6 +1710,12 @@
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
   "ts": 1796305536
  },
+ "trap:0x01b9a32911410d89bc3562198b9c9abc01000000000000000000000000000000": {
+  "created": 1796309599,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if Pedro S\u00e1nchez P\u00e9rez-Castej\u00f3n (known as Pedro S\u00e1nchez) is confined in a jail or prison for any length of time between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796310065
+ },
  "trap:0x01c724eba4d36b11d9ce82592edb38ac9a000000000000000000000000000000": {
   "created": 1796305189,
   "high": false,
@@ -1746,6 +1752,12 @@
   "rule": "org) between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796309141
  },
+ "trap:0x01f1faab1721d5a8229cb0f7326ac2e1bf000000000000000000000000000000": {
+  "created": 1796309602,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if Pedro S\u00e1nchez P\u00e9rez-Castej\u00f3n (known as Pedro S\u00e1nchez) is confined in a jail or prison for any length of time between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796310065
+ },
  "trap:0x01fa2228eadd8604ba8544356b3d3813ad000000000000000000000000000000": {
   "created": 1796308987,
   "high": false,
@@ -1770,6 +1782,12 @@
   "rule": "This market will resolve to \u201cYes\u201d if any wallet labeled as belonging to Satoshi Nakamoto on Arkham\u2019s Intel Explorer shows an \u201cOutflow\u201d or \u201cSwaps\u201d transaction at any time between market creation and December 31, 2027, 11:59 PM ET.",
   "ts": 1796305536
  },
+ "trap:0xd98363a45b90fa855bb23355885be5ef0f525d72ce035ed85d20675f900d4215": {
+  "created": 1796309851,
+  "high": false,
+  "rule": "Secretary of Defense for any period of time between market creation and the specified date (ET).",
+  "ts": 1796310065
+ },
  "trap:0xf36edb44b661bacc57be95ed6a7062809e91a0aec6802f16aac62398dbbce69e": {
   "created": 1796305294,
   "high": false,
@@ -1777,14 +1795,14 @@
   "ts": 1796305536
  },
  "traps:last": {
-  "ts": 1796309141
+  "ts": 1796310065
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796309141
+  "ts": 1796310065
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796309141
+  "ts": 1796310065
  }
 }
