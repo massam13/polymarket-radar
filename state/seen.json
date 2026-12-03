@@ -1618,15 +1618,147 @@
  "report:hourly": {
   "ts": 1796302861
  },
+ "trap:0x010de3c963a71077a3f4ade04e0b8fa3e4000000000000000000000000000000": {
+  "created": 1796305183,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
+  "ts": 1796305536
+ },
+ "trap:0x01104ca442ac0552e59b72a639a8e492df000000000000000000000000000000": {
+  "created": 1796305190,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
+  "ts": 1796305536
+ },
+ "trap:0x0111fb48806c12945fbbde2bbbbc2652aa000000000000000000000000000000": {
+  "created": 1796305193,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
+  "ts": 1796305536
+ },
+ "trap:0x012628f275c012b344b5db5e856761074a000000000000000000000000000000": {
+  "created": 1796305184,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
+  "ts": 1796305536
+ },
+ "trap:0x013831c44272aee9cdc9816a0b7c89120b000000000000000000000000000000": {
+  "created": 1796305191,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
+  "ts": 1796305536
+ },
+ "trap:0x013e6926a976d048b18342975ee1dfdcba000000000000000000000000000000": {
+  "created": 1796305187,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
+  "ts": 1796305536
+ },
+ "trap:0x014e367dd598989c30fe2f3f00bbdaa780000000000000000000000000000000": {
+  "created": 1796305193,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
+  "ts": 1796305536
+ },
+ "trap:0x01561be5dd5278e2239349c4e170f2431e000000000000000000000000000000": {
+  "created": 1796305185,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
+  "ts": 1796305536
+ },
+ "trap:0x01658fd95f9a6d55ff1963fc085997e674000000000000000000000000000000": {
+  "created": 1796305192,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
+  "ts": 1796305536
+ },
+ "trap:0x0178d8c2b7e73d9ed0bddeac44b46ca14c000000000000000000000000000000": {
+  "created": 1796305185,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
+  "ts": 1796305536
+ },
+ "trap:0x017cd458ce19069e27b649a38aee78bba5000000000000000000000000000000": {
+  "created": 1796305186,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
+  "ts": 1796305536
+ },
+ "trap:0x018ace661e6c2238c86ad4ce5d46e7e31b000000000000000000000000000000": {
+  "created": 1796305183,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
+  "ts": 1796305536
+ },
+ "trap:0x01a2e9c9ed98c230b6905dc734aab8676b000000000000000000000000000000": {
+  "created": 1796305187,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
+  "ts": 1796305536
+ },
+ "trap:0x01ac97949dcf6d8f2f3d72f8121f2cde7e000000000000000000000000000000": {
+  "created": 1796305190,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
+  "ts": 1796305536
+ },
+ "trap:0x01c724eba4d36b11d9ce82592edb38ac9a000000000000000000000000000000": {
+  "created": 1796305189,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
+  "ts": 1796305536
+ },
+ "trap:0x01c9b4d9498ee0bc77b4bc1de0b150d890000000000000000000000000000000": {
+  "created": 1796305184,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
+  "ts": 1796305536
+ },
+ "trap:0x01cc5aa12a9fe30c52a888f631a22be416000000000000000000000000000000": {
+  "created": 1796305188,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
+  "ts": 1796305536
+ },
+ "trap:0x01cd073d5293c5da9a644eb0ae3ec843ff000000000000000000000000000000": {
+  "created": 1796305191,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
+  "ts": 1796305536
+ },
+ "trap:0x01fba1a467bd04727fb17ae23deb84bf9c000000000000000000000000000000": {
+  "created": 1796305188,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
+  "ts": 1796305536
+ },
+ "trap:0x01ffb810f618c99de73b193a401f188995000000000000000000000000000000": {
+  "created": 1796305194,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
+  "ts": 1796305536
+ },
+ "trap:0x7709a77d7782b1416cfc4030e10ce8565c8c14514cbceafc197afa6205ac87d0": {
+  "created": 1796305294,
+  "high": false,
+  "rule": "This market will resolve to \u201cYes\u201d if any wallet labeled as belonging to Satoshi Nakamoto on Arkham\u2019s Intel Explorer shows an \u201cOutflow\u201d or \u201cSwaps\u201d transaction at any time between market creation and December 31, 2027, 11:59 PM ET.",
+  "ts": 1796305536
+ },
+ "trap:0xf36edb44b661bacc57be95ed6a7062809e91a0aec6802f16aac62398dbbce69e": {
+  "created": 1796305294,
+  "high": false,
+  "rule": "This market will resolve to \u201cYes\u201d if any wallet labeled as belonging to Satoshi Nakamoto on Arkham\u2019s Intel Explorer shows an \u201cOutflow\u201d or \u201cSwaps\u201d transaction at any time between market creation and June 30, 2027, 11:59 PM ET.",
+  "ts": 1796305536
+ },
  "traps:last": {
-  "ts": 1796304655
+  "ts": 1796305536
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796304655
+  "ts": 1796305536
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796304655
+  "ts": 1796305536
  }
 }
