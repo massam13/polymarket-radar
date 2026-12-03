@@ -27,6 +27,10 @@ CLAUSE = re.compile(
     r"|(occurred|occurring|announced|made|taken place) (prior to|before) (the |this )?market",
     re.I)
 TRACK_HOURS = 48
+# Marchés de cours (« NVDA hit (HIGH) $152 », « Hyperliquid dip to $64 ») : la clause y est normale (seul le cours
+# après création compte) et Polymarket les crée en échelle, souvent déjà franchis à 99 % : ce ne sont pas des pièges.
+PRICE = re.compile(r"\b(hit|dip to|reach(es)?|close[sd]? (above|below)|trade[sd]? (above|below))\b.{0,20}[$€£]"
+                   r"|\((HIGH|LOW)\)|price action|candle|closing price|price of", re.I)
 
 
 def _ts(iso: str | None) -> int:
@@ -44,6 +48,13 @@ def clause(desc: str) -> str | None:
     start = max(desc.rfind(".", 0, m.start()) + 1, 0)
     end = desc.find(".", m.end())
     return desc[start:end + 1 if end != -1 else len(desc)].strip()[:300]
+
+
+def is_price_market(m: dict) -> bool:
+    """Marché sur un cours (action, crypto, matière première) : jamais un piège de règlement."""
+    ev_slug = (m.get("events") or [{}])[0].get("slug") or ""
+    return bool(PRICE.search(m.get("question", "")) or PRICE.search(m.get("description", ""))
+                or ev_slug.startswith("what-price-will"))
 
 
 def yes_price(m: dict) -> float | None:
@@ -116,7 +127,7 @@ def check(seen: dict, now: int, fetch_new=None, fetch_market=None) -> list[tuple
                 continue
             rule = clause(m.get("description", ""))
             ev_slug = (m.get("events") or [{}])[0].get("slug") or m.get("slug", "")
-            if not rule or not is_news_topic(m.get("question", ""), set(), m, ev_slug):
+            if not rule or is_price_market(m) or not is_news_topic(m.get("question", ""), set(), m, ev_slug):
                 continue
             high = (yes_price(m) or 0) >= config.TRAP_HIGH  # déjà « joué » pour le public dès la création
             seen[key] = {"ts": now, "created": _ts(m.get("createdAt")), "rule": rule, "high": high}
@@ -125,6 +136,8 @@ def check(seen: dict, now: int, fetch_new=None, fetch_market=None) -> list[tuple
     # Suivi 48 h : alerte quand le public achète « Oui » en masse
     for key, info in list(seen.items()):
         if not key.startswith("trap:") or info.get("high"):
+            continue
+        if PRICE.search(info.get("rule", "")):  # suivis avant l'exclusion des marchés de cours
             continue
         if now - info.get("created", 0) > TRACK_HOURS * 3600:
             continue

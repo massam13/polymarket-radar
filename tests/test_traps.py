@@ -33,6 +33,20 @@ class TestPieges(unittest.TestCase):
         # passage suivant : rien de nouveau
         self.assertEqual(traps.check(seen, CREATED + 1500, lambda since: [market(yes=0.97)], lambda cid: market(yes=0.99)), [])
 
+    def test_marches_de_cours_ignores(self):
+        rule = ("This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, "
+                "any 1-minute candle for NVIDIA (NVDA) has a High at or above $152. Price action before this market's "
+                "creation will not be considered.")
+        nvda = market(q="Will NVIDIA (NVDA) hit (HIGH) $152 in December?", desc=rule, yes=0.9995, cid="0xnvda")
+        hype = market(q="Will Hyperliquid dip to $64 in December?", desc=KIM_RULE.replace("Kim Jong Un visits China",
+                      "Hyperliquid trades at $64"), yes=0.99, cid="0xhype")
+        seen = {}
+        self.assertEqual(traps.check(seen, CREATED + 600, lambda since: [nvda, hype], lambda cid: None), [])
+        self.assertNotIn("trap:0xnvda", seen)
+        # déjà suivi avant le correctif : plus d'alerte non plus
+        seen["trap:0xnvda"] = {"ts": CREATED, "created": CREATED, "rule": rule, "high": False}
+        self.assertEqual(traps.check(seen, CREATED + 1500, lambda since: [], lambda cid: nvda), [])
+
     def test_alerte_quand_le_oui_s_envole(self):
         seen = {}
         self.assertEqual(traps.check(seen, CREATED + 600, lambda since: [market(yes=0.30)], lambda cid: None), [])
