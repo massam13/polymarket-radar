@@ -1632,13 +1632,25 @@
   "ts": 1796061664
  },
  "report:hourly": {
-  "ts": 1796317265
+  "ts": 1796320966
  },
  "trap:0x010147a0f34c1ea2fa5859978cdffe7f37000000000000000000000000000000": {
   "created": 1796311503,
   "high": false,
   "rule": "This market will resolve to \"Yes\" if it is publicly confirmed that the briefing described below concerned the type of finding specified in the title, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
   "ts": 1796311850
+ },
+ "trap:0x0105e6fcba932ebd4154950369719d4db1000000000000000000000000000000": {
+  "created": 1796320828,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if BN254 is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
+ "trap:0x0109d0d7c817df2d59d29082bedeed2216000000000000000000000000000000": {
+  "created": 1796320807,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if secp256k1 is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
  },
  "trap:0x010de3c963a71077a3f4ade04e0b8fa3e4000000000000000000000000000000": {
   "created": 1796305183,
@@ -1658,17 +1670,47 @@
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
   "ts": 1796305536
  },
+ "trap:0x01122b1848d27e5c5931a76e70d8f0878b000000000000000000000000000000": {
+  "created": 1796320851,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if P-384 is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
+ "trap:0x01125e2cf87f89f1a1cef18b52e85306c1000000000000000000000000000000": {
+  "created": 1796320800,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if Curve25519 is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
  "trap:0x011688ff8e01f1b684f09632311a40a765000000000000000000000000000000": {
   "created": 1796311494,
   "high": false,
   "rule": "This market will resolve to \"Yes\" if the entity specified in the title is publicly confirmed as having made a finding that was a subject of the briefing described below, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
   "ts": 1796311850
  },
+ "trap:0x011f2aa6b607358d7b81d7d19add7cc516000000000000000000000000000000": {
+  "created": 1796320821,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if P-256 is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
+ "trap:0x0122fec45fd3c0d2bd4153761aef11f2cc000000000000000000000000000000": {
+  "created": 1796320865,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if Curve448 is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
  "trap:0x012628f275c012b344b5db5e856761074a000000000000000000000000000000": {
   "created": 1796305184,
   "high": false,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
   "ts": 1796305536
+ },
+ "trap:0x01274c5b86ea4d9fb240260b83b3540681000000000000000000000000000000": {
+  "created": 1796320864,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if Curve448 is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
  },
  "trap:0x013044e954f5bcbdd47220e11664cd7f4d000000000000000000000000000000": {
   "created": 1796311491,
@@ -1694,6 +1736,24 @@
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
   "ts": 1796305536
  },
+ "trap:0x0139eb0d60ef9bcdcc580db21d834fd2b5000000000000000000000000000000": {
+  "created": 1796320584,
+  "high": false,
+  "rule": "Senate or House of Representatives holds a qualifying hearing on encryption and artificial intelligence or quantum computing between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
+ "trap:0x013b48897abdf6bac4e9458c26a130afb7000000000000000000000000000000": {
+  "created": 1796320870,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if a Brainpool curve is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
+ "trap:0x013e5159d59c61b0fdbbc92034f0d74d1d000000000000000000000000000000": {
+  "created": 1796320850,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if P-384 is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
  "trap:0x013e6926a976d048b18342975ee1dfdcba000000000000000000000000000000": {
   "created": 1796305187,
   "high": false,
@@ -1706,11 +1766,35 @@
   "rule": "This market will resolve to \"Yes\" if it is publicly confirmed that the briefing described below concerned the type of finding specified in the title, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
   "ts": 1796311850
  },
+ "trap:0x014ca9be54b0e91a9057ef95ef2dc05918000000000000000000000000000000": {
+  "created": 1796320801,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if Curve25519 is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
  "trap:0x014e367dd598989c30fe2f3f00bbdaa780000000000000000000000000000000": {
   "created": 1796305193,
   "high": false,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
   "ts": 1796305536
+ },
+ "trap:0x015222bd7e7788d77387a77cfe8ec2a207000000000000000000000000000000": {
+  "created": 1796320254,
+  "high": false,
+  "rule": "com allows users to add an SSH key that uses a post-quantum signature algorithm and use it to authenticate Git operations over SSH between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
+ "trap:0x01545d408cfe1270b885208346a0897671000000000000000000000000000000": {
+  "created": 1796320851,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if BLS12-381 is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
+ "trap:0x015610a02da59b1a61ede32e156eed5492000000000000000000000000000000": {
+  "created": 1796320852,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if BLS12-381 is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
  },
  "trap:0x01561be5dd5278e2239349c4e170f2431e000000000000000000000000000000": {
   "created": 1796305185,
@@ -1718,11 +1802,29 @@
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
   "ts": 1796305536
  },
+ "trap:0x0158e97e365bd89f8262fe394cdb1f734f000000000000000000000000000000": {
+  "created": 1796320809,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if secp256k1 is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
  "trap:0x0159cb0796ac26165de23604034e0f0604000000000000000000000000000000": {
   "created": 1796319887,
   "high": false,
   "rule": "This market will resolve to \"Yes\" if a finding that was a subject of the briefing described below is publicly confirmed to be of the type specified in the title, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
   "ts": 1796319937
+ },
+ "trap:0x0159cd724d4ba3fa394f9460445afc22e1000000000000000000000000000000": {
+  "created": 1796320827,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if BN254 is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
+ "trap:0x015d237ecd195747696e5be64fbf72316f000000000000000000000000000000": {
+  "created": 1796320255,
+  "high": false,
+  "rule": "com allows users to add an SSH key that uses a post-quantum signature algorithm and use it to authenticate Git operations over SSH between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
  },
  "trap:0x01658fd95f9a6d55ff1963fc085997e674000000000000000000000000000000": {
   "created": 1796305192,
@@ -1754,6 +1856,12 @@
   "rule": "This market will resolve to \"Yes\" if a finding that was a subject of the briefing described below is publicly confirmed to be of the type specified in the title, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
   "ts": 1796319937
  },
+ "trap:0x017aa84541756682fe9e55dbe03581456e000000000000000000000000000000": {
+  "created": 1796320140,
+  "high": false,
+  "rule": "Price action before this market's creation will not be considered.",
+  "ts": 1796320966
+ },
  "trap:0x017cd458ce19069e27b649a38aee78bba5000000000000000000000000000000": {
   "created": 1796305186,
   "high": false,
@@ -1772,11 +1880,29 @@
   "rule": "This market will resolve to \"Yes\" if it is publicly confirmed that the briefing described below concerned the type of finding specified in the title, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
   "ts": 1796311850
  },
+ "trap:0x0184917ea2a9fbbf8bb751686efe718308000000000000000000000000000000": {
+  "created": 1796320864,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if Pallas or Vesta is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
  "trap:0x0185f5fc2c8bd913505d7eb96a120f46f9000000000000000000000000000000": {
   "created": 1796311503,
   "high": false,
   "rule": "This market will resolve to \"Yes\" if it is publicly confirmed that the briefing described below concerned the type of finding specified in the title, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
   "ts": 1796311850
+ },
+ "trap:0x0188f63ee33bdac3c115f5ab4e9b6c7a9f000000000000000000000000000000": {
+  "created": 1796320403,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if the agency specified in the title officially publishes a deadline for moving to post-quantum cryptography, or for moving away from quantum-vulnerable public-key algorithms, that is earlier than the corresponding deadline in effect at market creation, between mark",
+  "ts": 1796320966
+ },
+ "trap:0x018a6b2deb82b8e5344d4bc77180980f90000000000000000000000000000000": {
+  "created": 1796320404,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if the agency specified in the title officially publishes a deadline for moving to post-quantum cryptography, or for moving away from quantum-vulnerable public-key algorithms, that is earlier than the corresponding deadline in effect at market creation, between mark",
+  "ts": 1796320966
  },
  "trap:0x018ace661e6c2238c86ad4ce5d46e7e31b000000000000000000000000000000": {
   "created": 1796305183,
@@ -1790,17 +1916,53 @@
   "rule": "This market will resolve to \"Yes\" if the entity specified in the title is publicly confirmed as having made a finding that was a subject of the briefing described below, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
   "ts": 1796311850
  },
+ "trap:0x019d6935e7176266c51b14ac4e1a6772a3000000000000000000000000000000": {
+  "created": 1796320869,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if a Brainpool curve is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
+ "trap:0x019fc34bfd2bea503addb68da849586601000000000000000000000000000000": {
+  "created": 1796320862,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if Pallas or Vesta is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
+ "trap:0x01a1d9e29938b90b1ddb719a816803ff5b000000000000000000000000000000": {
+  "created": 1796320254,
+  "high": false,
+  "rule": "com allows users to add an SSH key that uses a post-quantum signature algorithm and use it to authenticate Git operations over SSH between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
  "trap:0x01a2e9c9ed98c230b6905dc734aab8676b000000000000000000000000000000": {
   "created": 1796305187,
   "high": false,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
   "ts": 1796305536
  },
+ "trap:0x01a3d92b692855b3ab22bce4f68d88c263000000000000000000000000000000": {
+  "created": 1796320800,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if Curve25519 is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
+ "trap:0x01ab094ce740838c55d0b3bf7ebcb40d31000000000000000000000000000000": {
+  "created": 1796320829,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if BN254 is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
  "trap:0x01ac97949dcf6d8f2f3d72f8121f2cde7e000000000000000000000000000000": {
   "created": 1796305190,
   "high": false,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
   "ts": 1796305536
+ },
+ "trap:0x01b438a1c88d008170d47d64e9128b403b000000000000000000000000000000": {
+  "created": 1796320141,
+  "high": false,
+  "rule": "Price action before this market's creation will not be considered.",
+  "ts": 1796320966
  },
  "trap:0x01b5a1fc526ce4b5033ff9a72be68f19d6000000000000000000000000000000": {
   "created": 1796311494,
@@ -1814,6 +1976,12 @@
   "rule": "This market will resolve to \"Yes\" if the entity specified in the title is publicly confirmed as having made a finding that was a subject of the briefing described below, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
   "ts": 1796311850
  },
+ "trap:0x01b8d44eede8448bcf0330424a5581534c000000000000000000000000000000": {
+  "created": 1796320863,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if Pallas or Vesta is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
  "trap:0x01b9a32911410d89bc3562198b9c9abc01000000000000000000000000000000": {
   "created": 1796309599,
   "high": false,
@@ -1825,6 +1993,12 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if technical details of a finding that was a subject of the briefing described below are publicly released and identified as concerning the briefing between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796313665
+ },
+ "trap:0x01c44b3824fcbb79008cffe9a619f4351e000000000000000000000000000000": {
+  "created": 1796320823,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if P-256 is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
  },
  "trap:0x01c724eba4d36b11d9ce82592edb38ac9a000000000000000000000000000000": {
   "created": 1796305189,
@@ -1838,6 +2012,18 @@
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
   "ts": 1796305536
  },
+ "trap:0x01c9e64f772e6fe97c29ca3670d1334736000000000000000000000000000000": {
+  "created": 1796320584,
+  "high": false,
+  "rule": "Senate or House of Representatives holds a qualifying hearing on encryption and artificial intelligence or quantum computing between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
+ "trap:0x01cbf10fb33c89b2e9d674b8db37d74e2b000000000000000000000000000000": {
+  "created": 1796320822,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if P-256 is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
  "trap:0x01cc5aa12a9fe30c52a888f631a22be416000000000000000000000000000000": {
   "created": 1796305188,
   "high": false,
@@ -1849,6 +2035,18 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
   "ts": 1796305536
+ },
+ "trap:0x01cdd3cdf7ddd68b3cc589a385c512d4ea000000000000000000000000000000": {
+  "created": 1796320808,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if secp256k1 is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
+ "trap:0x01cfb7b2a8a8e8b513903a18922c7d72a4000000000000000000000000000000": {
+  "created": 1796320403,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if the agency specified in the title officially publishes a deadline for moving to post-quantum cryptography, or for moving away from quantum-vulnerable public-key algorithms, that is earlier than the corresponding deadline in effect at market creation, between mark",
+  "ts": 1796320966
  },
  "trap:0x01d67fca395a7f32055b974c1900469523000000000000000000000000000000": {
   "created": 1796311493,
@@ -1862,6 +2060,24 @@
   "rule": "org) between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796309141
  },
+ "trap:0x01deccc5ebe2df4edac3f77c11bdbb0a73000000000000000000000000000000": {
+  "created": 1796320852,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if P-384 is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
+ "trap:0x01e084f07091ee0338218322f1b01d0424000000000000000000000000000000": {
+  "created": 1796320853,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if BLS12-381 is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
+ "trap:0x01e839c0c9629e7709ce1a4cf0bec9820e000000000000000000000000000000": {
+  "created": 1796320585,
+  "high": false,
+  "rule": "Senate or House of Representatives holds a qualifying hearing on encryption and artificial intelligence or quantum computing between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
  "trap:0x01ebc2d5e85718db5d50a87691e367e379000000000000000000000000000000": {
   "created": 1796308987,
   "high": false,
@@ -1874,11 +2090,23 @@
   "rule": "This market will resolve to \"Yes\" if Pedro S\u00e1nchez P\u00e9rez-Castej\u00f3n (known as Pedro S\u00e1nchez) is confined in a jail or prison for any length of time between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796310065
  },
+ "trap:0x01f277313c0418aa2a0d3f836c7bd2fc2a000000000000000000000000000000": {
+  "created": 1796320866,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if Curve448 is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
+ },
  "trap:0x01fa2228eadd8604ba8544356b3d3813ad000000000000000000000000000000": {
   "created": 1796308987,
   "high": false,
   "rule": "org) between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796309141
+ },
+ "trap:0x01fb6c0dad7756de4526d8527b32cd16b3000000000000000000000000000000": {
+  "created": 1796320868,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if a Brainpool curve is broken between market creation and the specified date, 11:59 PM ET.",
+  "ts": 1796320966
  },
  "trap:0x01fba1a467bd04727fb17ae23deb84bf9c000000000000000000000000000000": {
   "created": 1796305188,
@@ -1984,9 +2212,9 @@
  },
  "trap:0x24fdc1c096445fac542eb91f2514630522876775d72cfe052a3e5d56e33916b3": {
   "created": 1796319422,
-  "high": false,
+  "high": true,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for NVIDIA (NVDA) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
+  "ts": 1796320966
  },
  "trap:0x25f57a39c92853c9dc602a228108a73d581eb7bcf1f78e0b6c40bf8eb494a0ac": {
   "created": 1796319422,
@@ -2098,9 +2326,9 @@
  },
  "trap:0x54e162bd18852dd9bf0b9d95b02b1a6d8c49fea491993dd1d1024f964e5116ad": {
   "created": 1796319640,
-  "high": false,
+  "high": true,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for NVIDIA (NVDA) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
+  "ts": 1796320966
  },
  "trap:0x5579b40fd13318905cfb2726e0343b6188d4cf1b2d19e185c29a3d3d863f0139": {
   "created": 1796319494,
@@ -2320,9 +2548,9 @@
  },
  "trap:0xb2a6d12542220f719d29a7074d135e61e05848666fc445f3479877db2b6ceb15": {
   "created": 1796319565,
-  "high": false,
+  "high": true,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during a trading session of the week of November 30 2026, any Pyth 1-minute candle for the Active Month of ICE Futures U.",
-  "ts": 1796319937
+  "ts": 1796320966
  },
  "trap:0xb2e04cdf777047139f73ab67c86534a5a028402cb4a2cb6dd6f4433be2ce40f2": {
   "created": 1796319564,
@@ -2392,9 +2620,9 @@
  },
  "trap:0xd08aae5eb13b4f8b88c338528c25081f4e86212ca3a190377ba283e4dd229c3b": {
   "created": 1796319783,
-  "high": false,
+  "high": true,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during a trading session of December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures U.",
-  "ts": 1796319937
+  "ts": 1796320966
  },
  "trap:0xd28643c73029db5b4554ee3fc76656bcbb8091b67b669be00cc9f4b9bd444d96": {
   "created": 1796319563,
@@ -2464,9 +2692,9 @@
  },
  "trap:0xeac0fe4d83534330921e4200446a71e0a86d154a18d4f559bccdedf367eed599": {
   "created": 1796319565,
-  "high": false,
+  "high": true,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during a trading session of the week of November 30 2026, any 1-minute candle for Gold (XAUUSD) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
+  "ts": 1796320966
  },
  "trap:0xec8bc5e3f5ffe4182fd5fb20827a5d74c2deb178fb23a8462f062ee7d92ae791": {
   "created": 1796319493,
@@ -2528,6 +2756,14 @@
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for Netflix, Inc.",
   "ts": 1796319937
  },
+ "trapmsg:0x24fdc1c096445fac542eb91f2514630522876775d72cfe052a3e5d56e33916b3:high": {
+  "cash": 0,
+  "ts": 1796320966
+ },
+ "trapmsg:0x54e162bd18852dd9bf0b9d95b02b1a6d8c49fea491993dd1d1024f964e5116ad:high": {
+  "cash": 0,
+  "ts": 1796320966
+ },
  "trapmsg:0x83b4ba9c5211e2948140859d7069ec77edcebf1eee32d49287a3eda48e736ac3:high": {
   "cash": 0,
   "ts": 1796319937
@@ -2540,9 +2776,21 @@
   "cash": 0,
   "ts": 1796319937
  },
+ "trapmsg:0xb2a6d12542220f719d29a7074d135e61e05848666fc445f3479877db2b6ceb15:high": {
+  "cash": 0,
+  "ts": 1796320966
+ },
  "trapmsg:0xb8c1f81b47a77ef2dcbcef02e4b480a4d62411f1af5cc9fa65bde22a4ea1280a:high": {
   "cash": 0,
   "ts": 1796319937
+ },
+ "trapmsg:0xd08aae5eb13b4f8b88c338528c25081f4e86212ca3a190377ba283e4dd229c3b:high": {
+  "cash": 0,
+  "ts": 1796320966
+ },
+ "trapmsg:0xeac0fe4d83534330921e4200446a71e0a86d154a18d4f559bccdedf367eed599:high": {
+  "cash": 0,
+  "ts": 1796320966
  },
  "trapmsg:0xec8bc5e3f5ffe4182fd5fb20827a5d74c2deb178fb23a8462f062ee7d92ae791:high": {
   "cash": 0,
@@ -2553,14 +2801,14 @@
   "ts": 1796319937
  },
  "traps:last": {
-  "ts": 1796319937
+  "ts": 1796320966
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796319937
+  "ts": 1796320966
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796319937
+  "ts": 1796320966
  }
 }

@@ -84,3 +84,8 @@
 {"kind": "trap", "key": "trapmsg:0xf4414968e20108429c607a90cc382886b6fe081e53c5f2ad32fcdaabd8a76107:high", "html": true, "sent_to": ["telegram"], "ts": 1796319937}
 {"kind": "trap", "key": "trapmsg:0xec8bc5e3f5ffe4182fd5fb20827a5d74c2deb178fb23a8462f062ee7d92ae791:high", "html": true, "sent_to": ["telegram"], "ts": 1796319937}
 {"kind": "trap", "key": "trapmsg:0x83b4ba9c5211e2948140859d7069ec77edcebf1eee32d49287a3eda48e736ac3:high", "html": true, "sent_to": ["telegram"], "ts": 1796319937}
+{"kind": "trap", "key": "trapmsg:0x24fdc1c096445fac542eb91f2514630522876775d72cfe052a3e5d56e33916b3:high", "html": true, "sent_to": ["telegram"], "ts": 1796320966}
+{"kind": "trap", "key": "trapmsg:0x54e162bd18852dd9bf0b9d95b02b1a6d8c49fea491993dd1d1024f964e5116ad:high", "html": true, "sent_to": ["telegram"], "ts": 1796320966}
+{"kind": "trap", "key": "trapmsg:0xb2a6d12542220f719d29a7074d135e61e05848666fc445f3479877db2b6ceb15:high", "html": true, "sent_to": ["telegram"], "ts": 1796320966}
+{"kind": "trap", "key": "trapmsg:0xd08aae5eb13b4f8b88c338528c25081f4e86212ca3a190377ba283e4dd229c3b:high", "html": true, "sent_to": ["telegram"], "ts": 1796320966}
+{"kind": "trap", "key": "trapmsg:0xeac0fe4d83534330921e4200446a71e0a86d154a18d4f559bccdedf367eed599:high", "html": true, "sent_to": ["telegram"], "ts": 1796320966}
