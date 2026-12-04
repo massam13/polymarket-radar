@@ -19,7 +19,7 @@ MAKER_MIN_CASH = _num("MAKER_MIN_CASH", 25)       # ordres « maker » relus sur
 MAKER_MAX_TX = int(_num("MAKER_MAX_TX", 3000))     # transactions relues au plus par scan (100 par requête, ~0,5 s)
 
 # --- Pièges de règlement (radar/traps.py) ---
-TRAPS_ENABLED = _num("TRAPS_ENABLED", 1) > 0
+TRAPS_ENABLED = _num("TRAPS_ENABLED", 0) > 0   # coupé le 04/12 à la demande de Tim (TRAPS_ENABLED=1 pour relancer)
 TRAP_HIGH = _num("TRAP_HIGH", 0.85)                # « Oui » au-dessus : le public croit l'événement acquis
 TRAP_ALERT_NEW = _num("TRAP_ALERT_NEW", 0) > 0      # 1 : alerter aussi dès la création (bruyant)
 
