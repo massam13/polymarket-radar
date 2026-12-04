@@ -47,10 +47,6 @@
   "cash": 1099.45,
   "ts": 1795986063
  },
- "bet:0x5a4dfa8663168bfe797d74c7fd0b4d9e13e8364c:0x91e20860241f7c90fcff5ec348a68f953bd66a02d5662ac26cab32ac1f904be6:0": {
-  "cash": 1071.71,
-  "ts": 1795794333
- },
  "bet:0x5b669b32a9169c43e6d623fc085dddc6c5031d0e:0x91e20860241f7c90fcff5ec348a68f953bd66a02d5662ac26cab32ac1f904be6:0": {
   "cash": 1313.99,
   "ts": 1795980648
@@ -638,10 +634,6 @@
  "log:bet:0x5a0d0c6eee71b96db16e5e271e0fa724be8dfa97:0xe992414a41f83529a51bab7cc7c176858cb33440775671ad6e522f6c5d9ce9a6:1": {
   "cash": 4897.00320009125,
   "ts": 1796127335
- },
- "log:bet:0x5a4dfa8663168bfe797d74c7fd0b4d9e13e8364c:0x91e20860241f7c90fcff5ec348a68f953bd66a02d5662ac26cab32ac1f904be6:0": {
-  "cash": 1071.7099996885188,
-  "ts": 1795794333
  },
  "log:bet:0x5a7b3328e8756579bfd364ba92c5c589c7bae9eb:0xb314f5dbf75919a34d4997e8b22e6793505e3377a690eaa11a75a2547e926bee:0": {
   "cash": 1708.1181556527602,
@@ -2476,6 +2468,12 @@
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Amazon.",
   "ts": 1796319937
  },
+ "trap:0x2bef3e56b987091d020d62f5001f8559ec560620499f521f2527b24b932d4355": {
+  "created": 1796398675,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if Anthropic's next Claude Opus model is made available to the general public between market creation and the specified date (ET).",
+  "ts": 1796399143
+ },
  "trap:0x2d3a7201dd82603deb7f49a22693c4f873d779b6bc76ef2e4b31bc5831c83f85": {
   "created": 1796319639,
   "high": false,
@@ -2505,6 +2503,12 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for South Korea ETF (EWY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
   "ts": 1796319937
+ },
+ "trap:0x391f4acda9df8553e1dce23b45ef8d6d2cf7e2d16d1db5f87d923e4d2d3c1201": {
+  "created": 1796398687,
+  "high": false,
+  "rule": "8+) is made available to the general public between market creation and the specified date (ET).",
+  "ts": 1796399143
  },
  "trap:0x39858a53f97b5b8e1002720a2c846be90b02e0c7310147473af5dc6933639211": {
   "created": 1796319564,
@@ -2824,6 +2828,12 @@
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Coinbase Global, Inc.",
   "ts": 1796319937
  },
+ "trap:0xbce115a9f47e3da6e50af4251e8fcaae9152e2958ea4442e33118e904ca4c5a6": {
+  "created": 1796398687,
+  "high": false,
+  "rule": "8+) is made available to the general public between market creation and the specified date (ET).",
+  "ts": 1796399143
+ },
  "trap:0xbd8dc7a0a900f609d319963c1246b568fa747bba45ed2e35bba1d59cce037243": {
   "created": 1796319493,
   "high": true,
@@ -2961,6 +2971,12 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during a trading session of December 2026, any 1-minute candle for Gold (XAUUSD) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
   "ts": 1796319937
+ },
+ "trap:0xed852a46e9be845e8ea4ccadd255a1fd045df7a4a688b7fa41393610ecf33b80": {
+  "created": 1796398675,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if Anthropic's next Claude Opus model is made available to the general public between market creation and the specified date (ET).",
+  "ts": 1796399143
  },
  "trap:0xf36edb44b661bacc57be95ed6a7062809e91a0aec6802f16aac62398dbbce69e": {
   "created": 1796305294,
@@ -3123,14 +3139,14 @@
   "ts": 1796319937
  },
  "traps:last": {
-  "ts": 1796398249
+  "ts": 1796399143
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796398249
+  "ts": 1796399143
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796398249
+  "ts": 1796399143
  }
 }
