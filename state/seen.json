@@ -2198,9 +2198,9 @@
  },
  "trap:0x01c9e64f772e6fe97c29ca3670d1334736000000000000000000000000000000": {
   "created": 1796320584,
-  "high": false,
+  "high": true,
   "rule": "Senate or House of Representatives holds a qualifying hearing on encryption and artificial intelligence or quantum computing between market creation and the specified date, 11:59 PM ET.",
-  "ts": 1796320966
+  "ts": 1796353265
  },
  "trap:0x01ca831c7e3612f4754dfc05a1d752ee68000000000000000000000000000000": {
   "created": 1796346600,
@@ -2282,9 +2282,9 @@
  },
  "trap:0x01e839c0c9629e7709ce1a4cf0bec9820e000000000000000000000000000000": {
   "created": 1796320585,
-  "high": false,
+  "high": true,
   "rule": "Senate or House of Representatives holds a qualifying hearing on encryption and artificial intelligence or quantum computing between market creation and the specified date, 11:59 PM ET.",
-  "ts": 1796320966
+  "ts": 1796353265
  },
  "trap:0x01ebc2d5e85718db5d50a87691e367e379000000000000000000000000000000": {
   "created": 1796308987,
@@ -3002,9 +3002,17 @@
   "cash": 0,
   "ts": 1796322655
  },
+ "trapmsg:0x01c9e64f772e6fe97c29ca3670d1334736000000000000000000000000000000:high": {
+  "cash": 0,
+  "ts": 1796353265
+ },
  "trapmsg:0x01ca831c7e3612f4754dfc05a1d752ee68000000000000000000000000000000:high": {
   "cash": 0,
   "ts": 1796352331
+ },
+ "trapmsg:0x01e839c0c9629e7709ce1a4cf0bec9820e000000000000000000000000000000:high": {
+  "cash": 0,
+  "ts": 1796353265
  },
  "trapmsg:0x13b53df601303bababd8c7e3e6b889542d7f89f435c7000d0aadbaa9f937ead6:high": {
   "cash": 0,
@@ -3099,14 +3107,14 @@
   "ts": 1796319937
  },
  "traps:last": {
-  "ts": 1796352331
+  "ts": 1796353265
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796352331
+  "ts": 1796353265
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796352331
+  "ts": 1796353265
  }
 }
