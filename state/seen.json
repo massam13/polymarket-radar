@@ -2204,9 +2204,9 @@
  },
  "trap:0x01ca831c7e3612f4754dfc05a1d752ee68000000000000000000000000000000": {
   "created": 1796346600,
-  "high": false,
+  "high": true,
   "rule": "This market will resolve to \"Yes\" if, between market creation and December 31, 2027, 11:59 PM ET, it is confirmed that an AI chip designed and developed by OpenAI and Broadcom under their chip-development partnership is being used to run inference for a publicly available OpenAI model in production.",
-  "ts": 1796346934
+  "ts": 1796352331
  },
  "trap:0x01cbf10fb33c89b2e9d674b8db37d74e2b000000000000000000000000000000": {
   "created": 1796320822,
@@ -3002,6 +3002,10 @@
   "cash": 0,
   "ts": 1796322655
  },
+ "trapmsg:0x01ca831c7e3612f4754dfc05a1d752ee68000000000000000000000000000000:high": {
+  "cash": 0,
+  "ts": 1796352331
+ },
  "trapmsg:0x13b53df601303bababd8c7e3e6b889542d7f89f435c7000d0aadbaa9f937ead6:high": {
   "cash": 0,
   "ts": 1796322655
@@ -3095,14 +3099,14 @@
   "ts": 1796319937
  },
  "traps:last": {
-  "ts": 1796351446
+  "ts": 1796352331
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796351446
+  "ts": 1796352331
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796351446
+  "ts": 1796352331
  }
 }
