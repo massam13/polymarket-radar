@@ -27,10 +27,6 @@
   "cash": 11840.78,
   "ts": 1796119262
  },
- "bet:0x4387cf455c43427fb863308193fc365f55e8bc65:0x8e00cd642ada2c18ededefa8c7c505a0ad37b9b44ac63376cbacfafbb22c2108:0": {
-  "cash": 9527.6,
-  "ts": 1795788935
- },
  "bet:0x46b7edcb05b8ad9721922eac52f912487ebd01c7:0x91e20860241f7c90fcff5ec348a68f953bd66a02d5662ac26cab32ac1f904be6:0": {
   "cash": 2167.67,
   "ts": 1795969853
@@ -155,6 +151,10 @@
   "cash": 5753.89,
   "ts": 1796138136
  },
+ "bet:0x8f28821a0be0f8d51bdb46a9a6295e8069edcae2:0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0:0": {
+  "cash": 3020.0,
+  "ts": 1796393740
+ },
  "bet:0x90bdb98dd7cf57e7a573e61faf2d8e82da18b143:0x91e20860241f7c90fcff5ec348a68f953bd66a02d5662ac26cab32ac1f904be6:0": {
   "cash": 4938.9,
   "ts": 1795977934
@@ -243,10 +243,6 @@
   "cash": 10390.980000076894,
   "ts": 1796230863
  },
- "log:bet:0x0b818c8b1245753ed16a08a1a878158caf73b9fb:0xa77e6446c84d18adab8a037db2ff9aaa6ca97b8bb69e6e4163c6fbb693fe8a91:0": {
-  "cash": 1900.0000005214365,
-  "ts": 1795788071
- },
  "log:bet:0x1027e23d479c489249d7bf94d30de150502d8f1e:0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8:1": {
   "cash": 7500.0,
   "ts": 1796138136
@@ -274,6 +270,10 @@
  "log:bet:0x12d6cccfc7470a3f4bafc53599a4779cbf2cf2a8:0xbf7a9da08326512f76129d4accf9f7d852dbf1cb7dd2c512479ff40c872f5659:1": {
   "cash": 2806.596279,
   "ts": 1795854647
+ },
+ "log:bet:0x138fce66178b996650d8da53fc8302d611cdae9b:0x83ac99b995e6aa67ae16dcff9379400b1bb7deaa5d6a12688d7834577060142c:0": {
+  "cash": 1000.0000000534361,
+  "ts": 1796393740
  },
  "log:bet:0x153c9a7d3e402ba48dfd71e020eb23348fb6b2de:0x6205ecee5da83382be096d7264b9dc45d9702a76856eea6b668cc50576929744:1": {
   "cash": 1122.0,
@@ -495,10 +495,6 @@
   "cash": 1000.0000001413965,
   "ts": 1796069734
  },
- "log:bet:0x4387cf455c43427fb863308193fc365f55e8bc65:0x8e00cd642ada2c18ededefa8c7c505a0ad37b9b44ac63376cbacfafbb22c2108:0": {
-  "cash": 9527.600000817447,
-  "ts": 1795788935
- },
  "log:bet:0x448861155279dbf833d041b963e3ac854599e319:0x162e356bfab7ad18fe4e3029d5811d9a95fce95d93858b42924a3b9ffbcf1a93:1": {
   "cash": 1705.4625469999999,
   "ts": 1795972533
@@ -616,8 +612,8 @@
   "ts": 1796050863
  },
  "log:bet:0x58b3380f71bd6c706dd398a5e60bde55fa3a653c:0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8:1": {
-  "cash": 8167.968330123564,
-  "ts": 1796332537
+  "cash": 12270.279639117532,
+  "ts": 1796393740
  },
  "log:bet:0x58b3380f71bd6c706dd398a5e60bde55fa3a653c:0x97c0b1316b8d9ba677414e8a682948e7560c1af60fc239b085a68cc467c21f23:1": {
   "cash": 2297.2768,
@@ -1708,6 +1704,12 @@
   "rule": "This market will resolve to \"Yes\" if Curve448 is broken between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796320966
  },
+ "trap:0x0123cecfa3316a108494e7d5bb33c2ecbf000000000000000000000000000000": {
+  "created": 1796393370,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if Donald Trump makes any public statement in which he praises the listed individual between market creation and the specified date (ET).",
+  "ts": 1796393740
+ },
  "trap:0x012628f275c012b344b5db5e856761074a000000000000000000000000000000": {
   "created": 1796305184,
   "high": false,
@@ -1876,11 +1878,23 @@
   "rule": "This market will resolve to \"Yes\" if Donald Trump meets with Vladimir Putin between market creation and the listed date, 11:59 PM ET.",
   "ts": 1796391053
  },
+ "trap:0x01634d0f98a7713bbb6b3d00cdb24a4765000000000000000000000000000000": {
+  "created": 1796393370,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if Donald Trump makes any public statement in which he praises the listed individual between market creation and the specified date (ET).",
+  "ts": 1796393740
+ },
  "trap:0x01642500a4135d11602d6d1a946081c20e000000000000000000000000000000": {
   "created": 1796390795,
   "high": false,
   "rule": "This market will resolve to \"Yes\" if Donald Trump meets with Vladimir Putin between market creation and the listed date, 11:59 PM ET.",
   "ts": 1796391053
+ },
+ "trap:0x01650fa5111c073829c580bfd3bf1ed699000000000000000000000000000000": {
+  "created": 1796393370,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if Donald Trump makes any public statement in which he praises the listed individual between market creation and the specified date (ET).",
+  "ts": 1796393740
  },
  "trap:0x01658fd95f9a6d55ff1963fc085997e674000000000000000000000000000000": {
   "created": 1796305192,
@@ -2068,6 +2082,12 @@
   "rule": "This market will resolve to \"Yes\" if a Brainpool curve is broken between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796320966
  },
+ "trap:0x019faf9d45bdbb227c9c2a49d387620264000000000000000000000000000000": {
+  "created": 1796393370,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if Donald Trump makes any public statement in which he praises the listed individual between market creation and the specified date (ET).",
+  "ts": 1796393740
+ },
  "trap:0x019fc34bfd2bea503addb68da849586601000000000000000000000000000000": {
   "created": 1796320862,
   "high": false,
@@ -2091,6 +2111,12 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if Curve25519 is broken between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796320966
+ },
+ "trap:0x01a71df0facd7297696e2e7677219ead1d000000000000000000000000000000": {
+  "created": 1796393370,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if Donald Trump makes any public statement in which he praises the listed individual between market creation and the specified date (ET).",
+  "ts": 1796393740
  },
  "trap:0x01ab094ce740838c55d0b3bf7ebcb40d31000000000000000000000000000000": {
   "created": 1796320829,
@@ -3093,14 +3119,14 @@
   "ts": 1796319937
  },
  "traps:last": {
-  "ts": 1796392861
+  "ts": 1796393740
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796392861
+  "ts": 1796393740
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796392861
+  "ts": 1796393740
  }
 }
