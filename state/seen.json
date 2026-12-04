@@ -576,8 +576,8 @@
   "ts": 1795811449
  },
  "log:bet:0x5400eae7fd1cca4c6edb72d0745c18a433551342:0xb7e58bb8beb863161f6e85c1ee06f1f912125bbab0f0eddf2c40f6967aecbef6:0": {
-  "cash": 1377.0140902744126,
-  "ts": 1796345160
+  "cash": 2627.034090014611,
+  "ts": 1796346091
  },
  "log:bet:0x551e72eda42a5ab39d6d78239a1d9bbb5db6b0e0:0x46ca741da4abd7ffa993f59ac65bfe83de43ae027accac71d263a493e44064e7:0": {
   "cash": 1215.432585,
@@ -1662,6 +1662,12 @@
   "rule": "This market will resolve to \"Yes\" if secp256k1 is broken between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796320966
  },
+ "trap:0x010a2bae9b0dd1c226f20acc45128928b0000000000000000000000000000000": {
+  "created": 1796345774,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if the State of Virginia enacts a law or constitutional provision that establishes a statewide moratorium on new data centers between market creation and December 31, 2027, 11:59 PM ET.",
+  "ts": 1796346091
+ },
  "trap:0x010b053fb5cef5590311b3d444ab3a36ca000000000000000000000000000000": {
   "created": 1796331248,
   "high": false,
@@ -1704,11 +1710,23 @@
   "rule": "This market will resolve to \"Yes\" if the entity specified in the title is publicly confirmed as having made a finding that was a subject of the briefing described below, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
   "ts": 1796311850
  },
+ "trap:0x011d1529dbfc583ad58edf1cca7a189bd1000000000000000000000000000000": {
+  "created": 1796345769,
+  "high": false,
+  "rule": "4 to Part 744 of the Export Administration Regulations, 15 CFR Part 744) by the US Department of Commerce\u2019s Bureau of Industry and Security (BIS) between market creation and December 31, 2027, 11:59 PM ET.",
+  "ts": 1796346091
+ },
  "trap:0x011d83e2393a0cdd955066ddd913deec8d000000000000000000000000000000": {
   "created": 1796331246,
   "high": false,
   "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
   "ts": 1796331663
+ },
+ "trap:0x011dee654024f612ba7756f9abed6bb3e2000000000000000000000000000000": {
+  "created": 1796345767,
+  "high": false,
+  "rule": "4 to Part 744 of the Export Administration Regulations, 15 CFR Part 744) by the US Department of Commerce\u2019s Bureau of Industry and Security (BIS) between market creation and December 31, 2027, 11:59 PM ET.",
+  "ts": 1796346091
  },
  "trap:0x011f2aa6b607358d7b81d7d19add7cc516000000000000000000000000000000": {
   "created": 1796320821,
@@ -1901,6 +1919,12 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
   "ts": 1796331663
+ },
+ "trap:0x016e68fb7f8b8a5b05782150fa8a31738a000000000000000000000000000000": {
+  "created": 1796345765,
+  "high": false,
+  "rule": "4 to Part 744 of the Export Administration Regulations, 15 CFR Part 744) by the US Department of Commerce\u2019s Bureau of Industry and Security (BIS) between market creation and December 31, 2027, 11:59 PM ET.",
+  "ts": 1796346091
  },
  "trap:0x0172b2b362e8ac7f4a4dc68ab7fb52d0e9000000000000000000000000000000": {
   "created": 1796331249,
@@ -2105,6 +2129,12 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the trading window (defined below) of any trading day in December 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" pri",
   "ts": 1796305536
+ },
+ "trap:0x01af149b237d9d669f365ad87cddefd4e2000000000000000000000000000000": {
+  "created": 1796345768,
+  "high": false,
+  "rule": "4 to Part 744 of the Export Administration Regulations, 15 CFR Part 744) by the US Department of Commerce\u2019s Bureau of Industry and Security (BIS) between market creation and December 31, 2027, 11:59 PM ET.",
+  "ts": 1796346091
  },
  "trap:0x01b438a1c88d008170d47d64e9128b403b000000000000000000000000000000": {
   "created": 1796320141,
@@ -3043,14 +3073,14 @@
   "ts": 1796319937
  },
  "traps:last": {
-  "ts": 1796345160
+  "ts": 1796346091
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796345160
+  "ts": 1796346091
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796345160
+  "ts": 1796346091
  }
 }
