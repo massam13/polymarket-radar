@@ -1790,9 +1790,9 @@
  },
  "trap:0x0139eb0d60ef9bcdcc580db21d834fd2b5000000000000000000000000000000": {
   "created": 1796320584,
-  "high": false,
+  "high": true,
   "rule": "Senate or House of Representatives holds a qualifying hearing on encryption and artificial intelligence or quantum computing between market creation and the specified date, 11:59 PM ET.",
-  "ts": 1796320966
+  "ts": 1796349658
  },
  "trap:0x013b48897abdf6bac4e9458c26a130afb7000000000000000000000000000000": {
   "created": 1796320870,
@@ -2994,6 +2994,10 @@
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for Netflix, Inc.",
   "ts": 1796319937
  },
+ "trapmsg:0x0139eb0d60ef9bcdcc580db21d834fd2b5000000000000000000000000000000:high": {
+  "cash": 0,
+  "ts": 1796349658
+ },
  "trapmsg:0x017aa84541756682fe9e55dbe03581456e000000000000000000000000000000:high": {
   "cash": 0,
   "ts": 1796322655
@@ -3091,14 +3095,14 @@
   "ts": 1796319937
  },
  "traps:last": {
-  "ts": 1796348733
+  "ts": 1796349658
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796348733
+  "ts": 1796349658
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796348733
+  "ts": 1796349658
  }
 }
