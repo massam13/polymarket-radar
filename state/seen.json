@@ -1928,9 +1928,9 @@
  },
  "trap:0x01750327bc846fad7504d19f4a23b7e761000000000000000000000000000000": {
   "created": 1796313061,
-  "high": false,
+  "high": true,
   "rule": "This market will resolve to \"Yes\" if technical details of a finding that was a subject of the briefing described below are publicly released and identified as concerning the briefing between market creation and the specified date, 11:59 PM ET.",
-  "ts": 1796313665
+  "ts": 1796405452
  },
  "trap:0x0178a1dee80c7476b56578034689e335c7000000000000000000000000000000": {
   "created": 1796313059,
@@ -2834,9 +2834,9 @@
  },
  "trap:0xbce115a9f47e3da6e50af4251e8fcaae9152e2958ea4442e33118e904ca4c5a6": {
   "created": 1796398687,
-  "high": false,
+  "high": true,
   "rule": "8+) is made available to the general public between market creation and the specified date (ET).",
-  "ts": 1796399143
+  "ts": 1796405452
  },
  "trap:0xbd8dc7a0a900f609d319963c1246b568fa747bba45ed2e35bba1d59cce037243": {
   "created": 1796319493,
@@ -3034,6 +3034,10 @@
   "cash": 0,
   "ts": 1796349658
  },
+ "trapmsg:0x01750327bc846fad7504d19f4a23b7e761000000000000000000000000000000:high": {
+  "cash": 0,
+  "ts": 1796405452
+ },
  "trapmsg:0x017aa84541756682fe9e55dbe03581456e000000000000000000000000000000:high": {
   "cash": 0,
   "ts": 1796322655
@@ -3110,6 +3114,10 @@
   "cash": 0,
   "ts": 1796319937
  },
+ "trapmsg:0xbce115a9f47e3da6e50af4251e8fcaae9152e2958ea4442e33118e904ca4c5a6:high": {
+  "cash": 0,
+  "ts": 1796405452
+ },
  "trapmsg:0xbd8dc7a0a900f609d319963c1246b568fa747bba45ed2e35bba1d59cce037243:high": {
   "cash": 0,
   "ts": 1796321734
@@ -3143,14 +3151,14 @@
   "ts": 1796319937
  },
  "traps:last": {
-  "ts": 1796404536
+  "ts": 1796405452
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796404536
+  "ts": 1796405452
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796404536
+  "ts": 1796405452
  }
 }
