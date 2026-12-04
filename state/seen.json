@@ -247,6 +247,10 @@
   "cash": 7500.0,
   "ts": 1796138136
  },
+ "log:bet:0x1027e23d479c489249d7bf94d30de150502d8f1e:0xa5f8a44504de30fa36fff2406b2b27b3d15476ed50448e4fc3ead4861d8a5e3e:0": {
+  "cash": 2726.3357207877343,
+  "ts": 1796391053
+ },
  "log:bet:0x126266f57f9812c42daaf69767f622ad36ce056f:0x3c7507dd1bc657badd37831e75cfe4865eba54f0f237129b22698791b9383f53:0": {
   "cash": 1549.7546899999998,
   "ts": 1796329851
@@ -759,10 +763,6 @@
   "cash": 3319.9999993222527,
   "ts": 1795959938
  },
- "log:bet:0x6bdbbbf6b7a21c1bb1e83d5ba4c01ac1c4b64496:0x2dcbc71a3f8108936e768b503d565fbda7a644b2a0bd9ed45f74982a2bb11fba:1": {
-  "cash": 1798.319401419276,
-  "ts": 1795786249
- },
  "log:bet:0x6c3c1c9b4fb802a167a5546ae78989a91e561bc1:0xdbe93b5a701f36076a560fa4b9ba59e365a6e8e2ea6a83764640010657277ca4:1": {
   "cash": 1900.000000192824,
   "ts": 1796338863
@@ -1138,10 +1138,6 @@
  "log:bet:0x9908053b605b55c48c3b45cb269033091056062c:0x352b48203f4838cf28f6065ac9d55798c411664723749f3166f0abe3bf64efa4:0": {
   "cash": 11132.07,
   "ts": 1796175933
- },
- "log:bet:0x9a05adbecf41908cecd66103e565cffe74e394e2:0xa77e6446c84d18adab8a037db2ff9aaa6ca97b8bb69e6e4163c6fbb693fe8a91:0": {
-  "cash": 2799.999088,
-  "ts": 1795786249
  },
  "log:bet:0x9aa0ab7a83d7241e6f1b0ab614ab6c71cbd2b7c6:0xcc100766ebc6f6f29b53aed3867d6b4457f28681878b3c09ca93da28dca7a6df:0": {
   "cash": 1277.577259982562,
@@ -1866,6 +1862,18 @@
   "rule": "com allows users to add an SSH key that uses a post-quantum signature algorithm and use it to authenticate Git operations over SSH between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796320966
  },
+ "trap:0x0161158f720ace6acc62eb5a1389457a51000000000000000000000000000000": {
+  "created": 1796390797,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if Donald Trump meets with Vladimir Putin between market creation and the listed date, 11:59 PM ET.",
+  "ts": 1796391053
+ },
+ "trap:0x01642500a4135d11602d6d1a946081c20e000000000000000000000000000000": {
+  "created": 1796390795,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if Donald Trump meets with Vladimir Putin between market creation and the listed date, 11:59 PM ET.",
+  "ts": 1796391053
+ },
  "trap:0x01658fd95f9a6d55ff1963fc085997e674000000000000000000000000000000": {
   "created": 1796305192,
   "high": false,
@@ -2141,6 +2149,12 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if, between market creation and December 31, 2027, 11:59 PM ET, a Qualifying Deal between Etched and a major AI lab is announced.",
   "ts": 1796346934
+ },
+ "trap:0x01bf258e5efc3ed868881eca5a32471501000000000000000000000000000000": {
+  "created": 1796390796,
+  "high": false,
+  "rule": "This market will resolve to \"Yes\" if Donald Trump meets with Vladimir Putin between market creation and the listed date, 11:59 PM ET.",
+  "ts": 1796391053
  },
  "trap:0x01c44b3824fcbb79008cffe9a619f4351e000000000000000000000000000000": {
   "created": 1796320823,
@@ -3071,14 +3085,14 @@
   "ts": 1796319937
  },
  "traps:last": {
-  "ts": 1796390142
+  "ts": 1796391053
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796390142
+  "ts": 1796391053
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796390142
+  "ts": 1796391053
  }
 }
