@@ -176,7 +176,7 @@ def message(site: dict, lines: list[str]) -> str:
     parts.append(f'<a href="{e(site["link"])}">Voir la page</a>')
     if site.get("market"):
         label, url = site["market"]
-        parts[-1] += f' · <a href="{e(url)}">Marché : {e(label)}</a>'
+        parts[-1] += f' · <a href="{e(url)}">Marché : {e(label, quote=False)}</a>'
     return "\n".join(parts)
 
 
