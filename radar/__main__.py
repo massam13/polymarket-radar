@@ -9,7 +9,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import chain, config, notify, report, traps, watch
+from . import chain, config, notify, report, sitewatch, traps, watch
 from . import polymarket as pm
 from .scoring import (crowd_wallets, fmt_usd, group_buys, hedged, is_longshot, is_news_topic, price_context, is_same_day_market, market_move, move_drivers,
                       prelim_score, score_bet, score_parts, theme_burst, theme_clusters, theme_keys)
@@ -329,12 +329,17 @@ def run(lookback_min: int, dry_run: bool) -> int:
         for key, text in traps.check(seen, now):
             alerts.append({"kind": "trap", "key": key, "text": text, "html": True})
 
+    # 3 ter) Veille de sites (doc et app Variational…) : ce qui change avant l'annonce
+    if config.SITEWATCH_ENABLED:
+        for key, text in sitewatch.check(seen, now):
+            alerts.append({"kind": "site", "key": f"{key}:{now}", "text": text, "html": True})
+
     # 4) Envoi + mémoire
     for a in alerts:
         print("\n" + a["text"])
         channels = [] if dry_run else notify.send(a["text"], as_html=a.get("html", False))
         a["sent_to"], a["ts"] = channels, now
-        if a["kind"] != "watch":
+        if a["kind"] not in ("watch", "site"):  # leur état est déjà dans seen (clé sans l'horodatage)
             seen[a["key"]] = {"ts": now, "cash": a.get("cash", 0)}
     if not dry_run:
         save_seen(seen, now)

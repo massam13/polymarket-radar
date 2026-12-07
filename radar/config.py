@@ -23,6 +23,9 @@ TRAPS_ENABLED = _num("TRAPS_ENABLED", 0) > 0   # coupé le 04/12 à la demande d
 TRAP_HIGH = _num("TRAP_HIGH", 0.85)                # « Oui » au-dessus : le public croit l'événement acquis
 TRAP_ALERT_NEW = _num("TRAP_ALERT_NEW", 0) > 0      # 1 : alerter aussi dès la création (bruyant)
 
+# --- Veille de sites (radar/sitewatch.py) ---
+SITEWATCH_ENABLED = _num("SITEWATCH_ENABLED", 1) > 0  # doc et app Variational (ajouté le 07/12)
+
 # --- Paris suspects ---
 MIN_GROUP_CASH = _num("MIN_GROUP_CASH", 1000)      # mise cumulée minimale d'un compte sur une issue
 MAX_PRICE = _num("MAX_PRICE", 0.35)                # au-delà, l'issue n'est plus « improbable »
