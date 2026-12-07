@@ -7,10 +7,12 @@ quelques comptes, avant toute grosse annonce. On suit donc :
 - la phrase « trading API … not yet available » de la page API (sa disparition = ouverture) ;
 - la page $VAR (date limite du premier envoi, répartition équipe / investisseurs…) ;
 - l'index de la doc (nouvelles pages : claim, tokenomics…) ;
-- l'app Omni : nouvelles pages (/airdrop, /claim…) et nouvelles dates écrites dans le code.
+- l'app Omni : nouvelles pages (/airdrop, /claim…) et nouvelles dates écrites dans le code ;
+- le canal Telegram d'annonces, copie automatique des annonces du Discord, lisible sans compte (ajouté le 07/12) :
+  chaque nouvelle annonce, sauf les simples cotations de marchés.
 
 Au premier passage on enregistre l'état sans rien envoyer. Ensuite, une alerte par source qui a changé.
-Pour ajouter un site : une entrée dans SITES (types : checklist, phrases, page, index, app).
+Pour ajouter un site : une entrée dans SITES (types : checklist, phrases, page, index, app, telegram).
 """
 from __future__ import annotations
 
@@ -34,6 +36,9 @@ SITES = [
      "url": f"{DOCS}/llms.txt", "link": DOCS, "market": MARKET},
     {"id": "variational:app", "name": "Variational · code de l'app Omni", "kind": "app",
      "url": "https://omni.variational.io", "link": "https://omni.variational.io", "market": MARKET},
+    {"id": "variational:telegram", "name": "Variational · annonces (Discord, via Telegram)", "kind": "telegram",
+     "url": "https://t.me/s/variational_io", "link": "https://t.me/variational_io", "market": MARKET,
+     "skip": ["Listing ≠ endorsement", "New Market Listed", "Delisting Notice", "Market(s) Delisted"]},
 ]
 
 MAX_LINES = 6  # lignes de détail par alerte
@@ -109,6 +114,20 @@ def snap_app(base: str, fetch) -> dict:
     return {"routes": routes, "dates": dates, "schedule_end": max(schedule, default="")}
 
 
+def snap_telegram(text: str) -> dict[str, str]:
+    """Aperçu web d'un canal Telegram public (t.me/s/<canal>) : {numéro du message: texte}, 20 derniers messages."""
+    out: dict[str, str] = {}
+    for part in re.split(r'(?=<div class="tgme_widget_message_wrap)', text)[1:]:
+        post = re.search(r'data-post="[^"/]+/(\d+)"', part)
+        body = re.search(r'<div class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>', part, re.S)
+        if post:
+            txt = html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<br\s*/?>", "\n", body.group(1)))) if body else ""
+            txt = re.sub(r"^\s*New announcement from \S+ in Discord:\s*", "", txt)
+            txt = re.sub(r"\s*(X Post|@ ?here|@ ?everyone)\s*", " ", txt)
+            out[post.group(1)] = _cut(" ".join(txt.split()), 500) or "(message sans texte : image, vidéo ou sondage)"
+    return out
+
+
 def snapshot(site: dict, fetch) -> object:
     kind = site["kind"]
     if kind == "app":
@@ -122,6 +141,8 @@ def snapshot(site: dict, fetch) -> object:
         snap = snap_page(text)
     elif kind == "index":
         snap = snap_index(text)
+    elif kind == "telegram":
+        snap = snap_telegram(text)
     else:
         raise ValueError(f"type inconnu : {kind}")
     if not snap:
@@ -135,7 +156,7 @@ def _cut(s: str, n: int = 180) -> str:
     return s if len(s) <= n else s[:n - 1] + "…"
 
 
-def diff(kind: str, old, new) -> list[str]:
+def diff(kind: str, old, new, site: dict | None = None) -> list[str]:
     out: list[str] = []
     if kind == "checklist":
         for label, done in new.items():
@@ -158,6 +179,11 @@ def diff(kind: str, old, new) -> list[str]:
     elif kind == "index":
         out += [f"Nouvelle page : {title} ({url})" for url, title in new.items() if url not in old]
         out += [f"Page retirée : {title}" for url, title in old.items() if url not in new]
+    elif kind == "telegram":
+        last = max((int(k) for k in old), default=0)
+        skip = (site or {}).get("skip", [])
+        out += [f"Annonce n° {k} : {txt}" for k, txt in sorted(new.items(), key=lambda kv: int(kv[0]))
+                if int(k) > last and not any(s in txt for s in skip)]
     elif kind == "app":
         out += [f"Nouvelle page dans l'app : {r}" for r in new["routes"] if r not in old["routes"]]
         out += [f"Page retirée de l'app : {r}" for r in old["routes"] if r not in new["routes"]]
@@ -195,7 +221,7 @@ def check(seen: dict, now: int, fetch=None, sites: list[dict] | None = None) -> 
                 prev["ts"] = now  # garder l'ancien état pour la prochaine comparaison
             continue
         if prev is not None:
-            lines = diff(site["kind"], prev["snap"], snap)
+            lines = diff(site["kind"], prev["snap"], snap, site)
             if lines:
                 out.append((key, message(site, lines)))
         seen[key] = {"ts": now, "snap": snap}

@@ -86,6 +86,24 @@ class TestVeilleDeSites(unittest.TestCase):
         out = dict(sw.check(seen, 3000, pages(**{"u/roadmap": ROADMAP.replace("[ ] Launch", "[x] Launch")}), SITES))
         self.assertIn("Launch of the $VAR token", out["site:t:checklist"])
 
+    def test_annonces_telegram(self):
+        def post(n, body):
+            return (f'<div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message" '
+                    f'data-post="chan/{n}"><div class="tgme_widget_message_text js-message_text" dir="auto">{body}'
+                    f'</div><time datetime="2026-12-07T14:13:04+00:00">14:13</time></div></div>')
+        base = post(477, "New announcement from a in Discord:<br/><br/>$LRCX perps are now live. Listing ≠ endorsement.")
+        tg = [site("telegram", "u/tg", skip=["Listing ≠ endorsement"])]
+        seen = {}
+        self.assertEqual(sw.check(seen, 1000, {"u/tg": base}.__getitem__, tg), [])
+        new = (base + post(478, "New announcement from a in Discord:<br/>$EURUSD swap is now live. Listing ≠ endorsement.")
+               + post(479, "New announcement from b in Discord:<br/>The first cutoff is <b>December 20</b> &amp; TGE soon."
+                           "<br/>X Post<br/>@ here"))
+        [(key, text)] = sw.check(seen, 2000, {"u/tg": new}.__getitem__, tg)
+        self.assertIn("Annonce n° 479 : The first cutoff is December 20 &amp; TGE soon.", text)
+        self.assertNotIn("EURUSD", text)
+        self.assertNotIn("X Post", text)
+        self.assertEqual(sw.check(seen, 3000, {"u/tg": new}.__getitem__, tg), [])
+
     def test_lien_markdown_nettoye(self):
         snap = sw.snap_checklist("* [x] Enable read-only [Omni API](https://x/api.md)\n")
         self.assertEqual(snap, {"Enable read-only Omni API": True})
