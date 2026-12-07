@@ -559,10 +559,6 @@
   "cash": 3000.0,
   "ts": 1796204737
  },
- "log:bet:0x521bf1c6a5435219b599127d85b7afe28758db60:0xe944062b6d02b59c5f6c39cd4d35538918053c0c7e5f8d7fa0ab1d4edb9baa46:0": {
-  "cash": 1642.6787,
-  "ts": 1796072461
- },
  "log:bet:0x524db836890e08aceb3abcdee98d44240e324495:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 12322.564340267581,
   "ts": 1796473848
@@ -654,6 +650,10 @@
  "log:bet:0x60a92c8620846d81f5ea17b0564e0d4b7c545a71:0x128e8e725fff25f7ab942cbdae8eca9ed287ea8efc6cfa1cc9b1230f2fca2162:0": {
   "cash": 3000.0000009216483,
   "ts": 1796195737
+ },
+ "log:bet:0x60a92c8620846d81f5ea17b0564e0d4b7c545a71:0x66c019714a598f639a16c982d67a99258cbbb5173a1025456bab971d88fdddca:0": {
+  "cash": 2600.0000000754076,
+  "ts": 1796678144
  },
  "log:bet:0x60a92c8620846d81f5ea17b0564e0d4b7c545a71:0xa01d48a973e40770719dab42faf1aeae5da4376d9eca46e77265c7551d1be0f7:0": {
   "cash": 1400.0000000399998,
@@ -1460,9 +1460,9 @@
   "ts": 1796521534
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.878,
-  "ref": 0.865,
-  "ts": 1796677260
+  "last": 0.8514999999999999,
+  "ref": 0.8514999999999999,
+  "ts": 1796678144
  },
  "report:hourly": {
   "ts": 1796677260
@@ -1473,7 +1473,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1796677260
+  "ts": 1796678144
  },
  "site:variational:app": {
   "snap": {
@@ -1502,7 +1502,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1796677260
+  "ts": 1796678144
  },
  "site:variational:index": {
   "snap": {
@@ -1580,7 +1580,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1796677260
+  "ts": 1796678144
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1622,7 +1622,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1796677260
+  "ts": 1796678144
  },
  "site:variational:telegram": {
   "snap": {
@@ -1647,7 +1647,7 @@
    "477": "Lam Research`$LRCX` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/LRCX",
    "478": "A swap on Euros `$EURUSD` is now live with zero fees, up to 50x leverage, and direct TradFi liquidity. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/swap/EURUSDS"
   },
-  "ts": 1796677260
+  "ts": 1796678144
  },
  "site:variational:token": {
   "snap": [
@@ -1662,7 +1662,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1796677260
+  "ts": 1796678144
  },
  "trap:0x010147a0f34c1ea2fa5859978cdffe7f37000000000000000000000000000000": {
   "created": 1796311503,
@@ -3217,10 +3217,10 @@
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796677260
+  "ts": 1796678144
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796677260
+  "ts": 1796678144
  }
 }
