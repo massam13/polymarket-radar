@@ -631,6 +631,10 @@
   "cash": 1295.548299739991,
   "ts": 1796170534
  },
+ "log:bet:0x5a0d0c6eee71b96db16e5e271e0fa724be8dfa97:0x8715e08c49db26dfdaa915c5bf9919e53c57d9ec5b20729f2b70514df3fbef1c:0": {
+  "cash": 1932.4341993688,
+  "ts": 1796671997
+ },
  "log:bet:0x5a0d0c6eee71b96db16e5e271e0fa724be8dfa97:0xe992414a41f83529a51bab7cc7c176858cb33440775671ad6e522f6c5d9ce9a6:1": {
   "cash": 4897.00320009125,
   "ts": 1796127335
@@ -638,6 +642,10 @@
  "log:bet:0x5abfa4149288def675094d04d06e15c7602b555f:0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0:0": {
   "cash": 1976.1800017840571,
   "ts": 1796575539
+ },
+ "log:bet:0x5b6331e7ff0831a3fe2ed12004747db1a9c911a4:0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8:1": {
+  "cash": 5787.330005067103,
+  "ts": 1796671997
  },
  "log:bet:0x5cd7f5d67f817b61fbf899a3dfeaa7e49c893b15:0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8:1": {
   "cash": 4506.35203,
@@ -714,10 +722,6 @@
  "log:bet:0x6a07c9bc1e51654b59d8caa7844b6fab6d39570f:0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0:0": {
   "cash": 1977.2090165690001,
   "ts": 1796135452
- },
- "log:bet:0x6a07c9bc1e51654b59d8caa7844b6fab6d39570f:0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8:1": {
-  "cash": 2102.526649686434,
-  "ts": 1796067052
  },
  "log:bet:0x6bab41a0dc40d6dd4c1a915b8c01969479fd1292:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 19820.758400000002,
@@ -842,10 +846,6 @@
  "log:bet:0x7b1e43bb64032864c11e3d2f782414c78b2a71dc:0xf36edb44b661bacc57be95ed6a7062809e91a0aec6802f16aac62398dbbce69e:0": {
   "cash": 4237.155799380343,
   "ts": 1796555734
- },
- "log:bet:0x7b7ab681a573387597803893aedfa57469f69bdb:0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8:1": {
-  "cash": 1451.549999945357,
-  "ts": 1796066137
  },
  "log:bet:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 10113.79133755259,
@@ -1460,9 +1460,9 @@
   "ts": 1796521534
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.8735,
-  "ref": 0.8485,
-  "ts": 1796670061
+  "last": 0.8815,
+  "ref": 0.8815,
+  "ts": 1796671997
  },
  "report:hourly": {
   "ts": 1796670061
@@ -1473,7 +1473,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1796670061
+  "ts": 1796671997
  },
  "site:variational:app": {
   "snap": {
@@ -1502,7 +1502,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1796670061
+  "ts": 1796671997
  },
  "site:variational:index": {
   "snap": {
@@ -1580,7 +1580,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1796670061
+  "ts": 1796671997
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1622,7 +1622,32 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1796670061
+  "ts": 1796671997
+ },
+ "site:variational:telegram": {
+  "snap": {
+   "459": "Welcome back to the Variational biweekly update! Product \u2022 The most recent mainnet release was v0.40.1 \u25e6 Scale Orders: New order type for automated limit order placement \u25e6 \u201cCancel All\u201d functionality for open orders \u25e6 Continued improvements to order form spread depth display \u25e6 First Public Mainnet Trading Competition Community \u2022 The Variational public mainnet was launched . Signing up to the platform no longer requires a referral code. \u2022 We just launched our largest trading competition yet , wit\u2026",
+   "460": "iShares MSCI Brazil Small-Cap ETF `$EWZS` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/EWZS",
+   "461": "Pfizer`$PFE` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/PFE",
+   "462": "Hut 8`$HUT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/HUT",
+   "463": "For week 49 of the Omni points program, 150,000 points were distributed across 29,296 accounts.",
+   "464": "Tencent`$TENCENT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/TENCENT",
+   "465": "Popmart`$POPMART` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/POPMART",
+   "466": "Early access to the Omni API is now available in testnet. Experiment with the new API to power scripts, agents, and automated trading strategies before the API is released to mainnet. Image We are releasing an early preview of the API to gather feedback and iterate together with the community. Omni\u2019s API is a REST API with intentionally low rate limits to start. Additional endpoints and a websocket API will be released after early access. Feedback and questions can be shared in Discord. Read th\u2026",
+   "467": "Tempus AI`$TEM` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/TEM",
+   "468": "Alibaba`$BABA` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/BABA",
+   "469": "For week 50 of the Omni points program, 150,000 points were distributed across 29,541 accounts.",
+   "470": "Welcome back to the Variational biweekly update! Product \u2022 The most recent mainnet release was v0.40.4 \u25e6 The Omni API was released to testnet in early access. \u25e6 Rolled market depth display out to all users. Community \u2022 We announced our Series B fundraise of $110M at a $1.5B valuation , covered by Bloomberg . \u2022 Variational co-founder @ mr_plumpkin went on a live X Space to answer questions from traders. \u2022 Korean research group Four Pillars covered Variational\u2019s liquidity aggregation model . \u2022 Va\u2026",
+   "471": "Synopsys`$SNPS` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/SNPS",
+   "472": "The VAR Airdrop Program Terms and Conditions are now live in the Omni app. The VAR Airdrop Program Terms and Conditions and registration process are available from December 1, 2026 to 00:00 UTC on February 27, 2027. VAR will be distributed in two waves: \u27a1\ufe0f At TGE: complete the registration process and sign before the initial cutoff to receive your tokens at TGE. We'll share the first cutoff date alongside other TGE and tokenomics info in the coming weeks. \u27a1\ufe0f After TGE: addresses that complete t\u2026",
+   "473": "BYD Company`$BYD` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/BYD",
+   "474": "Oklo Inc.`$OKLO` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/OKLO",
+   "475": "STMicroelectronics`$STM` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/STM",
+   "476": "For week 51 of the Omni points program, 150,000 points were distributed across 29,079 accounts.",
+   "477": "Lam Research`$LRCX` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/LRCX",
+   "478": "A swap on Euros `$EURUSD` is now live with zero fees, up to 50x leverage, and direct TradFi liquidity. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/swap/EURUSDS"
+  },
+  "ts": 1796671997
  },
  "site:variational:token": {
   "snap": [
@@ -1637,7 +1662,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1796670061
+  "ts": 1796671997
  },
  "trap:0x010147a0f34c1ea2fa5859978cdffe7f37000000000000000000000000000000": {
   "created": 1796311503,
@@ -3192,10 +3217,10 @@
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796670061
+  "ts": 1796671997
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796670061
+  "ts": 1796671997
  }
 }
