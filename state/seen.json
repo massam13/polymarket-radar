@@ -63,10 +63,6 @@
   "cash": 4506.35,
   "ts": 1796142651
  },
- "bet:0x5ded5d9f1cc5b14d5264973525f38cd3762b8a91:0xf8446923a5100797caa47c0d0502d2403568d45ccddc995f2aa56a8611dcb024:0": {
-  "cash": 1605.36,
-  "ts": 1796050863
- },
  "bet:0x640807f5a8e61c6e76fba29e94c123e87a365807:0x602bf4a63f17aaccf05e62a9884f6abd6f01ca41c4ceb657d34957ed22b00179:0": {
   "cash": 3000.0,
   "ts": 1796195737
@@ -627,10 +623,6 @@
   "cash": 4516.2984,
   "ts": 1796104858
  },
- "log:bet:0x589d5244ee7412ba71e7413e6c0522593cd0624b:0x3a0c86d7d9d3e4e82d533d2b1351b5d3e63577f8e1495e2804b9ae540135a556:1": {
-  "cash": 1756.17,
-  "ts": 1796050863
- },
  "log:bet:0x58aa47a2e3e0396f8c09259d87990db12e56a481:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 1250.0000000720831,
   "ts": 1796541333
@@ -658,10 +650,6 @@
  "log:bet:0x5cd7f5d67f817b61fbf899a3dfeaa7e49c893b15:0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8:1": {
   "cash": 4506.35203,
   "ts": 1796142651
- },
- "log:bet:0x5ded5d9f1cc5b14d5264973525f38cd3762b8a91:0xf8446923a5100797caa47c0d0502d2403568d45ccddc995f2aa56a8611dcb024:0": {
-  "cash": 1605.359900516382,
-  "ts": 1796050863
  },
  "log:bet:0x60a92c8620846d81f5ea17b0564e0d4b7c545a71:0x128e8e725fff25f7ab942cbdae8eca9ed287ea8efc6cfa1cc9b1230f2fca2162:0": {
   "cash": 3000.0000009216483,
@@ -1255,10 +1243,6 @@
   "cash": 4096.69,
   "ts": 1796175933
  },
- "log:bet:0xcba69d86c69e2d1a4f85f0cf644f257f850db95c:0xce610556ec78cfd7894f4169d91fe70e31c2fb49f927fffd7fe7d06530f88d56:0": {
-  "cash": 1113.7000001287802,
-  "ts": 1796050863
- },
  "log:bet:0xd0bce9eb7709e2ab7b234cf7778074c23a6c37fc:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 2070.012160085612,
   "ts": 1796470248
@@ -1500,12 +1484,12 @@
   "ts": 1796521534
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.683,
+  "last": 0.6835,
   "ref": 0.683,
-  "ts": 1796654736
+  "ts": 1796655664
  },
  "report:hourly": {
-  "ts": 1796652061
+  "ts": 1796655664
  },
  "site:variational:api": {
   "snap": {
@@ -1513,7 +1497,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1796654736
+  "ts": 1796655664
  },
  "site:variational:app": {
   "snap": {
@@ -1542,7 +1526,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1796654736
+  "ts": 1796655664
  },
  "site:variational:index": {
   "snap": {
@@ -1620,7 +1604,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1796654736
+  "ts": 1796655664
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1662,7 +1646,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1796654736
+  "ts": 1796655664
  },
  "site:variational:token": {
   "snap": [
@@ -1677,7 +1661,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1796654736
+  "ts": 1796655664
  },
  "trap:0x010147a0f34c1ea2fa5859978cdffe7f37000000000000000000000000000000": {
   "created": 1796311503,
@@ -3232,10 +3216,10 @@
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796654736
+  "ts": 1796655664
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796654736
+  "ts": 1796655664
  }
 }
