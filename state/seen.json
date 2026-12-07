@@ -319,10 +319,6 @@
   "cash": 3559.264751,
   "ts": 1796585445
  },
- "log:bet:0x1a8534ba1a8023793851865aac5bf52c81f5c99a:0x61600d487069f99e775307a0655c1a79f26e4fc6d8d1ba66790c64d78d0beba2:0": {
-  "cash": 1454.4899996684294,
-  "ts": 1796036462
- },
  "log:bet:0x1b522d45fad7d4d2403ff6496db0f92c2d6fca87:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 1037.769882,
   "ts": 1796468460
@@ -366,10 +362,6 @@
  "log:bet:0x24207017ddb84ea72779f98f27eca522d0a67ed8:0x4a774182569bb244a045d080ad798d8cb04b895e0ea5758d03f11add20dd5eb0:0": {
   "cash": 2247.7783602378863,
   "ts": 1796193935
- },
- "log:bet:0x246b6f2cf1eb3c74ab82b5d7288ef49baeed1196:0xdce84960dce38aa4a5800a5eba7c9ac34d2ce49ba9d44c42572c472d468af264:0": {
-  "cash": 1271.8544000000002,
-  "ts": 1796036462
  },
  "log:bet:0x25db6ca5935ae858a5c1f2dcd5c62939805328de:0x172692fefbd4f6938282c942da0b8fb6afa672518b14b93ae7c21be34b368ac7:0": {
   "cash": 1173.9166659999999,
@@ -1528,7 +1520,179 @@
   "ts": 1796521534
  },
  "report:hourly": {
-  "ts": 1796637666
+  "ts": 1796641263
+ },
+ "site:variational:api": {
+  "snap": {
+   "api-request": true,
+   "not yet available to any users": true,
+   "soon be deprecated": true
+  },
+  "ts": 1796641263
+ },
+ "site:variational:app": {
+  "snap": {
+   "dates": {
+    "2026-12-01": "b_=\"December 1st, 2026\",v_=",
+    "2027-02-27": "b_=\"December 1st, 2026\",v_=new Date(\"2026-12-01T00:00:00Z\"),mr=",
+    "December 1st, 2026": "b_=\""
+   },
+   "routes": [
+    "/(app)",
+    "/(app)/announcements",
+    "/(app)/api-keys",
+    "/(app)/competition",
+    "/(app)/leaderboard",
+    "/(app)/markets",
+    "/(app)/olp",
+    "/(app)/perpetual",
+    "/(app)/perpetual/[asset]",
+    "/(app)/points",
+    "/(app)/portfolio",
+    "/(app)/rewards",
+    "/(app)/swap",
+    "/(app)/swap/[asset]",
+    "/(app)/trader-rewards",
+    "/auth/mobile-link/redeem"
+   ],
+   "schedule_end": "2027-01-06"
+  },
+  "ts": 1796641263
+ },
+ "site:variational:index": {
+  "snap": {
+   "https://docs.variational.io/api-documentation/authentication.md": "Authentication",
+   "https://docs.variational.io/api-documentation/examples.md": "Examples",
+   "https://docs.variational.io/api-documentation/examples/go.md": "Go",
+   "https://docs.variational.io/api-documentation/examples/python.md": "Python",
+   "https://docs.variational.io/api-documentation/examples/rust.md": "Rust",
+   "https://docs.variational.io/api-documentation/examples/typescript.md": "Typescript",
+   "https://docs.variational.io/api-documentation/overview.md": "Overview",
+   "https://docs.variational.io/api-documentation/usage.md": "Usage",
+   "https://docs.variational.io/api-specification/account.md": "Account",
+   "https://docs.variational.io/api-specification/api-information.md": "API Information",
+   "https://docs.variational.io/api-specification/authentication.md": "Authentication",
+   "https://docs.variational.io/api-specification/compatibility.md": "Compatibility",
+   "https://docs.variational.io/api-specification/data-formats.md": "Data formats",
+   "https://docs.variational.io/api-specification/errors-and-retries.md": "Errors and retries",
+   "https://docs.variational.io/api-specification/fills.md": "Fills",
+   "https://docs.variational.io/api-specification/instruments.md": "Instruments",
+   "https://docs.variational.io/api-specification/models.md": "Models",
+   "https://docs.variational.io/api-specification/orders.md": "Orders",
+   "https://docs.variational.io/api-specification/pagination.md": "Pagination",
+   "https://docs.variational.io/api-specification/ticker.md": "Ticker",
+   "https://docs.variational.io/getting-started/core-contributors.md": "Core Contributors",
+   "https://docs.variational.io/getting-started/official-links.md": "Official Links",
+   "https://docs.variational.io/getting-started/readme.md": "What Is Variational",
+   "https://docs.variational.io/getting-started/roadmap.md": "Roadmap",
+   "https://docs.variational.io/getting-started/why-build-variational.md": "Why Build Variational",
+   "https://docs.variational.io/legal/privacy-policy.md": "Privacy Policy",
+   "https://docs.variational.io/legal/restricted-persons.md": "Restricted Persons",
+   "https://docs.variational.io/legal/terms-of-use.md": "Terms of Use",
+   "https://docs.variational.io/more/additional-resources.md": "Additional Resources",
+   "https://docs.variational.io/more/getting-help-support.md": "Getting Help (Support)",
+   "https://docs.variational.io/more/media-kit.md": "Media Kit",
+   "https://docs.variational.io/omni/about-omni.md": "About Omni",
+   "https://docs.variational.io/omni/getting-started-with-omni.md": "Getting Started with Omni",
+   "https://docs.variational.io/omni/pnl-card-comp.md": "Earnings Week PnL Card Competition",
+   "https://docs.variational.io/omni/rewards.md": "Rewards",
+   "https://docs.variational.io/omni/rewards/points.md": "Points",
+   "https://docs.variational.io/omni/rewards/referrals.md": "Referrals",
+   "https://docs.variational.io/omni/the-omni-liquidity-provider-olp.md": "The Omni Liquidity Provider (OLP)",
+   "https://docs.variational.io/omni/trader-rewards.md": "On-Chain Trader Rewards Campaign",
+   "https://docs.variational.io/omni/trading-competition.md": "Trading Competition",
+   "https://docs.variational.io/omni/trading.md": "Trading",
+   "https://docs.variational.io/omni/trading/automatic-deleveraging-counterparty-liquidation.md": "Automatic Deleveraging / Counterparty Liquidation",
+   "https://docs.variational.io/omni/trading/fees.md": "Fees",
+   "https://docs.variational.io/omni/trading/funding-rates.md": "Funding Rates",
+   "https://docs.variational.io/omni/trading/leverage.md": "Leverage",
+   "https://docs.variational.io/omni/trading/liquidation.md": "Liquidation",
+   "https://docs.variational.io/omni/trading/margin.md": "Margin",
+   "https://docs.variational.io/omni/trading/mobile-sign-in-via-qr-code.md": "Mobile Sign-In via QR Code",
+   "https://docs.variational.io/omni/trading/order-types.md": "Order Types",
+   "https://docs.variational.io/omni/trading/pre-ipo-perpetuals.md": "Pre-IPO Perpetuals",
+   "https://docs.variational.io/omni/trading/quoted-index-and-mark-prices.md": "Quoted, Index, and Mark Prices",
+   "https://docs.variational.io/omni/trading/risk-limits-rate-limits.md": "Risk Limits / Rate Limits",
+   "https://docs.variational.io/omni/trading/slippage.md": "Slippage",
+   "https://docs.variational.io/omni/trading/swaps.md": "Swaps",
+   "https://docs.variational.io/omni/trading/take-profit-and-stop-loss.md": "Take Profit and Stop Loss",
+   "https://docs.variational.io/omni/trading/tradfi-perpetuals.md": "TradFi Perpetuals",
+   "https://docs.variational.io/pro/about-pro.md": "About Pro",
+   "https://docs.variational.io/technical-documentation/api.md": "Legacy API",
+   "https://docs.variational.io/technical-documentation/audits.md": "Audits",
+   "https://docs.variational.io/technical-documentation/bug-bounties.md": "Bug Bounties",
+   "https://docs.variational.io/technical-documentation/mainnet-contracts.md": "Mainnet Contracts",
+   "https://docs.variational.io/technical-documentation/partners.md": "Partners",
+   "https://docs.variational.io/technical-documentation/trade-and-transfer-history.md": "Trade and Transfer History",
+   "https://docs.variational.io/token/airdrop-privacy-policy.md": "VAR Airdrop Program Privacy Policy",
+   "https://docs.variational.io/token/airdrop-terms-and-conditions.md": "VAR Airdrop Program Terms and Conditions",
+   "https://docs.variational.io/token/usdvar.md": "$VAR",
+   "https://docs.variational.io/variational-protocol/key-concepts.md": "Key Concepts",
+   "https://docs.variational.io/variational-protocol/key-concepts/p2p-trading-protocol-vs-dex.md": "P2P Trading Protocol vs DEX",
+   "https://docs.variational.io/variational-protocol/key-concepts/settlement-pools.md": "Settlement Pools",
+   "https://docs.variational.io/variational-protocol/key-concepts/trading-via-rfq.md": "Trading via RFQ",
+   "https://docs.variational.io/variational-protocol/key-concepts/variational-oracle.md": "Variational Oracle",
+   "https://docs.variational.io/variational-protocol/overview.md": "Overview",
+   "https://docs.variational.io/~gitbook/mcp": "MCP server"
+  },
+  "ts": 1796641263
+ },
+ "site:variational:roadmap": {
+  "snap": {
+   "\"Portfolio\" and \"markets\" pages": true,
+   "Audits": true,
+   "Automated listing engine": true,
+   "CSV data exports": true,
+   "Configurable leverage": true,
+   "Display estimated liquidation prices": true,
+   "Drag & drop TP/SL/Limit/Trigger orders on the chart": true,
+   "Enable 24/7 trading of swaps (\"Phase 3\")": false,
+   "Enable API trading": false,
+   "Enable read-only Omni API": true,
+   "Enabled referral reward claims": true,
+   "Full launch of Omni referral program": true,
+   "Improved mobile experience": true,
+   "Improved portfolio page analytics": true,
+   "Initial launch of RWA markets with aggregated crypto-native liquidity (\"Phase 1\")": true,
+   "Isolated margin": true,
+   "Isolated settlement pools": true,
+   "Launch of Variational Pro": false,
+   "Launch of the $VAR token": false,
+   "Launch of the Omni points program": true,
+   "Launch swaps (\"Phase 2\")": true,
+   "Leaderboard page": true,
+   "Limited launch of Omni referral program": true,
+   "Major UI rework (\"Omni v2\")": true,
+   "Major UI rework (\"Omni v3\")": true,
+   "New order type: trigger": true,
+   "New order types: TP/SL and limit": true,
+   "Omni private mainnet launch": true,
+   "Omni public mainnet launch": true,
+   "Omni testnet launch": true,
+   "Open community vault forOmni Liquidity Provider (OLP)": false,
+   "Partial fills of limit orders": false,
+   "PnL cards": true,
+   "Production load testing/scaling": true,
+   "Protocol statistics page": true,
+   "Quoting upgrade to tighten spreads": true,
+   "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
+  },
+  "ts": 1796641263
+ },
+ "site:variational:token": {
+  "snap": [
+   "# $VAR",
+   "{% hint style=\"info\" %}",
+   "The information on this page about the VAR token is provided by and published on behalf of the Variational Foundation or Variational Token Holding Limited, as applicable. The applicable entity is responsible for that information, and MCMC Research Corporation, S.A. is not responsible for the VAR token information on this page.",
+   "{% endhint %}",
+   "**The Variational token ($VAR) will be launched in Q4 2026.**",
+   "At TGE, $VAR tokens will be split across the following buckets:",
+   "* Genesis Distribution \\[32%]: Tokens airdropped proportionally to points holdings. 100% of these tokens will be unlocked at TGE.",
+   "* Ecosystem Reserve \\[18%]: Tokens reserved by the Variational Foundation for ecosystem growth, allocated at the Foundation's discretion.",
+   "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
+   "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
+  ],
+  "ts": 1796641263
  },
  "trap:0x010147a0f34c1ea2fa5859978cdffe7f37000000000000000000000000000000": {
   "created": 1796311503,
@@ -3083,10 +3247,10 @@
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796640334
+  "ts": 1796641263
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796640334
+  "ts": 1796641263
  }
 }
