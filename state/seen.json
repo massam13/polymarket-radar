@@ -719,6 +719,10 @@
   "cash": 1000.0000003938073,
   "ts": 1796325334
  },
+ "log:bet:0x68c24bf4a8ad4d79a6fe4b8eec6f93a02dfd1711:0x0f49db97f71c68b1e42a6d16e3de93d85dbf7d4148e3f018eb79e88554be9f75:0": {
+  "cash": 5335.128100117599,
+  "ts": 1796738462
+ },
  "log:bet:0x68c24bf4a8ad4d79a6fe4b8eec6f93a02dfd1711:0x20d0bc282552ac5ec6f61cd7101cb42a5948cae07e7651bdf40ede1a8b2c5eac:0": {
   "cash": 1862.9168799999998,
   "ts": 1796736650
@@ -926,6 +930,10 @@
  "log:bet:0x8633c1c6844c5928b284a71e211584739474a08d:0x602bf4a63f17aaccf05e62a9884f6abd6f01ca41c4ceb657d34957ed22b00179:0": {
   "cash": 3231.899850045534,
   "ts": 1796313665
+ },
+ "log:bet:0x8633c1c6844c5928b284a71e211584739474a08d:0xd65891729ce093cc12236856837eba1a0872fc7998fd4294c21346f7db68079c:0": {
+  "cash": 1239.273890008622,
+  "ts": 1796738462
  },
  "log:bet:0x88d9152ebea621540ac6ea9a90e118d7c6f935c7:0x3d94f9a8f744b91b454d0ab910f4e9b3b47842e066cc023747515601e20ecb9e:1": {
   "cash": 3532.5882995264164,
@@ -1379,9 +1387,17 @@
   "cash": 1742.25998016705,
   "ts": 1796500866
  },
+ "log:bet:0xde7cdcab3e0c5b0e8315da358e80c7d80a12c933:0xe6bcc2f1dd025ce5e1833190f7c60a71171c94f805df55b9ab0ded695ec93565:0": {
+  "cash": 1613.8151598579552,
+  "ts": 1796738462
+ },
  "log:bet:0xdf17f4a8dd01a4cfa6fc3da323a2baee5f8697d1:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 4793.5319,
   "ts": 1796471133
+ },
+ "log:bet:0xdf17f4a8dd01a4cfa6fc3da323a2baee5f8697d1:0x909659c9436228e2be56d5582ba6188166f2f8bf3c596335512c8f2e380d01ec:0": {
+  "cash": 2138.9752200000003,
+  "ts": 1796738462
  },
  "log:bet:0xe0dbdb7f005f233f4510e4ef7e53a2f76a8df44e:0x5ddf1776820e1f001635f0a48c280bffdd5eb9b526313418aba590f2924ab5e6:0": {
   "cash": 1018.2292,
@@ -1406,6 +1422,10 @@
  "log:bet:0xe5982977b7979d9196e0f8585399bcf8e8912f57:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 7982.836409925104,
   "ts": 1796472934
+ },
+ "log:bet:0xe5982977b7979d9196e0f8585399bcf8e8912f57:0x909659c9436228e2be56d5582ba6188166f2f8bf3c596335512c8f2e380d01ec:0": {
+  "cash": 1093.7274,
+  "ts": 1796738462
  },
  "log:bet:0xe5982977b7979d9196e0f8585399bcf8e8912f57:0xe005ed1628e64a5c2ed02cf769d3541ef3425e625a891b969b3fc2f6f9f3be2f:1": {
   "cash": 1104.6856,
@@ -1526,10 +1546,10 @@
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
   "last": 0.8105,
   "ref": 0.81,
-  "ts": 1796737535
+  "ts": 1796738462
  },
  "report:hourly": {
-  "ts": 1796734863
+  "ts": 1796738462
  },
  "site:variational:api": {
   "snap": {
@@ -1537,7 +1557,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1796737535
+  "ts": 1796738462
  },
  "site:variational:app": {
   "snap": {
@@ -1566,7 +1586,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1796737535
+  "ts": 1796738462
  },
  "site:variational:index": {
   "snap": {
@@ -1644,7 +1664,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1796737535
+  "ts": 1796738462
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1686,7 +1706,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1796737535
+  "ts": 1796738462
  },
  "site:variational:telegram": {
   "snap": {
@@ -1711,7 +1731,7 @@
    "477": "Lam Research`$LRCX` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/LRCX",
    "478": "A swap on Euros `$EURUSD` is now live with zero fees, up to 50x leverage, and direct TradFi liquidity. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/swap/EURUSDS"
   },
-  "ts": 1796737535
+  "ts": 1796738462
  },
  "site:variational:token": {
   "snap": [
@@ -1726,7 +1746,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1796737535
+  "ts": 1796738462
  },
  "trap:0x010147a0f34c1ea2fa5859978cdffe7f37000000000000000000000000000000": {
   "created": 1796311503,
@@ -3281,10 +3301,10 @@
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796737535
+  "ts": 1796738462
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796737535
+  "ts": 1796738462
  }
 }
