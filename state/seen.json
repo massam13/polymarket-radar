@@ -1143,6 +1143,10 @@
   "cash": 1695.000000639214,
   "ts": 1796727664
  },
+ "log:bet:0xaa6ea932c91ae1dc43bb5b9723b6953c728b04fe:0x0f49db97f71c68b1e42a6d16e3de93d85dbf7d4148e3f018eb79e88554be9f75:0": {
+  "cash": 3563.7297989999997,
+  "ts": 1796767265
+ },
  "log:bet:0xaaa174d0e12cbae73e9aec8f7e821e846c82550a:0x7dd5070517803451f0b930367b7d4fdde8ebba0a1edae4bb178628360a7d4b0d:1": {
   "cash": 1130.9999999735599,
   "ts": 1796453132
@@ -1532,12 +1536,12 @@
   "ts": 1796521534
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.831,
-  "ref": 0.8220000000000001,
-  "ts": 1796766335
+  "last": 0.8585,
+  "ref": 0.8585,
+  "ts": 1796767265
  },
  "report:hourly": {
-  "ts": 1796763662
+  "ts": 1796767265
  },
  "site:variational:api": {
   "snap": {
@@ -1545,7 +1549,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1796766335
+  "ts": 1796767265
  },
  "site:variational:app": {
   "snap": {
@@ -1574,7 +1578,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1796766335
+  "ts": 1796767265
  },
  "site:variational:index": {
   "snap": {
@@ -1652,7 +1656,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1796766335
+  "ts": 1796767265
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1694,7 +1698,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1796766335
+  "ts": 1796767265
  },
  "site:variational:telegram": {
   "snap": {
@@ -1719,7 +1723,7 @@
    "479": "Occidental Petroleum`$OXY` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/OXY",
    "480": "EQT Corporation`$EQT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/EQT"
   },
-  "ts": 1796766335
+  "ts": 1796767265
  },
  "site:variational:token": {
   "snap": [
@@ -1734,7 +1738,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1796766335
+  "ts": 1796767265
  },
  "trap:0x010147a0f34c1ea2fa5859978cdffe7f37000000000000000000000000000000": {
   "created": 1796311503,
@@ -3289,10 +3293,10 @@
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796766335
+  "ts": 1796767265
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796766335
+  "ts": 1796767265
  }
 }
