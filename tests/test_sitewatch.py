@@ -104,6 +104,17 @@ class TestVeilleDeSites(unittest.TestCase):
         self.assertNotIn("X Post", text)
         self.assertEqual(sw.check(seen, 3000, {"u/tg": new}.__getitem__, tg), [])
 
+    def test_sous_index_gitbook_ignores(self):
+        idx = [site("index", "u/llms")]
+        seen = {}
+        sw.check(seen, 1000, pages(), idx)
+        seen["site:t:index"]["snap"]["https://docs.variational.io/omni/llms.txt"] = "Omni"  # ancien état qui en contient
+        new = "- [Token](https://docs.variational.io/token/llms.txt)\n" + INDEX
+        self.assertEqual(sw.check(seen, 2000, pages(**{"u/llms": new}), idx), [])
+        out = dict(sw.check(seen, 3000, pages(**{"u/llms": new + "- [Claim](https://docs.variational.io/token/claim.md)\n"}), idx))
+        self.assertIn("Nouvelle page : Claim", out["site:t:index"])
+        self.assertNotIn("Token", out["site:t:index"])
+
     def test_lien_markdown_nettoye(self):
         snap = sw.snap_checklist("* [x] Enable read-only [Omni API](https://x/api.md)\n")
         self.assertEqual(snap, {"Enable read-only Omni API": True})

@@ -73,8 +73,14 @@ def snap_page(text: str) -> list[str]:
             if line.strip() and not line.startswith("> For the complete documentation index")]
 
 
+def _subindex(url: str) -> bool:
+    """Sous-index d'une rubrique (…/omni/llms.txt), ajoutés par GitBook le 08/12 : pas une vraie page."""
+    return url.endswith("/llms.txt")
+
+
 def snap_index(text: str) -> dict[str, str]:
-    return {m.group(2): m.group(1) for m in re.finditer(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", text)}
+    return {m.group(2): m.group(1) for m in re.finditer(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", text)
+            if not _subindex(m.group(2))}
 
 
 DATE = re.compile(r'new Date\("(\d{4}-\d{2}-\d{2})[^"]*"\)'
@@ -177,8 +183,8 @@ def diff(kind: str, old, new, site: dict | None = None) -> list[str]:
         if upd and not out:
             out.append(upd[0])
     elif kind == "index":
-        out += [f"Nouvelle page : {title} ({url})" for url, title in new.items() if url not in old]
-        out += [f"Page retirée : {title}" for url, title in old.items() if url not in new]
+        out += [f"Nouvelle page : {title} ({url})" for url, title in new.items() if url not in old and not _subindex(url)]
+        out += [f"Page retirée : {title}" for url, title in old.items() if url not in new and not _subindex(url)]
     elif kind == "telegram":
         last = max((int(k) for k in old), default=0)
         skip = (site or {}).get("skip", [])
