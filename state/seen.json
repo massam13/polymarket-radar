@@ -695,6 +695,10 @@
   "cash": 8963.448622991638,
   "ts": 1796469333
  },
+ "log:bet:0x67b2f0e0045f70df5d48cef8ffbad2202f6587c0:0xe6bcc2f1dd025ce5e1833190f7c60a71171c94f805df55b9ab0ded695ec93565:0": {
+  "cash": 2860.2588,
+  "ts": 1796735734
+ },
  "log:bet:0x67d657e52db60591b27b411f0ed1dbde811c245e:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 2868.867289862772,
   "ts": 1796521534
@@ -863,9 +867,17 @@
   "cash": 4630.626010103029,
   "ts": 1796559332
  },
+ "log:bet:0x7e31a5e9c31638483614e9fd9f945bb34692454d:0xf232b565995e4b3a3e7fa6cef775eeff1cecd20ad7c013cb9fc8dadabfe279a9:0": {
+  "cash": 1058.420994,
+  "ts": 1796735734
+ },
  "log:bet:0x7eff44d3a998e21e1aa014a9fe89ef5f71a77196:0xaf1a86346f480ce8b4c631b812123dbe0b814c89320465d3d0bcaf68c6b972a8:0": {
   "cash": 1160.17819998409,
   "ts": 1796131854
+ },
+ "log:bet:0x80a0da00fbdc8440b0ef601341f14c3e24795708:0x20d0bc282552ac5ec6f61cd7101cb42a5948cae07e7651bdf40ede1a8b2c5eac:0": {
+  "cash": 1099.34076,
+  "ts": 1796735734
  },
  "log:bet:0x81840d5f5f67454b52b52e5085e088c27ac9bfa7:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 1244.52564,
@@ -1054,6 +1066,10 @@
  "log:bet:0x9a05adbecf41908cecd66103e565cffe74e394e2:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 4977.164110000001,
   "ts": 1796522457
+ },
+ "log:bet:0x9d84ce0306f8551e02efef1680475fc0f1dc1344:0xe6bcc2f1dd025ce5e1833190f7c60a71171c94f805df55b9ab0ded695ec93565:0": {
+  "cash": 11625.0,
+  "ts": 1796735734
  },
  "log:bet:0x9d8a3914a2e13430ec7558bf5165c0cdd3fbc80b:0xafefe6fc14ffb9bd92f2ad0578696345ed3484a566d393c16e717ccdc67c68ec:1": {
   "cash": 2005.0500000054196,
@@ -1472,9 +1488,9 @@
   "ts": 1796521534
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.8109999999999999,
+  "last": 0.8105,
   "ref": 0.81,
-  "ts": 1796734863
+  "ts": 1796735734
  },
  "report:hourly": {
   "ts": 1796734863
@@ -1485,7 +1501,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1796734863
+  "ts": 1796735734
  },
  "site:variational:app": {
   "snap": {
@@ -1514,7 +1530,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1796734863
+  "ts": 1796735734
  },
  "site:variational:index": {
   "snap": {
@@ -1592,7 +1608,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1796734863
+  "ts": 1796735734
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1634,7 +1650,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1796734863
+  "ts": 1796735734
  },
  "site:variational:telegram": {
   "snap": {
@@ -1659,7 +1675,7 @@
    "477": "Lam Research`$LRCX` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/LRCX",
    "478": "A swap on Euros `$EURUSD` is now live with zero fees, up to 50x leverage, and direct TradFi liquidity. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/swap/EURUSDS"
   },
-  "ts": 1796734863
+  "ts": 1796735734
  },
  "site:variational:token": {
   "snap": [
@@ -1674,7 +1690,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1796734863
+  "ts": 1796735734
  },
  "trap:0x010147a0f34c1ea2fa5859978cdffe7f37000000000000000000000000000000": {
   "created": 1796311503,
@@ -3229,10 +3245,10 @@
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796734863
+  "ts": 1796735734
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796734863
+  "ts": 1796735734
  }
 }
