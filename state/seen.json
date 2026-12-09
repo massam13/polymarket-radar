@@ -503,6 +503,10 @@
   "cash": 1768.22837,
   "ts": 1796500866
  },
+ "log:bet:0x2c097da65540aabe9202022bed0da74733353fd2:0xadffc96f54f350b3655f72fe2853c81bfd705e9703f62469e6a14782ad5d4ec0:0": {
+  "cash": 1128.9999997857033,
+  "ts": 1796858134
+ },
  "log:bet:0x2d99e29c4f066ba32098c65e4c7454b277d94ca3:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 3000.001477,
   "ts": 1796472934
@@ -1683,14 +1687,18 @@
   "cash": 0,
   "ts": 1796842872
  },
+ "move:0xf08461cb076abdf86d096a5e4a45af8ca142f5eade2625d9f04528b42ad534b5": {
+  "cash": 0,
+  "ts": 1796858134
+ },
  "move:0xf36edb44b661bacc57be95ed6a7062809e91a0aec6802f16aac62398dbbce69e": {
   "cash": 0,
   "ts": 1796521534
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.85,
+  "last": 0.8514999999999999,
   "ref": 0.8334999999999999,
-  "ts": 1796857264
+  "ts": 1796858134
  },
  "report:hourly": {
   "ts": 1796853668
@@ -1701,7 +1709,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1796857264
+  "ts": 1796858134
  },
  "site:variational:app": {
   "snap": {
@@ -1730,7 +1738,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1796857264
+  "ts": 1796858134
  },
  "site:variational:index": {
   "snap": {
@@ -1808,7 +1816,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1796857264
+  "ts": 1796858134
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1850,7 +1858,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1796857264
+  "ts": 1796858134
  },
  "site:variational:telegram": {
   "snap": {
@@ -1875,7 +1883,7 @@
    "480": "EQT Corporation`$EQT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/EQT",
    "481": "Cloudflare`$NET` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/NET"
   },
-  "ts": 1796857264
+  "ts": 1796858134
  },
  "site:variational:token": {
   "snap": [
@@ -1890,7 +1898,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1796857264
+  "ts": 1796858134
  },
  "trap:0x010147a0f34c1ea2fa5859978cdffe7f37000000000000000000000000000000": {
   "created": 1796311503,
@@ -3445,10 +3453,10 @@
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796857264
+  "ts": 1796858134
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796857264
+  "ts": 1796858134
  }
 }
