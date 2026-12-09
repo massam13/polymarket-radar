@@ -211,6 +211,10 @@
   "cash": 1041.95,
   "ts": 1796324463
  },
+ "bet:0xde7be6d489bce070a959e0cb813128ae659b5f4b:0x602bf4a63f17aaccf05e62a9884f6abd6f01ca41c4ceb657d34957ed22b00179:0": {
+  "cash": 24262.28,
+  "ts": 1796852735
+ },
  "bet:0xe1194693eeb685c7512073b63a7c8ffc72980b39:0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0:0": {
   "cash": 1600.0,
   "ts": 1796834743
@@ -438,10 +442,6 @@
  "log:bet:0x223f7e0048cf2cddb41dce5f17454b52c3b0a193:0x7586a96520578acaaaa4ea84a2582f197f84255da1f3392a7aa300386c187b37:0": {
   "cash": 2999.999999510254,
   "ts": 1796272250
- },
- "log:bet:0x2321a32ab505f93bc694cd94c081ef0d4b41a828:0x7586a96520578acaaaa4ea84a2582f197f84255da1f3392a7aa300386c187b37:0": {
-  "cash": 1004.9999998800027,
-  "ts": 1796247935
  },
  "log:bet:0x2326812917a7bfecb485bb768007c910ea31ab0e:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 6312.5373230000005,
@@ -678,6 +678,10 @@
  "log:bet:0x55810fae10346dd1101b7921f3cd9b3ec2232ad5:0x7586a96520578acaaaa4ea84a2582f197f84255da1f3392a7aa300386c187b37:0": {
   "cash": 1119.8794498063353,
   "ts": 1796328060
+ },
+ "log:bet:0x55b4af6a1cff148a307cad8ad098206a028e80ea:0x602bf4a63f17aaccf05e62a9884f6abd6f01ca41c4ceb657d34957ed22b00179:0": {
+  "cash": 1023.4301588017681,
+  "ts": 1796852735
  },
  "log:bet:0x55b4af6a1cff148a307cad8ad098206a028e80ea:0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8:1": {
   "cash": 1623.7898599741811,
@@ -1423,10 +1427,6 @@
   "cash": 1700.0000007184717,
   "ts": 1796840134
  },
- "log:bet:0xd426adbc3c4461c86099c26221c877f20e42334a:0x3c7507dd1bc657badd37831e75cfe4865eba54f0f237129b22698791b9383f53:0": {
-  "cash": 1470.8106790884287,
-  "ts": 1796247935
- },
  "log:bet:0xd426adbc3c4461c86099c26221c877f20e42334a:0x9c08dd09883c33419b3dc35ee73720c0f69c33246c1c8370f9572279707a40d5:1": {
   "cash": 1299.5080110000001,
   "ts": 1796851856
@@ -1478,6 +1478,10 @@
  "log:bet:0xdc41c39b95453c943174f369926018f6963bdd7e:0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8:1": {
   "cash": 1786.3918700456488,
   "ts": 1796449532
+ },
+ "log:bet:0xde7be6d489bce070a959e0cb813128ae659b5f4b:0x602bf4a63f17aaccf05e62a9884f6abd6f01ca41c4ceb657d34957ed22b00179:0": {
+  "cash": 24262.278900996826,
+  "ts": 1796852735
  },
  "log:bet:0xde7be6d489bce070a959e0cb813128ae659b5f4b:0x9c08dd09883c33419b3dc35ee73720c0f69c33246c1c8370f9572279707a40d5:1": {
   "cash": 5351.907703,
@@ -1660,9 +1664,9 @@
   "ts": 1796521534
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.8505,
+  "last": 0.85,
   "ref": 0.8334999999999999,
-  "ts": 1796851856
+  "ts": 1796852735
  },
  "report:hourly": {
   "ts": 1796850062
@@ -1673,7 +1677,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1796851856
+  "ts": 1796852735
  },
  "site:variational:app": {
   "snap": {
@@ -1702,7 +1706,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1796851856
+  "ts": 1796852735
  },
  "site:variational:index": {
   "snap": {
@@ -1780,7 +1784,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1796851856
+  "ts": 1796852735
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1822,7 +1826,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1796851856
+  "ts": 1796852735
  },
  "site:variational:telegram": {
   "snap": {
@@ -1847,7 +1851,7 @@
    "480": "EQT Corporation`$EQT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/EQT",
    "481": "Cloudflare`$NET` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/NET"
   },
-  "ts": 1796851856
+  "ts": 1796852735
  },
  "site:variational:token": {
   "snap": [
@@ -1862,7 +1866,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1796851856
+  "ts": 1796852735
  },
  "trap:0x010147a0f34c1ea2fa5859978cdffe7f37000000000000000000000000000000": {
   "created": 1796311503,
@@ -3417,10 +3421,10 @@
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796851856
+  "ts": 1796852735
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796851856
+  "ts": 1796852735
  }
 }
