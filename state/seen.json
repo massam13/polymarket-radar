@@ -1167,10 +1167,6 @@
   "cash": 1385.16104,
   "ts": 1796736650
  },
- "log:bet:0xb0773f669af5e32ea19f66f4a701c0ab46198a20:0x1c4c6a698f0591ddf0c96e1beb56f8c75112ef849331bf3b0388f14830a7421d:1": {
-  "cash": 5000.00000005,
-  "ts": 1796220065
- },
  "log:bet:0xb0773f669af5e32ea19f66f4a701c0ab46198a20:0x7586a96520578acaaaa4ea84a2582f197f84255da1f3392a7aa300386c187b37:0": {
   "cash": 2999.999999448124,
   "ts": 1796295665
@@ -1544,9 +1540,9 @@
   "ts": 1796521534
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.839,
+  "last": 0.8260000000000001,
   "ref": 0.8105,
-  "ts": 1796824862
+  "ts": 1796825735
  },
  "report:hourly": {
   "ts": 1796824862
@@ -1557,7 +1553,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1796824862
+  "ts": 1796825735
  },
  "site:variational:app": {
   "snap": {
@@ -1586,7 +1582,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1796824862
+  "ts": 1796825735
  },
  "site:variational:index": {
   "snap": {
@@ -1664,7 +1660,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1796824862
+  "ts": 1796825735
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1706,11 +1702,10 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1796824862
+  "ts": 1796825735
  },
  "site:variational:telegram": {
   "snap": {
-   "461": "Pfizer`$PFE` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/PFE",
    "462": "Hut 8`$HUT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/HUT",
    "463": "For week 49 of the Omni points program, 150,000 points were distributed across 29,296 accounts.",
    "464": "Tencent`$TENCENT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/TENCENT",
@@ -1729,9 +1724,10 @@
    "477": "Lam Research`$LRCX` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/LRCX",
    "478": "A swap on Euros `$EURUSD` is now live with zero fees, up to 50x leverage, and direct TradFi liquidity. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/swap/EURUSDS",
    "479": "Occidental Petroleum`$OXY` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/OXY",
-   "480": "EQT Corporation`$EQT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/EQT"
+   "480": "EQT Corporation`$EQT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/EQT",
+   "481": "Cloudflare`$NET` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/NET"
   },
-  "ts": 1796824862
+  "ts": 1796825735
  },
  "site:variational:token": {
   "snap": [
@@ -1746,7 +1742,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1796824862
+  "ts": 1796825735
  },
  "trap:0x010147a0f34c1ea2fa5859978cdffe7f37000000000000000000000000000000": {
   "created": 1796311503,
@@ -3301,10 +3297,10 @@
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796824862
+  "ts": 1796825735
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796824862
+  "ts": 1796825735
  }
 }
