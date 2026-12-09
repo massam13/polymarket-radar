@@ -195,6 +195,10 @@
   "cash": 2884.58,
   "ts": 1796673663
  },
+ "bet:0xca0c88e131f90050f71e762b8f75fa0b8cdbbec6:0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0:0": {
+  "cash": 1800.0,
+  "ts": 1796843746
+ },
  "bet:0xd406291306cd389e987b2edf2cfc2f0f5faeca04:0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0:0": {
   "cash": 1000.0,
   "ts": 1796832936
@@ -855,10 +859,6 @@
   "cash": 1014.75,
   "ts": 1796408134
  },
- "log:bet:0x74471a007ddcc488f6d57b5e86dfb35a8d48a16d:0x8a5c0b5fc339f2dbaf584def66bcf8bff94d91f0250562e452782fed3d18f821:0": {
-  "cash": 1389.2630915452069,
-  "ts": 1796238938
- },
  "log:bet:0x74471a007ddcc488f6d57b5e86dfb35a8d48a16d:0xba0808fbb35d07e14ecf98e22ca74bc4b5613947f614029432337298af267e4d:0": {
   "cash": 1394.411918925172,
   "ts": 1796780731
@@ -1195,6 +1195,10 @@
   "cash": 2403.815890258184,
   "ts": 1796595331
  },
+ "log:bet:0x9e3ed7b661a903fc97afcf49e0f014ebe869f882:0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c:0": {
+  "cash": 15262.385044,
+  "ts": 1796843746
+ },
  "log:bet:0x9e6df3531bf2a2cc3aa93cca60e819d9e46ed521:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 1000.000000552088,
   "ts": 1796562056
@@ -1362,6 +1366,10 @@
  "log:bet:0xc88898541dc2cf3a1a9b204848369244b2253a01:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 11559.093199970885,
   "ts": 1796468460
+ },
+ "log:bet:0xca0c88e131f90050f71e762b8f75fa0b8cdbbec6:0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0:0": {
+  "cash": 1800.000002511478,
+  "ts": 1796843746
  },
  "log:bet:0xcb8deb73fbdd20b366d51c91e6e2c80365368d08:0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8:1": {
   "cash": 1559.79812,
@@ -1644,9 +1652,9 @@
   "ts": 1796521534
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.8494999999999999,
-  "ref": 0.8494999999999999,
-  "ts": 1796842872
+  "last": 0.841,
+  "ref": 0.841,
+  "ts": 1796843746
  },
  "report:hourly": {
   "ts": 1796842872
@@ -1657,7 +1665,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1796842872
+  "ts": 1796843746
  },
  "site:variational:app": {
   "snap": {
@@ -1686,7 +1694,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1796842872
+  "ts": 1796843746
  },
  "site:variational:index": {
   "snap": {
@@ -1764,7 +1772,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1796842872
+  "ts": 1796843746
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1806,7 +1814,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1796842872
+  "ts": 1796843746
  },
  "site:variational:telegram": {
   "snap": {
@@ -1831,7 +1839,7 @@
    "480": "EQT Corporation`$EQT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/EQT",
    "481": "Cloudflare`$NET` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/NET"
   },
-  "ts": 1796842872
+  "ts": 1796843746
  },
  "site:variational:token": {
   "snap": [
@@ -1846,7 +1854,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1796842872
+  "ts": 1796843746
  },
  "trap:0x010147a0f34c1ea2fa5859978cdffe7f37000000000000000000000000000000": {
   "created": 1796311503,
@@ -3401,10 +3409,10 @@
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796842872
+  "ts": 1796843746
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796842872
+  "ts": 1796843746
  }
 }
