@@ -1239,6 +1239,10 @@
   "cash": 3200.0,
   "ts": 1796734863
  },
+ "log:bet:0xb37aa8834f9baefc6fb3312f59df8ddf0348f1b1:0x9c08dd09883c33419b3dc35ee73720c0f69c33246c1c8370f9572279707a40d5:1": {
+  "cash": 1007.0081999999999,
+  "ts": 1796851856
+ },
  "log:bet:0xb46746694adfb6737e6408437de1f8e2565b562d:0x9cb23d04b2ded06147482076688b69b487a8d982c63ebdda2ab3678cf27cf390:0": {
   "cash": 1404.42813,
   "ts": 1796732135
@@ -1423,6 +1427,10 @@
   "cash": 1470.8106790884287,
   "ts": 1796247935
  },
+ "log:bet:0xd426adbc3c4461c86099c26221c877f20e42334a:0x9c08dd09883c33419b3dc35ee73720c0f69c33246c1c8370f9572279707a40d5:1": {
+  "cash": 1299.5080110000001,
+  "ts": 1796851856
+ },
  "log:bet:0xd46be610a32e5c6ee094977e3caf9ab89c525dab:0xdbe93b5a701f36076a560fa4b9ba59e365a6e8e2ea6a83764640010657277ca4:1": {
   "cash": 1000.0000003579781,
   "ts": 1796485533
@@ -1603,6 +1611,10 @@
   "cash": 1027.832960005295,
   "ts": 1796506250
  },
+ "log:bet:0xfd2b117412a698f322b0cd18d6827dad262b8e50:0x9c08dd09883c33419b3dc35ee73720c0f69c33246c1c8370f9572279707a40d5:1": {
+  "cash": 3117.8983000000003,
+  "ts": 1796851856
+ },
  "log:bet:0xfd39b573bc2aa618c9bc226624e985133c1d109d:0x128e8e725fff25f7ab942cbdae8eca9ed287ea8efc6cfa1cc9b1230f2fca2162:0": {
   "cash": 2723.9337996386803,
   "ts": 1796336135
@@ -1635,6 +1647,10 @@
   "cash": 0,
   "ts": 1796849137
  },
+ "move:0xa55aba6f5c78f51112da71f57888efba75e85840a9afafe42ab9f3dedf8fc338": {
+  "cash": 0,
+  "ts": 1796851856
+ },
  "move:0xd0275ea7e185c1790a83ed61103792939fc0ed9273387c39e9a63871b6d47c1e": {
   "cash": 0,
   "ts": 1796842872
@@ -1644,9 +1660,9 @@
   "ts": 1796521534
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.851,
+  "last": 0.8505,
   "ref": 0.8334999999999999,
-  "ts": 1796850938
+  "ts": 1796851856
  },
  "report:hourly": {
   "ts": 1796850062
@@ -1657,7 +1673,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1796850938
+  "ts": 1796851856
  },
  "site:variational:app": {
   "snap": {
@@ -1686,7 +1702,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1796850938
+  "ts": 1796851856
  },
  "site:variational:index": {
   "snap": {
@@ -1764,7 +1780,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1796850938
+  "ts": 1796851856
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1806,7 +1822,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1796850938
+  "ts": 1796851856
  },
  "site:variational:telegram": {
   "snap": {
@@ -1831,7 +1847,7 @@
    "480": "EQT Corporation`$EQT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/EQT",
    "481": "Cloudflare`$NET` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/NET"
   },
-  "ts": 1796850938
+  "ts": 1796851856
  },
  "site:variational:token": {
   "snap": [
@@ -1846,7 +1862,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1796850938
+  "ts": 1796851856
  },
  "trap:0x010147a0f34c1ea2fa5859978cdffe7f37000000000000000000000000000000": {
   "created": 1796311503,
@@ -3401,10 +3417,10 @@
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796850938
+  "ts": 1796851856
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796850938
+  "ts": 1796851856
  }
 }
