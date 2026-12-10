@@ -691,10 +691,6 @@
   "cash": 2627.034090014611,
   "ts": 1796346091
  },
- "log:bet:0x55810fae10346dd1101b7921f3cd9b3ec2232ad5:0x7586a96520578acaaaa4ea84a2582f197f84255da1f3392a7aa300386c187b37:0": {
-  "cash": 1119.8794498063353,
-  "ts": 1796328060
- },
  "log:bet:0x55b4af6a1cff148a307cad8ad098206a028e80ea:0x602bf4a63f17aaccf05e62a9884f6abd6f01ca41c4ceb657d34957ed22b00179:0": {
   "cash": 1023.4301588017681,
   "ts": 1796852735
@@ -1684,12 +1680,12 @@
   "ts": 1796521534
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.816,
-  "ref": 0.816,
-  "ts": 1796931939
+  "last": 0.8154999999999999,
+  "ref": 0.8154999999999999,
+  "ts": 1796932862
  },
  "report:hourly": {
-  "ts": 1796929264
+  "ts": 1796932862
  },
  "site:variational:api": {
   "snap": {
@@ -1697,7 +1693,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1796931939
+  "ts": 1796932862
  },
  "site:variational:app": {
   "snap": {
@@ -1726,7 +1722,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1796931939
+  "ts": 1796932862
  },
  "site:variational:index": {
   "snap": {
@@ -1804,7 +1800,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1796931939
+  "ts": 1796932862
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1846,7 +1842,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1796931939
+  "ts": 1796932862
  },
  "site:variational:telegram": {
   "snap": {
@@ -1871,7 +1867,7 @@
    "480": "EQT Corporation`$EQT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/EQT",
    "481": "Cloudflare`$NET` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/NET"
   },
-  "ts": 1796931939
+  "ts": 1796932862
  },
  "site:variational:token": {
   "snap": [
@@ -1886,7 +1882,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1796931939
+  "ts": 1796932862
  },
  "trap:0x0105afc20ac5ef7058c233bacd955248de000000000000000000000000000000": {
   "created": 1796331250,
@@ -2146,18 +2142,6 @@
   "rule": "This market will resolve to \"Yes\" if, between market creation and December 31, 2027, 11:59 PM ET, Anthropic officially announces that it is developing its own AI chip.",
   "ts": 1796346934
  },
- "trap:0x02b1facaa0f6e407b6faa72f0f2c51b59c008000000000000000000000000000": {
-  "created": 1796327886,
-  "high": false,
-  "rule": "If no hourly odds value has been published for the Democratic Party between market creation and the end of the specified window, this market may remain open until December 18, 2026, 11:59 PM ET, and will resolve according to the first window after the specified window for which an hourly odds value ",
-  "ts": 1796328060
- },
- "trap:0x02b1facaa0f6e407b6faa72f0f2c51b59c008000000000000000000000000500": {
-  "created": 1796327890,
-  "high": false,
-  "rule": "If no hourly odds value has been published for the Democratic Party between market creation and the end of the specified window, this market may remain open until December 18, 2026, 11:59 PM ET, and will resolve according to the first window after the specified window for which an hourly odds value ",
-  "ts": 1796328060
- },
  "trap:0x2bef3e56b987091d020d62f5001f8559ec560620499f521f2527b24b932d4355": {
   "created": 1796398675,
   "high": false,
@@ -2251,10 +2235,10 @@
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796931939
+  "ts": 1796932862
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796931939
+  "ts": 1796932862
  }
 }
