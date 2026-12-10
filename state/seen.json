@@ -883,6 +883,10 @@
   "cash": 4726.73026,
   "ts": 1796479263
  },
+ "log:bet:0x71ca04d689bc38c5e4dcda8a4d743f279c5a3501:0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c:0": {
+  "cash": 11827.4553,
+  "ts": 1796914864
+ },
  "log:bet:0x736539924a5602b37a03a54fc12c1cc8f98964da:0xe944062b6d02b59c5f6c39cd4d35538918053c0c7e5f8d7fa0ab1d4edb9baa46:0": {
   "cash": 1014.75,
   "ts": 1796408134
@@ -1734,10 +1738,10 @@
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
   "last": 0.827,
   "ref": 0.8234999999999999,
-  "ts": 1796913936
+  "ts": 1796914864
  },
  "report:hourly": {
-  "ts": 1796911265
+  "ts": 1796914864
  },
  "site:variational:api": {
   "snap": {
@@ -1745,7 +1749,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1796913936
+  "ts": 1796914864
  },
  "site:variational:app": {
   "snap": {
@@ -1774,7 +1778,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1796913936
+  "ts": 1796914864
  },
  "site:variational:index": {
   "snap": {
@@ -1852,7 +1856,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1796913936
+  "ts": 1796914864
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1894,7 +1898,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1796913936
+  "ts": 1796914864
  },
  "site:variational:telegram": {
   "snap": {
@@ -1919,7 +1923,7 @@
    "480": "EQT Corporation`$EQT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/EQT",
    "481": "Cloudflare`$NET` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/NET"
   },
-  "ts": 1796913936
+  "ts": 1796914864
  },
  "site:variational:token": {
   "snap": [
@@ -1934,7 +1938,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1796913936
+  "ts": 1796914864
  },
  "trap:0x010147a0f34c1ea2fa5859978cdffe7f37000000000000000000000000000000": {
   "created": 1796311503,
@@ -2488,12 +2492,6 @@
   "rule": "This market will resolve to \"Yes\" if the entity specified in the title is publicly confirmed as having made a finding that was a subject of the briefing described below, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
   "ts": 1796311850
  },
- "trap:0x01d7d732604386c46dbcda42577911d2b4000000000000000000000000000000": {
-  "created": 1796308988,
-  "high": false,
-  "rule": "org) between market creation and the specified date, 11:59 PM ET.",
-  "ts": 1796309141
- },
  "trap:0x01dba82e2e583b7ed33c61fd0996f49af0000000000000000000000000000000": {
   "created": 1796328134,
   "high": false,
@@ -2524,12 +2522,6 @@
   "rule": "Senate or House of Representatives holds a qualifying hearing on encryption and artificial intelligence or quantum computing between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796353265
  },
- "trap:0x01ebc2d5e85718db5d50a87691e367e379000000000000000000000000000000": {
-  "created": 1796308987,
-  "high": false,
-  "rule": "org) between market creation and the specified date, 11:59 PM ET.",
-  "ts": 1796309141
- },
  "trap:0x01ef2c3cc8c46b3c87ce5d9be3f4fd67ba000000000000000000000000000000": {
   "created": 1796328142,
   "high": false,
@@ -2559,12 +2551,6 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if, between market creation and December 31, 2027, 11:59 PM ET, Anthropic officially announces that it is developing its own AI chip.",
   "ts": 1796346934
- },
- "trap:0x01fa2228eadd8604ba8544356b3d3813ad000000000000000000000000000000": {
-  "created": 1796308987,
-  "high": false,
-  "rule": "org) between market creation and the specified date, 11:59 PM ET.",
-  "ts": 1796309141
  },
  "trap:0x01fb6c0dad7756de4526d8527b32cd16b3000000000000000000000000000000": {
   "created": 1796320868,
@@ -3357,10 +3343,10 @@
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796913936
+  "ts": 1796914864
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796913936
+  "ts": 1796914864
  }
 }
