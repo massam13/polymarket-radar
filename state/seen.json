@@ -327,10 +327,6 @@
   "cash": 2175.8681200034375,
   "ts": 1796472059
  },
- "log:bet:0x126266f57f9812c42daaf69767f622ad36ce056f:0x3c7507dd1bc657badd37831e75cfe4865eba54f0f237129b22698791b9383f53:0": {
-  "cash": 1549.7546899999998,
-  "ts": 1796329851
- },
  "log:bet:0x12632ef060091c0231681ed3dea9c673b59c510d:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 1175.5068,
   "ts": 1796526931
@@ -1191,10 +1187,6 @@
   "cash": 1935.0,
   "ts": 1796826652
  },
- "log:bet:0xa7536b6adb49a4bf3e19eab1d404b0255303051b:0xc102b56c183580b9b30994e543e4612a9f762ee1a07cf3f3e4e4792025116534:0": {
-  "cash": 2175.524059912548,
-  "ts": 1796329851
- },
  "log:bet:0xa8dfa2599da8240e84a2a3ec29c4fce578938461:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 2346.7600000533803,
   "ts": 1796472934
@@ -1680,9 +1672,9 @@
   "ts": 1796521534
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.8154999999999999,
-  "ref": 0.8154999999999999,
-  "ts": 1796933734
+  "last": 0.764,
+  "ref": 0.764,
+  "ts": 1796934653
  },
  "report:hourly": {
   "ts": 1796932862
@@ -1693,7 +1685,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1796933734
+  "ts": 1796934653
  },
  "site:variational:app": {
   "snap": {
@@ -1722,7 +1714,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1796933734
+  "ts": 1796934653
  },
  "site:variational:index": {
   "snap": {
@@ -1800,7 +1792,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1796933734
+  "ts": 1796934653
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1842,7 +1834,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1796933734
+  "ts": 1796934653
  },
  "site:variational:telegram": {
   "snap": {
@@ -1867,7 +1859,7 @@
    "480": "EQT Corporation`$EQT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/EQT",
    "481": "Cloudflare`$NET` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/NET"
   },
-  "ts": 1796933734
+  "ts": 1796934653
  },
  "site:variational:token": {
   "snap": [
@@ -1882,7 +1874,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1796933734
+  "ts": 1796934653
  },
  "trap:0x0105afc20ac5ef7058c233bacd955248de000000000000000000000000000000": {
   "created": 1796331250,
@@ -2010,24 +2002,6 @@
   "rule": "This market will resolve to \"Yes\" if technical details of a finding that was a subject of the briefing described below are publicly released and identified as concerning the briefing between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796405452
  },
- "trap:0x017e9b8df6b7f765cb593d7b8ef1dde246000000000000000000000000000000": {
-  "created": 1796328135,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if ChaCha20 is broken between market creation and the specified date, 11:59 PM ET.",
-  "ts": 1796328948
- },
- "trap:0x0180202bf1f92cfa9dc88c6e4300dfe199000000000000000000000000000000": {
-  "created": 1796328145,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if HQC is broken between market creation and the specified date, 11:59 PM ET.",
-  "ts": 1796328948
- },
- "trap:0x018392a15fa4d7e5475ce8b5e76ea41a73000000000000000000000000000000": {
-  "created": 1796328143,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if ML-KEM is broken between market creation and the specified date, 11:59 PM ET.",
-  "ts": 1796328948
- },
  "trap:0x018488d8d5cef0b343127513c1cabeb34a000000000000000000000000000000": {
   "created": 1796331249,
   "high": false,
@@ -2045,18 +2019,6 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
   "ts": 1796331663
- },
- "trap:0x019512bca7fbac30559fed6de000b1ca57000000000000000000000000000000": {
-  "created": 1796328146,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if HQC is broken between market creation and the specified date, 11:59 PM ET.",
-  "ts": 1796328948
- },
- "trap:0x01977cc1fb4314ebca291a45fc09293388000000000000000000000000000000": {
-  "created": 1796328141,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if ML-KEM is broken between market creation and the specified date, 11:59 PM ET.",
-  "ts": 1796328948
  },
  "trap:0x01989e2ae562fb23fb90a88f0831c5d7ed000000000000000000000000000000": {
   "created": 1796331251,
@@ -2106,35 +2068,11 @@
   "rule": "This market will resolve to \"Yes\" if, between market creation and December 31, 2027, 11:59 PM ET, it is confirmed that an AI chip designed and developed by OpenAI and Broadcom under their chip-development partnership is being used to run inference for a publicly available OpenAI model in production.",
   "ts": 1796352331
  },
- "trap:0x01cf925a2c1416e341a03c5a8ec7b440e0000000000000000000000000000000": {
-  "created": 1796328146,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if HQC is broken between market creation and the specified date, 11:59 PM ET.",
-  "ts": 1796328948
- },
- "trap:0x01dba82e2e583b7ed33c61fd0996f49af0000000000000000000000000000000": {
-  "created": 1796328134,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if ChaCha20 is broken between market creation and the specified date, 11:59 PM ET.",
-  "ts": 1796328948
- },
  "trap:0x01e839c0c9629e7709ce1a4cf0bec9820e000000000000000000000000000000": {
   "created": 1796320585,
   "high": true,
   "rule": "Senate or House of Representatives holds a qualifying hearing on encryption and artificial intelligence or quantum computing between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796353265
- },
- "trap:0x01ef2c3cc8c46b3c87ce5d9be3f4fd67ba000000000000000000000000000000": {
-  "created": 1796328142,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if ML-KEM is broken between market creation and the specified date, 11:59 PM ET.",
-  "ts": 1796328948
- },
- "trap:0x01f4232fcd167f3ca73269d2a9ff6a52f3000000000000000000000000000000": {
-  "created": 1796328136,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if ChaCha20 is broken between market creation and the specified date, 11:59 PM ET.",
-  "ts": 1796328948
  },
  "trap:0x01fa10ab7db79fce47a1d4538b9bda3309000000000000000000000000000000": {
   "created": 1796346565,
@@ -2160,12 +2098,6 @@
   "rule": "8+) is made available to the general public between market creation and the specified date (ET).",
   "ts": 1796399143
  },
- "trap:0xb079c6dc44b8818c3b14ae49a6516a88012799fcd2205d0ca9417fa9cb6c7dc2": {
-  "created": 1796319711,
-  "high": true,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for SpaceX (SPCX) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796329851
- },
  "trap:0xbce115a9f47e3da6e50af4251e8fcaae9152e2958ea4442e33118e904ca4c5a6": {
   "created": 1796398687,
   "high": true,
@@ -2177,12 +2109,6 @@
   "high": true,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during a trading session of the week of November 30 2026, any 1-minute candle for Silver (XAGUSD) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
   "ts": 1796331663
- },
- "trap:0xd28643c73029db5b4554ee3fc76656bcbb8091b67b669be00cc9f4b9bd444d96": {
-  "created": 1796319563,
-  "high": true,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for SpaceX (SPCX) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796329851
  },
  "trap:0xed852a46e9be845e8ea4ccadd255a1fd045df7a4a688b7fa41393610ecf33b80": {
   "created": 1796398675,
@@ -2214,10 +2140,6 @@
   "cash": 0,
   "ts": 1796331663
  },
- "trapmsg:0xb079c6dc44b8818c3b14ae49a6516a88012799fcd2205d0ca9417fa9cb6c7dc2:high": {
-  "cash": 0,
-  "ts": 1796329851
- },
  "trapmsg:0xbce115a9f47e3da6e50af4251e8fcaae9152e2958ea4442e33118e904ca4c5a6:high": {
   "cash": 0,
   "ts": 1796405452
@@ -2226,19 +2148,15 @@
   "cash": 0,
   "ts": 1796331663
  },
- "trapmsg:0xd28643c73029db5b4554ee3fc76656bcbb8091b67b669be00cc9f4b9bd444d96:high": {
-  "cash": 0,
-  "ts": 1796329851
- },
  "traps:last": {
   "ts": 1796411734
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796933734
+  "ts": 1796934653
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796933734
+  "ts": 1796934653
  }
 }
