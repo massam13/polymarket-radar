@@ -1047,10 +1047,6 @@
   "cash": 4771.044600514268,
   "ts": 1796804137
  },
- "log:bet:0x88d9152ebea621540ac6ea9a90e118d7c6f935c7:0xcb2e074d28ebe46a5320b49e0f61f4983e5d95b29cd89a9279d61f0591c1d90d:1": {
-  "cash": 6748.945800419104,
-  "ts": 1796310935
- },
  "log:bet:0x8a0c70f02e76a903ee2c2687526f31067cea6ca7:0x602bf4a63f17aaccf05e62a9884f6abd6f01ca41c4ceb657d34957ed22b00179:0": {
   "cash": 1293.67529,
   "ts": 1796468460
@@ -1086,6 +1082,10 @@
  "log:bet:0x8f28821a0be0f8d51bdb46a9a6295e8069edcae2:0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0:0": {
   "cash": 2399.8922998553853,
   "ts": 1796388334
+ },
+ "log:bet:0x8f42ae0a01c0383c7ca8bd060b86a645ee74b88f:0x1c4c6a698f0591ddf0c96e1beb56f8c75112ef849331bf3b0388f14830a7421d:1": {
+  "cash": 6173.635799079322,
+  "ts": 1796915737
  },
  "log:bet:0x8f71729e3dfc0481485841dda2da4161ebd24e83:0x9cb23d04b2ded06147482076688b69b487a8d982c63ebdda2ab3678cf27cf390:1": {
   "cash": 3000.0,
@@ -1599,6 +1599,14 @@
   "cash": 3727.850414937831,
   "ts": 1796394661
  },
+ "log:bet:0xecb1d3b9d240a8347415108882cb8fa1f7e2f1c4:0x1c4c6a698f0591ddf0c96e1beb56f8c75112ef849331bf3b0388f14830a7421d:1": {
+  "cash": 1872.4155,
+  "ts": 1796915737
+ },
+ "log:bet:0xecb1d3b9d240a8347415108882cb8fa1f7e2f1c4:0x3a0c86d7d9d3e4e82d533d2b1351b5d3e63577f8e1495e2804b9ae540135a556:1": {
+  "cash": 1249.9048699999998,
+  "ts": 1796915737
+ },
  "log:bet:0xedc73dfd523096227613be0b071847a56af32320:0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8:1": {
   "cash": 9863.260004601185,
   "ts": 1796400936
@@ -1736,9 +1744,9 @@
   "ts": 1796521534
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.827,
+  "last": 0.8265,
   "ref": 0.8234999999999999,
-  "ts": 1796914864
+  "ts": 1796915737
  },
  "report:hourly": {
   "ts": 1796914864
@@ -1749,7 +1757,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1796914864
+  "ts": 1796915737
  },
  "site:variational:app": {
   "snap": {
@@ -1778,7 +1786,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1796914864
+  "ts": 1796915737
  },
  "site:variational:index": {
   "snap": {
@@ -1856,7 +1864,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1796914864
+  "ts": 1796915737
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1898,7 +1906,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1796914864
+  "ts": 1796915737
  },
  "site:variational:telegram": {
   "snap": {
@@ -1923,7 +1931,7 @@
    "480": "EQT Corporation`$EQT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/EQT",
    "481": "Cloudflare`$NET` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/NET"
   },
-  "ts": 1796914864
+  "ts": 1796915737
  },
  "site:variational:token": {
   "snap": [
@@ -1938,7 +1946,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1796914864
+  "ts": 1796915737
  },
  "trap:0x010147a0f34c1ea2fa5859978cdffe7f37000000000000000000000000000000": {
   "created": 1796311503,
@@ -2420,12 +2428,6 @@
   "rule": "This market will resolve to \"Yes\" if Pallas or Vesta is broken between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796320966
  },
- "trap:0x01b9a32911410d89bc3562198b9c9abc01000000000000000000000000000000": {
-  "created": 1796309599,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if Pedro S\u00e1nchez P\u00e9rez-Castej\u00f3n (known as Pedro S\u00e1nchez) is confined in a jail or prison for any length of time between market creation and the specified date, 11:59 PM ET.",
-  "ts": 1796310065
- },
  "trap:0x01b9fe5f05a9d51441d3d83e6685c62d27000000000000000000000000000000": {
   "created": 1796313060,
   "high": false,
@@ -2527,12 +2529,6 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if ML-KEM is broken between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796328948
- },
- "trap:0x01f1faab1721d5a8229cb0f7326ac2e1bf000000000000000000000000000000": {
-  "created": 1796309602,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if Pedro S\u00e1nchez P\u00e9rez-Castej\u00f3n (known as Pedro S\u00e1nchez) is confined in a jail or prison for any length of time between market creation and the specified date, 11:59 PM ET.",
-  "ts": 1796310065
  },
  "trap:0x01f277313c0418aa2a0d3f836c7bd2fc2a000000000000000000000000000000": {
   "created": 1796320866,
@@ -3104,12 +3100,6 @@
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for the US Dollar Index (DXY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
   "ts": 1796325334
  },
- "trap:0xd98363a45b90fa855bb23355885be5ef0f525d72ce035ed85d20675f900d4215": {
-  "created": 1796309851,
-  "high": false,
-  "rule": "Secretary of Defense for any period of time between market creation and the specified date (ET).",
-  "ts": 1796310065
- },
  "trap:0xdcf489d86fab0e18ae0e6e36f743225995c444139023875ff9068de47543cabd": {
   "created": 1796319783,
   "high": false,
@@ -3343,10 +3333,10 @@
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796914864
+  "ts": 1796915737
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796914864
+  "ts": 1796915737
  }
 }
