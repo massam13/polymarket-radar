@@ -835,6 +835,10 @@
   "cash": 6844.375593,
   "ts": 1796580056
  },
+ "log:bet:0x6a8328b1ae11569f7b27600073558879885e4c59:0x1c4c6a698f0591ddf0c96e1beb56f8c75112ef849331bf3b0388f14830a7421d:1": {
+  "cash": 2775.0,
+  "ts": 1796917538
+ },
  "log:bet:0x6bab41a0dc40d6dd4c1a915b8c01969479fd1292:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 19820.758400000002,
   "ts": 1796472934
@@ -1246,10 +1250,6 @@
  "log:bet:0xa8dfa2599da8240e84a2a3ec29c4fce578938461:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 2346.7600000533803,
   "ts": 1796472934
- },
- "log:bet:0xa974826f82380f9bb3d5b9c722c50f82fb1aef79:0x5969cbb46aca5319b19e19a3c6f63de098950b675bf268f30f4d035508da1957:0": {
-  "cash": 2756.3364799999995,
-  "ts": 1796312736
  },
  "log:bet:0xaa281355e0747a4358c56c076587eda05fe3da01:0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0:0": {
   "cash": 1695.000000639214,
@@ -1746,7 +1746,7 @@
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
   "last": 0.8265,
   "ref": 0.8234999999999999,
-  "ts": 1796915737
+  "ts": 1796917538
  },
  "report:hourly": {
   "ts": 1796914864
@@ -1757,7 +1757,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1796915737
+  "ts": 1796917538
  },
  "site:variational:app": {
   "snap": {
@@ -1786,7 +1786,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1796915737
+  "ts": 1796917538
  },
  "site:variational:index": {
   "snap": {
@@ -1864,7 +1864,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1796915737
+  "ts": 1796917538
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1906,7 +1906,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1796915737
+  "ts": 1796917538
  },
  "site:variational:telegram": {
   "snap": {
@@ -1931,7 +1931,7 @@
    "480": "EQT Corporation`$EQT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/EQT",
    "481": "Cloudflare`$NET` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/NET"
   },
-  "ts": 1796915737
+  "ts": 1796917538
  },
  "site:variational:token": {
   "snap": [
@@ -1946,13 +1946,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1796915737
- },
- "trap:0x010147a0f34c1ea2fa5859978cdffe7f37000000000000000000000000000000": {
-  "created": 1796311503,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if it is publicly confirmed that the briefing described below concerned the type of finding specified in the title, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
-  "ts": 1796311850
+  "ts": 1796917538
  },
  "trap:0x0105afc20ac5ef7058c233bacd955248de000000000000000000000000000000": {
   "created": 1796331250,
@@ -1995,12 +1989,6 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if Curve25519 is broken between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796320966
- },
- "trap:0x011688ff8e01f1b684f09632311a40a765000000000000000000000000000000": {
-  "created": 1796311494,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if the entity specified in the title is publicly confirmed as having made a finding that was a subject of the briefing described below, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
-  "ts": 1796311850
  },
  "trap:0x011d1529dbfc583ad58edf1cca7a189bd1000000000000000000000000000000": {
   "created": 1796345769,
@@ -2050,23 +2038,11 @@
   "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
   "ts": 1796331663
  },
- "trap:0x013044e954f5bcbdd47220e11664cd7f4d000000000000000000000000000000": {
-  "created": 1796311491,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if the entity specified in the title is publicly confirmed as having made a finding that was a subject of the briefing described below, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
-  "ts": 1796311850
- },
  "trap:0x0133a26d659ce70c74b217268bde33bd70000000000000000000000000000000": {
   "created": 1796313060,
   "high": false,
   "rule": "This market will resolve to \"Yes\" if technical details of a finding that was a subject of the briefing described below are publicly released and identified as concerning the briefing between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796313665
- },
- "trap:0x013506abac98ad5bd58f3d74ed619a9282000000000000000000000000000000": {
-  "created": 1796311505,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if it is publicly confirmed that the briefing described below concerned the type of finding specified in the title, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
-  "ts": 1796311850
  },
  "trap:0x01385dde06f89330d5beea828cdef58125000000000000000000000000000000": {
   "created": 1796331252,
@@ -2091,12 +2067,6 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if P-384 is broken between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796320966
- },
- "trap:0x0143d60cd9e6ce6c8e8b68b37318fee903000000000000000000000000000000": {
-  "created": 1796311505,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if it is publicly confirmed that the briefing described below concerned the type of finding specified in the title, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
-  "ts": 1796311850
  },
  "trap:0x014831ef756f16816595d68fb40c63fcde000000000000000000000000000000": {
   "created": 1796324339,
@@ -2242,12 +2212,6 @@
   "rule": "Price action before this market's creation will not be considered.",
   "ts": 1796322655
  },
- "trap:0x017d898f3553a5a073feaa1d005d24ac64000000000000000000000000000000": {
-  "created": 1796311493,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if the entity specified in the title is publicly confirmed as having made a finding that was a subject of the briefing described below, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
-  "ts": 1796311850
- },
  "trap:0x017e9b8df6b7f765cb593d7b8ef1dde246000000000000000000000000000000": {
   "created": 1796328135,
   "high": false,
@@ -2266,12 +2230,6 @@
   "rule": "This market will resolve to \"Yes\" if HQC is broken between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796328948
  },
- "trap:0x01803a3bd7b1bb2ece48c4b8bf1b667310000000000000000000000000000000": {
-  "created": 1796311504,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if it is publicly confirmed that the briefing described below concerned the type of finding specified in the title, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
-  "ts": 1796311850
- },
  "trap:0x018392a15fa4d7e5475ce8b5e76ea41a73000000000000000000000000000000": {
   "created": 1796328143,
   "high": false,
@@ -2289,12 +2247,6 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if Pallas or Vesta is broken between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796320966
- },
- "trap:0x0185f5fc2c8bd913505d7eb96a120f46f9000000000000000000000000000000": {
-  "created": 1796311503,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if it is publicly confirmed that the briefing described below concerned the type of finding specified in the title, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
-  "ts": 1796311850
  },
  "trap:0x0188f63ee33bdac3c115f5ab4e9b6c7a9f000000000000000000000000000000": {
   "created": 1796320403,
@@ -2343,12 +2295,6 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
   "ts": 1796331663
- },
- "trap:0x019cf0b7901bc707df43766172b2ff0973000000000000000000000000000000": {
-  "created": 1796311490,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if the entity specified in the title is publicly confirmed as having made a finding that was a subject of the briefing described below, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
-  "ts": 1796311850
  },
  "trap:0x019d6935e7176266c51b14ac4e1a6772a3000000000000000000000000000000": {
   "created": 1796320869,
@@ -2409,18 +2355,6 @@
   "high": false,
   "rule": "Price action before this market's creation will not be considered.",
   "ts": 1796320966
- },
- "trap:0x01b5a1fc526ce4b5033ff9a72be68f19d6000000000000000000000000000000": {
-  "created": 1796311494,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if the entity specified in the title is publicly confirmed as having made a finding that was a subject of the briefing described below, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
-  "ts": 1796311850
- },
- "trap:0x01b5ee77c31517b8615a6bf83f404b9a73000000000000000000000000000000": {
-  "created": 1796311492,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if the entity specified in the title is publicly confirmed as having made a finding that was a subject of the briefing described below, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
-  "ts": 1796311850
  },
  "trap:0x01b8d44eede8448bcf0330424a5581534c000000000000000000000000000000": {
   "created": 1796320863,
@@ -2487,12 +2421,6 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if the agency specified in the title officially publishes a deadline for moving to post-quantum cryptography, or for moving away from quantum-vulnerable public-key algorithms, that is earlier than the corresponding deadline in effect at market creation, between mark",
   "ts": 1796320966
- },
- "trap:0x01d67fca395a7f32055b974c1900469523000000000000000000000000000000": {
-  "created": 1796311493,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if the entity specified in the title is publicly confirmed as having made a finding that was a subject of the briefing described below, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
-  "ts": 1796311850
  },
  "trap:0x01dba82e2e583b7ed33c61fd0996f49af0000000000000000000000000000000": {
   "created": 1796328134,
@@ -2878,12 +2806,6 @@
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Airbnb, Inc.",
   "ts": 1796319937
  },
- "trap:0x74f355a42d331c083198dd36fbb409976082205608440dffd7328911f5752101": {
-  "created": 1796310969,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if independently verifiable prime factors of the RSA-2048 challenge number are first publicly released between market creation and the specified date, 11:59 PM ET.",
-  "ts": 1796311850
- },
  "trap:0x75151a885c79e4c06f547e248e886e07794d357c77e4cce44c0b4ce404e54011": {
   "created": 1796319711,
   "high": false,
@@ -3063,12 +2985,6 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for the US Dollar Index (DXY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
   "ts": 1796319937
- },
- "trap:0xd00866b6910f005e3f24a3ef93ba1095134b9fa0630029b200514c1590fd0877": {
-  "created": 1796310970,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if independently verifiable prime factors of the RSA-2048 challenge number are first publicly released between market creation and the specified date, 11:59 PM ET.",
-  "ts": 1796311850
  },
  "trap:0xd02874aa6308f04c59be42f0c0abbfdc59a736d8c16cbf25edea0fae51f18932": {
   "created": 1796319493,
@@ -3333,10 +3249,10 @@
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796915737
+  "ts": 1796917538
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796915737
+  "ts": 1796917538
  }
 }
