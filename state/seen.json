@@ -207,10 +207,6 @@
   "cash": 5320.0,
   "ts": 1796526058
  },
- "bet:0xdae0ec3a6c9ad2ac53528aa2377196f41f2073b7:0xa203cc908da0d417590e01f89fb651a335650d6b797da76ac28726d5f8c7610b:0": {
-  "cash": 1041.95,
-  "ts": 1796324463
- },
  "bet:0xde7be6d489bce070a959e0cb813128ae659b5f4b:0x602bf4a63f17aaccf05e62a9884f6abd6f01ca41c4ceb657d34957ed22b00179:0": {
   "cash": 24262.28,
   "ts": 1796852735
@@ -342,10 +338,6 @@
  "log:bet:0x12632ef060091c0231681ed3dea9c673b59c510d:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 1175.5068,
   "ts": 1796526931
- },
- "log:bet:0x127b821f5ab99c72dc9bd33fcba3924060bde729:0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0:0": {
-  "cash": 1089.06000359653,
-  "ts": 1796324463
  },
  "log:bet:0x127b821f5ab99c72dc9bd33fcba3924060bde729:0xe4f4b614a6c2b4ecd8eb700d19c0e6533d3fbd1bc28193b2255394ef74006e6f:0": {
   "cash": 4936.44000049507,
@@ -1135,10 +1127,6 @@
   "cash": 1289.3500000809279,
   "ts": 1796472059
  },
- "log:bet:0x949ed1461cc5b8b51a6fdcf26bfcfc4e441c2509:0x174ea87d011bfd0b230efc45e0b4d0756d38af91f0ffbab70013a582603c2be8:0": {
-  "cash": 1423.5,
-  "ts": 1796324463
- },
  "log:bet:0x9533e5e84be23029047076d320025d7be46cd9a3:0xdbe93b5a701f36076a560fa4b9ba59e365a6e8e2ea6a83764640010657277ca4:1": {
   "cash": 1098.0000002416423,
   "ts": 1796904069
@@ -1491,10 +1479,6 @@
   "cash": 1247.4599999807365,
   "ts": 1796442332
  },
- "log:bet:0xdae0ec3a6c9ad2ac53528aa2377196f41f2073b7:0xa203cc908da0d417590e01f89fb651a335650d6b797da76ac28726d5f8c7610b:0": {
-  "cash": 1041.9499999194572,
-  "ts": 1796324463
- },
  "log:bet:0xdb964db09c9c19e74061020931b79b2f97d61b38:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 1570.79665,
   "ts": 1796467533
@@ -1728,12 +1712,12 @@
   "ts": 1796521534
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.825,
+  "last": 0.8245,
   "ref": 0.8234999999999999,
-  "ts": 1796928339
+  "ts": 1796929264
  },
  "report:hourly": {
-  "ts": 1796925660
+  "ts": 1796929264
  },
  "site:variational:api": {
   "snap": {
@@ -1741,7 +1725,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1796928339
+  "ts": 1796929264
  },
  "site:variational:app": {
   "snap": {
@@ -1770,7 +1754,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1796928339
+  "ts": 1796929264
  },
  "site:variational:index": {
   "snap": {
@@ -1848,7 +1832,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1796928339
+  "ts": 1796929264
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1890,7 +1874,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1796928339
+  "ts": 1796929264
  },
  "site:variational:telegram": {
   "snap": {
@@ -1915,7 +1899,7 @@
    "480": "EQT Corporation`$EQT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/EQT",
    "481": "Cloudflare`$NET` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/NET"
   },
-  "ts": 1796928339
+  "ts": 1796929264
  },
  "site:variational:token": {
   "snap": [
@@ -1930,7 +1914,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1796928339
+  "ts": 1796929264
  },
  "trap:0x0105afc20ac5ef7058c233bacd955248de000000000000000000000000000000": {
   "created": 1796331250,
@@ -1992,12 +1976,6 @@
   "rule": "Senate or House of Representatives holds a qualifying hearing on encryption and artificial intelligence or quantum computing between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796349658
  },
- "trap:0x014831ef756f16816595d68fb40c63fcde000000000000000000000000000000": {
-  "created": 1796324339,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if AES is broken between market creation and the specified date, 11:59 PM ET.",
-  "ts": 1796324463
- },
  "trap:0x014a1d5ce3d5ec6e0d16baf8e898b51730000000000000000000000000000000": {
   "created": 1796331255,
   "high": false,
@@ -2009,12 +1987,6 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
   "ts": 1796331663
- },
- "trap:0x01564b8ad5b0e16d817fb317f8321af28d000000000000000000000000000000": {
-  "created": 1796324339,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if AES is broken between market creation and the specified date, 11:59 PM ET.",
-  "ts": 1796324463
  },
  "trap:0x0161158f720ace6acc62eb5a1389457a51000000000000000000000000000000": {
   "created": 1796390797,
@@ -2177,12 +2149,6 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if ChaCha20 is broken between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796328948
- },
- "trap:0x01e4e51b1611bde05f85f89ed69fc330ed000000000000000000000000000000": {
-  "created": 1796324338,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if AES is broken between market creation and the specified date, 11:59 PM ET.",
-  "ts": 1796324463
  },
  "trap:0x01e839c0c9629e7709ce1a4cf0bec9820e000000000000000000000000000000": {
   "created": 1796320585,
@@ -2353,10 +2319,10 @@
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796928339
+  "ts": 1796929264
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796928339
+  "ts": 1796929264
  }
 }
