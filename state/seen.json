@@ -215,10 +215,6 @@
   "cash": 1350.0,
   "ts": 1796833851
  },
- "bet:0xec1fe51724fefc0b238514e88837dbcaa07bd325:0xa5f8a44504de30fa36fff2406b2b27b3d15476ed50448e4fc3ead4861d8a5e3e:0": {
-  "cash": 20000.0,
-  "ts": 1796332537
- },
  "bet:0xedc73dfd523096227613be0b071847a56af32320:0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8:1": {
   "cash": 9863.26,
   "ts": 1796400936
@@ -690,10 +686,6 @@
  "log:bet:0x55b4af6a1cff148a307cad8ad098206a028e80ea:0x602bf4a63f17aaccf05e62a9884f6abd6f01ca41c4ceb657d34957ed22b00179:0": {
   "cash": 1023.4301588017681,
   "ts": 1796852735
- },
- "log:bet:0x55b4af6a1cff148a307cad8ad098206a028e80ea:0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8:1": {
-  "cash": 1623.7898599741811,
-  "ts": 1796331663
  },
  "log:bet:0x5652090d21c85a9d1ca5b6a41fe07f3099fb00c9:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 4843.266009694193,
@@ -1427,10 +1419,6 @@
   "cash": 1536.0000001891315,
   "ts": 1796772646
  },
- "log:bet:0xd8c86d365500f01d36dfac8ea0fbe73f727963f0:0x685ccb1b69d19c23edc048fb463c3edb31b3e93e6547a2994b192056a89dd84f:0": {
-  "cash": 3943.7918661906683,
-  "ts": 1796332537
- },
  "log:bet:0xd91a9fde58ee434c664b568724a0397f9ff257ad:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 5319.999999816311,
   "ts": 1796526058
@@ -1674,7 +1662,7 @@
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
   "last": 0.7735000000000001,
   "ref": 0.759,
-  "ts": 1796936462
+  "ts": 1796937337
  },
  "report:hourly": {
   "ts": 1796936462
@@ -1685,7 +1673,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1796936462
+  "ts": 1796937337
  },
  "site:variational:app": {
   "snap": {
@@ -1714,7 +1702,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1796936462
+  "ts": 1796937337
  },
  "site:variational:index": {
   "snap": {
@@ -1792,7 +1780,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1796936462
+  "ts": 1796937337
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1834,7 +1822,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1796936462
+  "ts": 1796937337
  },
  "site:variational:telegram": {
   "snap": {
@@ -1859,7 +1847,7 @@
    "480": "EQT Corporation`$EQT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/EQT",
    "481": "Cloudflare`$NET` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/NET"
   },
-  "ts": 1796936462
+  "ts": 1796937337
  },
  "site:variational:token": {
   "snap": [
@@ -1874,13 +1862,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1796936462
- },
- "trap:0x0105afc20ac5ef7058c233bacd955248de000000000000000000000000000000": {
-  "created": 1796331250,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
-  "ts": 1796331663
+  "ts": 1796937337
  },
  "trap:0x010a2bae9b0dd1c226f20acc45128928b0000000000000000000000000000000": {
   "created": 1796345774,
@@ -1888,23 +1870,11 @@
   "rule": "This market will resolve to \"Yes\" if the State of Virginia enacts a law or constitutional provision that establishes a statewide moratorium on new data centers between market creation and December 31, 2027, 11:59 PM ET.",
   "ts": 1796346091
  },
- "trap:0x010b053fb5cef5590311b3d444ab3a36ca000000000000000000000000000000": {
-  "created": 1796331248,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
-  "ts": 1796331663
- },
  "trap:0x011d1529dbfc583ad58edf1cca7a189bd1000000000000000000000000000000": {
   "created": 1796345769,
   "high": false,
   "rule": "4 to Part 744 of the Export Administration Regulations, 15 CFR Part 744) by the US Department of Commerce\u2019s Bureau of Industry and Security (BIS) between market creation and December 31, 2027, 11:59 PM ET.",
   "ts": 1796346091
- },
- "trap:0x011d83e2393a0cdd955066ddd913deec8d000000000000000000000000000000": {
-  "created": 1796331246,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
-  "ts": 1796331663
  },
  "trap:0x011dee654024f612ba7756f9abed6bb3e2000000000000000000000000000000": {
   "created": 1796345767,
@@ -1918,35 +1888,11 @@
   "rule": "This market will resolve to \"Yes\" if Donald Trump makes any public statement in which he praises the listed individual between market creation and the specified date (ET).",
   "ts": 1796393740
  },
- "trap:0x0127f1aea6a7fbdddbd2baf1aa6713aadf000000000000000000000000000000": {
-  "created": 1796331253,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
-  "ts": 1796331663
- },
- "trap:0x01385dde06f89330d5beea828cdef58125000000000000000000000000000000": {
-  "created": 1796331252,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
-  "ts": 1796331663
- },
  "trap:0x0139eb0d60ef9bcdcc580db21d834fd2b5000000000000000000000000000000": {
   "created": 1796320584,
   "high": true,
   "rule": "Senate or House of Representatives holds a qualifying hearing on encryption and artificial intelligence or quantum computing between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796349658
- },
- "trap:0x014a1d5ce3d5ec6e0d16baf8e898b51730000000000000000000000000000000": {
-  "created": 1796331255,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
-  "ts": 1796331663
- },
- "trap:0x014afe9e6b4ed3e65bd105f8b3db569132000000000000000000000000000000": {
-  "created": 1796331255,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
-  "ts": 1796331663
  },
  "trap:0x0161158f720ace6acc62eb5a1389457a51000000000000000000000000000000": {
   "created": 1796390797,
@@ -1972,59 +1918,17 @@
   "rule": "This market will resolve to \"Yes\" if Donald Trump makes any public statement in which he praises the listed individual between market creation and the specified date (ET).",
   "ts": 1796393740
  },
- "trap:0x016d45bc5539ea7e5edfccff671434c70e000000000000000000000000000000": {
-  "created": 1796331250,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
-  "ts": 1796331663
- },
- "trap:0x016e61a87f6ebed83f6b41ce3f2b4f5a40000000000000000000000000000000": {
-  "created": 1796331252,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
-  "ts": 1796331663
- },
  "trap:0x016e68fb7f8b8a5b05782150fa8a31738a000000000000000000000000000000": {
   "created": 1796345765,
   "high": false,
   "rule": "4 to Part 744 of the Export Administration Regulations, 15 CFR Part 744) by the US Department of Commerce\u2019s Bureau of Industry and Security (BIS) between market creation and December 31, 2027, 11:59 PM ET.",
   "ts": 1796346091
  },
- "trap:0x0172b2b362e8ac7f4a4dc68ab7fb52d0e9000000000000000000000000000000": {
-  "created": 1796331249,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
-  "ts": 1796331663
- },
  "trap:0x01750327bc846fad7504d19f4a23b7e761000000000000000000000000000000": {
   "created": 1796313061,
   "high": true,
   "rule": "This market will resolve to \"Yes\" if technical details of a finding that was a subject of the briefing described below are publicly released and identified as concerning the briefing between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796405452
- },
- "trap:0x018488d8d5cef0b343127513c1cabeb34a000000000000000000000000000000": {
-  "created": 1796331249,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
-  "ts": 1796331663
- },
- "trap:0x0192e347f1af6d283382d0e8c20f6c0c7d000000000000000000000000000000": {
-  "created": 1796331254,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
-  "ts": 1796331663
- },
- "trap:0x0193719f71b3b3a0440b7be2d634c51c39000000000000000000000000000000": {
-  "created": 1796331253,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
-  "ts": 1796331663
- },
- "trap:0x01989e2ae562fb23fb90a88f0831c5d7ed000000000000000000000000000000": {
-  "created": 1796331251,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if it is confirmed, as described below, that the listed company uses post-quantum digital signatures in production to authenticate a product or service it offers to the public, at any point between market creation and December 31, 2027, 11:59 PM ET.",
-  "ts": 1796331663
  },
  "trap:0x019faf9d45bdbb227c9c2a49d387620264000000000000000000000000000000": {
   "created": 1796393370,
@@ -2086,12 +1990,6 @@
   "rule": "This market will resolve to \"Yes\" if Anthropic's next Claude Opus model is made available to the general public between market creation and the specified date (ET).",
   "ts": 1796399143
  },
- "trap:0x320cd25b87045849e88f2c86488f76f432ece5c19c589b212b291e490f64f5ab": {
-  "created": 1796319782,
-  "high": true,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during a trading session of December 2026, any 1-minute candle for Silver (XAGUSD) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796331663
- },
  "trap:0x391f4acda9df8553e1dce23b45ef8d6d2cf7e2d16d1db5f87d923e4d2d3c1201": {
   "created": 1796398687,
   "high": false,
@@ -2103,12 +2001,6 @@
   "high": true,
   "rule": "8+) is made available to the general public between market creation and the specified date (ET).",
   "ts": 1796405452
- },
- "trap:0xc1b34a423191121c2bb3a6a391e493a2cfcdac3bedd11f78524e3efea17e6279": {
-  "created": 1796319565,
-  "high": true,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during a trading session of the week of November 30 2026, any 1-minute candle for Silver (XAGUSD) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796331663
  },
  "trap:0xed852a46e9be845e8ea4ccadd255a1fd045df7a4a688b7fa41393610ecf33b80": {
   "created": 1796398675,
@@ -2136,27 +2028,19 @@
   "cash": 0,
   "ts": 1796353265
  },
- "trapmsg:0x320cd25b87045849e88f2c86488f76f432ece5c19c589b212b291e490f64f5ab:high": {
-  "cash": 0,
-  "ts": 1796331663
- },
  "trapmsg:0xbce115a9f47e3da6e50af4251e8fcaae9152e2958ea4442e33118e904ca4c5a6:high": {
   "cash": 0,
   "ts": 1796405452
- },
- "trapmsg:0xc1b34a423191121c2bb3a6a391e493a2cfcdac3bedd11f78524e3efea17e6279:high": {
-  "cash": 0,
-  "ts": 1796331663
  },
  "traps:last": {
   "ts": 1796411734
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796936462
+  "ts": 1796937337
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796936462
+  "ts": 1796937337
  }
 }
