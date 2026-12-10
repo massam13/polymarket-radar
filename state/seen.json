@@ -403,6 +403,10 @@
   "cash": 3559.264751,
   "ts": 1796585445
  },
+ "log:bet:0x190da505b4547873799ea605443e551f5f186b41:0xdbe93b5a701f36076a560fa4b9ba59e365a6e8e2ea6a83764640010657277ca4:1": {
+  "cash": 1062.11281,
+  "ts": 1796924742
+ },
  "log:bet:0x1b522d45fad7d4d2403ff6496db0f92c2d6fca87:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 1037.769882,
   "ts": 1796468460
@@ -898,10 +902,6 @@
  "log:bet:0x74471a007ddcc488f6d57b5e86dfb35a8d48a16d:0xdbe93b5a701f36076a560fa4b9ba59e365a6e8e2ea6a83764640010657277ca4:1": {
   "cash": 2315.593530494959,
   "ts": 1796565654
- },
- "log:bet:0x748ac19f73c96312e98227f49f65699542943c56:0xcc1a0771e0ed6f11efef458d427d7716c95a5ab86103437c458af9c8e2719e71:0": {
-  "cash": 1669.7817,
-  "ts": 1796319937
  },
  "log:bet:0x76ad1e43c3c307db759869fa2a5bc3bfc9a60f0f:0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0:0": {
   "cash": 1500.000002914041,
@@ -1734,7 +1734,7 @@
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
   "last": 0.8254999999999999,
   "ref": 0.8234999999999999,
-  "ts": 1796923851
+  "ts": 1796924742
  },
  "report:hourly": {
   "ts": 1796922075
@@ -1745,7 +1745,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1796923851
+  "ts": 1796924742
  },
  "site:variational:app": {
   "snap": {
@@ -1774,7 +1774,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1796923851
+  "ts": 1796924742
  },
  "site:variational:index": {
   "snap": {
@@ -1852,7 +1852,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1796923851
+  "ts": 1796924742
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1894,7 +1894,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1796923851
+  "ts": 1796924742
  },
  "site:variational:telegram": {
   "snap": {
@@ -1919,7 +1919,7 @@
    "480": "EQT Corporation`$EQT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/EQT",
    "481": "Cloudflare`$NET` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/NET"
   },
-  "ts": 1796923851
+  "ts": 1796924742
  },
  "site:variational:token": {
   "snap": [
@@ -1934,7 +1934,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1796923851
+  "ts": 1796924742
  },
  "trap:0x0105afc20ac5ef7058c233bacd955248de000000000000000000000000000000": {
   "created": 1796331250,
@@ -2104,12 +2104,6 @@
   "rule": "This market will resolve to \"Yes\" if secp256k1 is broken between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796320966
  },
- "trap:0x0159cb0796ac26165de23604034e0f0604000000000000000000000000000000": {
-  "created": 1796319887,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if a finding that was a subject of the briefing described below is publicly confirmed to be of the type specified in the title, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
-  "ts": 1796319937
- },
  "trap:0x0159cd724d4ba3fa394f9460445afc22e1000000000000000000000000000000": {
   "created": 1796320827,
   "high": false,
@@ -2175,12 +2169,6 @@
   "high": true,
   "rule": "This market will resolve to \"Yes\" if technical details of a finding that was a subject of the briefing described below are publicly released and identified as concerning the briefing between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796405452
- },
- "trap:0x0179f78304955b1441e1634f4cd9ccad9a000000000000000000000000000000": {
-  "created": 1796319887,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if a finding that was a subject of the briefing described below is publicly confirmed to be of the type specified in the title, with the confirmation published between market creation and March 31, 2027, 11:59 PM ET.",
-  "ts": 1796319937
  },
  "trap:0x017aa84541756682fe9e55dbe03581456e000000000000000000000000000000": {
   "created": 1796320140,
@@ -2464,54 +2452,6 @@
   "rule": "If no hourly odds value has been published for the Democratic Party between market creation and the end of the specified window, this market may remain open until December 18, 2026, 11:59 PM ET, and will resolve according to the first window after the specified window for which an hourly odds value ",
   "ts": 1796328060
  },
- "trap:0x02ed4a3e083144570be1b823bbfe56de4eed401f3f3198921c6f02edd20009ae": {
-  "created": 1796319421,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Apple (AAPL) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0x072298ce0bafa7628a4d1c268d0cdc10585fdafa8b11531841ae6c6e8f26fdc4": {
-  "created": 1796319711,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for Robinhood Markets, Inc.",
-  "ts": 1796319937
- },
- "trap:0x0840f25048228aa3a2ee77d245115cbf7c56f716dbb7b1e28e626808d8a50f97": {
-  "created": 1796319712,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for SK hynix (SKHY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0x099a06c5625820b6c144a8a1003618b540559436db5130812b43048c9b31f2f6": {
-  "created": 1796319493,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for MicroStrategy (MSTR) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0x0c0bddc94b1a52103b976d140748e442aa850497822fe9706b3da768dcf76a43": {
-  "created": 1796319566,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during a trading session of the week of November 30 2026, any 1-minute candle for Silver (XAGUSD) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0x0f037637623187bd13aee8e4f164924a85729b3893367e830371246e5ea7f39b": {
-  "created": 1796319783,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for the US Dollar Index (DXY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0x0fe09b0a965cdaba8fae5a208c868f1e1f486c7259d6f71b368aa9da7028ba3a": {
-  "created": 1796319565,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for South Korea ETF (EWY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0x0ff686b44e2405800640400fc2baa1f28fdcd63352a2c94333bf26230decf242": {
-  "created": 1796319711,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for SK hynix (SKHY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
  "trap:0x13b53df601303bababd8c7e3e6b889542d7f89f435c7000d0aadbaa9f937ead6": {
   "created": 1796319421,
   "high": true,
@@ -2524,65 +2464,17 @@
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for Robinhood Markets, Inc.",
   "ts": 1796325334
  },
- "trap:0x1670f427788ecf812593a2977fcf0b2c640f1fe709bdd310e201a0d874dfd516": {
-  "created": 1796319712,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for SK hynix (SKHY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0x16bc7ca93fbc77e01290051df12d638d11eae91b673b9dd0f9bdf0b9c30b310e": {
-  "created": 1796319711,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for Micron Technology, Inc.",
-  "ts": 1796319937
- },
- "trap:0x17b00a3071ec3eb2ef69d024d926b560b99d7361afeb6f4eabfe8eb84e3813e9": {
-  "created": 1796319784,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for South Korea ETF (EWY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0x1f404b9d916b23c0137b72c52b82663769c473cebac9518b4a66ff03ef3fd456": {
-  "created": 1796319639,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for Amazon.",
-  "ts": 1796319937
- },
- "trap:0x1f7c92cbb72d89da6ae55c6d0812fe19f843564eb77e32f6b2dedc188caf13f4": {
-  "created": 1796319493,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Airbnb, Inc.",
-  "ts": 1796319937
- },
  "trap:0x24fdc1c096445fac542eb91f2514630522876775d72cfe052a3e5d56e33916b3": {
   "created": 1796319422,
   "high": true,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for NVIDIA (NVDA) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
   "ts": 1796320966
  },
- "trap:0x25f57a39c92853c9dc602a228108a73d581eb7bcf1f78e0b6c40bf8eb494a0ac": {
-  "created": 1796319422,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Amazon.",
-  "ts": 1796319937
- },
  "trap:0x2bef3e56b987091d020d62f5001f8559ec560620499f521f2527b24b932d4355": {
   "created": 1796398675,
   "high": false,
   "rule": "This market will resolve to \"Yes\" if Anthropic's next Claude Opus model is made available to the general public between market creation and the specified date (ET).",
   "ts": 1796399143
- },
- "trap:0x2d3a7201dd82603deb7f49a22693c4f873d779b6bc76ef2e4b31bc5831c83f85": {
-  "created": 1796319639,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for Alphabet Inc.",
-  "ts": 1796319937
- },
- "trap:0x307487e82ab48ba66a955f136c6fda5b0d7e0ef5a17cccdb4d73ea4fcfe751bc": {
-  "created": 1796319564,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for South Korea ETF (EWY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
  },
  "trap:0x30c202d5c6e83306728a9f92494c11abf0da6445a1a0ae0b16bdcc766b4cc8f4": {
   "created": 1796319493,
@@ -2596,12 +2488,6 @@
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during a trading session of December 2026, any 1-minute candle for Silver (XAGUSD) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
   "ts": 1796331663
  },
- "trap:0x337a2c60d2dcd536fa7954e5f0ec9062081e641a6ed798953810fa4b7cdade04": {
-  "created": 1796319782,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for South Korea ETF (EWY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
  "trap:0x391f4acda9df8553e1dce23b45ef8d6d2cf7e2d16d1db5f87d923e4d2d3c1201": {
   "created": 1796398687,
   "high": false,
@@ -2614,59 +2500,11 @@
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for the US Dollar Index (DXY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
   "ts": 1796325334
  },
- "trap:0x3b913e395dc261cd1d1de41002dee5526cf0e9a825d744fe2b8c83adaeac2a76": {
-  "created": 1796319639,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for Apple (AAPL) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0x3bedc153c23ae25af017551d7ae8a78c10be582c5b9fdb9ae769cbd1889adc89": {
-  "created": 1796319495,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for SK hynix (SKHY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
  "trap:0x3ed46d8b6ec598a4bdb36c214575890b3693a265ad866709ddd83a5ac0de7f8f": {
   "created": 1796319421,
   "high": true,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Alphabet Inc.",
   "ts": 1796325334
- },
- "trap:0x402f7c41d64ac105945ca4de4723f72070ffeab5619ef418f9d7a047ad16db8c": {
-  "created": 1796319711,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for Airbnb, Inc.",
-  "ts": 1796319937
- },
- "trap:0x412de2f1cd04d4a557c646579a0a3a9c07ec031c115bedd824ff74636ffe0cce": {
-  "created": 1796319494,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Robinhood Markets, Inc.",
-  "ts": 1796319937
- },
- "trap:0x440b8b9bc39172e840075942368f39ab9f8540c0f328a58aae455a7868c6a7b2": {
-  "created": 1796319493,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Coinbase Global, Inc.",
-  "ts": 1796319937
- },
- "trap:0x4962769b6f3f8fc4ada7616049641d0f3ac41db1c657e3bad061a4a1376087d5": {
-  "created": 1796319639,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for Apple (AAPL) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0x4a45dda8891581ce6671834f75c9497bd5597ec4c689703b684eb2f4a1a6c5e0": {
-  "created": 1796319783,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for South Korea ETF (EWY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0x519f7eeace00185b22a713e2fe3f6cbb9b775e5e056541a716f891b9fcd20659": {
-  "created": 1796319641,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for Rocket Lab USA, Inc.",
-  "ts": 1796319937
  },
  "trap:0x5324cdb07c8848d0ddf6ffe722686f080334517bdbbeb4a338790da92f4ba136": {
   "created": 1796319422,
@@ -2674,215 +2512,11 @@
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Meta Platforms, Inc.",
   "ts": 1796322655
  },
- "trap:0x5454023a82c2f5a0930e29cd4fe670eebf85648dd9b1197d43f8bd4cb566ebf6": {
-  "created": 1796319422,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Apple (AAPL) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
  "trap:0x54e162bd18852dd9bf0b9d95b02b1a6d8c49fea491993dd1d1024f964e5116ad": {
   "created": 1796319640,
   "high": true,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for NVIDIA (NVDA) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
   "ts": 1796320966
- },
- "trap:0x5579b40fd13318905cfb2726e0343b6188d4cf1b2d19e185c29a3d3d863f0139": {
-  "created": 1796319494,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for MicroStrategy (MSTR) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0x5d8f058e2f777d3e0900bc159ea265d9fe3d6b5d12bde03ef21fb079f8e2cd01": {
-  "created": 1796319493,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Robinhood Markets, Inc.",
-  "ts": 1796319937
- },
- "trap:0x5eb2bd057fd40da8571c676343b1228c92fe5105895c5f14a64f6a17fecff2fe": {
-  "created": 1796319422,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for NVIDIA (NVDA) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0x5f2276a028867a5ff2fc29a55088124a5fc13ff82b86e166e2d27f97eafdc9c2": {
-  "created": 1796319421,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Apple (AAPL) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0x5f644f1e3e0125e5e2b61b2f7c19d525f2b606e166a64512009dfae760041481": {
-  "created": 1796319494,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Coinbase Global, Inc.",
-  "ts": 1796319937
- },
- "trap:0x605359891174c601ff2f84053be2cfdd76369e9a75003e3e19a90629adf8941e": {
-  "created": 1796319421,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Microsoft Corporation (MSFT) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0x6055985433544d5a8837126e4fde54080fb79301479bac5d5da7346aa5276f3f": {
-  "created": 1796319640,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for Meta Platforms, Inc.",
-  "ts": 1796319937
- },
- "trap:0x610fd9362b0fc6fdbe88a874ee87d7784eaef91f4a47e0e66b69fa57e8d2a50b": {
-  "created": 1796319421,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Microsoft Corporation (MSFT) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0x61a26f26703f4c415d91d49c80b0002f8291cf12db35528f4be1a4ec541ab37f": {
-  "created": 1796319422,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Tesla, Inc.",
-  "ts": 1796319937
- },
- "trap:0x62ae9f6a113429ad6f44fff39068313129873f7d3efd1c1c1eb7c6bdd7611a2b": {
-  "created": 1796319565,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during a trading session of the week of November 30 2026, any 1-minute candle for Gold (XAUUSD) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0x665b8c2370a1077fee9172de753fd887ebddd2948ded2a64d04fc68516220f4a": {
-  "created": 1796319711,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for Coinbase Global, Inc.",
-  "ts": 1796319937
- },
- "trap:0x6d676c9d95e1de3659613aeb916271fa5a1ecb804c4c5437e8e3e9311dc5284c": {
-  "created": 1796319565,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for South Korea ETF (EWY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0x6fa9a079cb2b6c36b9858a8b821d605732e8e5da15e1d441364709e5dbdbf980": {
-  "created": 1796319640,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for Tesla, Inc.",
-  "ts": 1796319937
- },
- "trap:0x71ab8d9dfc48f699e648c466b59a0596f6daef4e949ab24b0750ac48311f111f": {
-  "created": 1796319493,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Micron Technology, Inc.",
-  "ts": 1796319937
- },
- "trap:0x734e8dc6684cf8bae115c240cab2ac1524c4fdb88c7343ac59e4a9739ee19a1c": {
-  "created": 1796319493,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Airbnb, Inc.",
-  "ts": 1796319937
- },
- "trap:0x75151a885c79e4c06f547e248e886e07794d357c77e4cce44c0b4ce404e54011": {
-  "created": 1796319711,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for MicroStrategy (MSTR) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0x788b6a4aaad0fc966d0d57fc2a0ac0c7f93c6bd04cc1087f2c78b22eb715be71": {
-  "created": 1796319493,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Airbnb, Inc.",
-  "ts": 1796319937
- },
- "trap:0x7b31e341b6eda8eac8c69469ca5a0923d75c33a42cc5ab4f0349bf3f4143c034": {
-  "created": 1796319711,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for Coinbase Global, Inc.",
-  "ts": 1796319937
- },
- "trap:0x83b4ba9c5211e2948140859d7069ec77edcebf1eee32d49287a3eda48e736ac3": {
-  "created": 1796319422,
-  "high": true,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Tesla, Inc.",
-  "ts": 1796319937
- },
- "trap:0x8db88b2baa8ecd66adf474fa0be4f7aa8b46eb51900a4f1d4475833e100b8b2f": {
-  "created": 1796319494,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for SK hynix (SKHY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0x8f3233f64130171289203f82d44d6e7e24c43a347f233f9cb3c5253c14afeb59": {
-  "created": 1796319565,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during a trading session of the week of November 30 2026, any 1-minute candle for Silver (XAGUSD) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0x958571f9aea89e3044458b7e43da7218a5616916aebe40aa2c158bae6533cd42": {
-  "created": 1796319710,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for Airbnb, Inc.",
-  "ts": 1796319937
- },
- "trap:0x9aea37d4971d8d96985d6f9e34264a331c708b1a3864a17bb5583000ca7017c2": {
-  "created": 1796319421,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Apple (AAPL) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0x9b7671a63d0139ddc120948ffe569f25358db6cfcb5950562034c127b5499e57": {
-  "created": 1796319494,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for MicroStrategy (MSTR) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0x9d753bd35951a142b1096ec21964b312acdaeb00268968373eb718b77a104abf": {
-  "created": 1796319565,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for South Korea ETF (EWY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0x9dcdd9086f3f3f8cfcc7cbde2933891fdcadd77c713c81111a14005295fb9018": {
-  "created": 1796319494,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Coinbase Global, Inc.",
-  "ts": 1796319937
- },
- "trap:0xa0b938bcd5c1c04894b87608ee82bb2f438515474bfd4dbe0cbf8c6ac808ccd2": {
-  "created": 1796319495,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for SK hynix (SKHY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0xa1714b1cbcaf3eb86ee84433741962e14e746625be7eef2b992991f5c4f1d180": {
-  "created": 1796319782,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for South Korea ETF (EWY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0xa25a8e29e0c70b0ebe39ba0851b4fc0ca60cfb54aa5b9d778ffcd64b12652a8e": {
-  "created": 1796319494,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for SK hynix (SKHY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0xa58631628aeac409b188acc37d8912435422a6358f028cbcb4952df441463cfb": {
-  "created": 1796319494,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for SK hynix (SKHY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0xa7d02feb485615cfc64a28513d7e70726d2a9e88b4d9c1c5bf3acecd27a65b46": {
-  "created": 1796319713,
-  "high": true,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for S&P 500 (SPY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0xab398b17a3cbbf9a98a4c147bcc2c8dac5c536ddee1782e41fa8d5916240c880": {
-  "created": 1796319783,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for South Korea ETF (EWY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0xad902aa4fa84e5142dc6f38ed2272059cf28c6ac061e09ec20d331038b483d20": {
-  "created": 1796319564,
-  "high": true,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for S&P 500 (SPY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
  },
  "trap:0xb079c6dc44b8818c3b14ae49a6516a88012799fcd2205d0ca9417fa9cb6c7dc2": {
   "created": 1796319711,
@@ -2895,24 +2529,6 @@
   "high": true,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during a trading session of the week of November 30 2026, any Pyth 1-minute candle for the Active Month of ICE Futures U.",
   "ts": 1796320966
- },
- "trap:0xb2e04cdf777047139f73ab67c86534a5a028402cb4a2cb6dd6f4433be2ce40f2": {
-  "created": 1796319564,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for S&P 500 (SPY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0xb8c1f81b47a77ef2dcbcef02e4b480a4d62411f1af5cc9fa65bde22a4ea1280a": {
-  "created": 1796319564,
-  "high": true,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for South Korea ETF (EWY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0xbad077e064145e1e227ab968097f8f61b7f7279250fdf6d4b38985c9ac6d37a1": {
-  "created": 1796319494,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Coinbase Global, Inc.",
-  "ts": 1796319937
  },
  "trap:0xbce115a9f47e3da6e50af4251e8fcaae9152e2958ea4442e33118e904ca4c5a6": {
   "created": 1796398687,
@@ -2932,36 +2548,6 @@
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during a trading session of the week of November 30 2026, any 1-minute candle for Silver (XAGUSD) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
   "ts": 1796331663
  },
- "trap:0xc94ef8044de692e5d6127536203d0625a904642d028c5a686fd515962f335e78": {
-  "created": 1796319566,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during a trading session of the week of November 30 2026, any 1-minute candle for Gold (XAUUSD) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0xcc37360551e6b2fcc0b4490a57f8a8e5413941f023579a24efa3ded9d3cab220": {
-  "created": 1796319783,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during a trading session of December 2026, any 1-minute candle for Silver (XAGUSD) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0xcd57cf3a0e029913e2ddd7851c3c099d0503edb276e1d9cb316f46daaad53f43": {
-  "created": 1796319422,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Meta Platforms, Inc.",
-  "ts": 1796319937
- },
- "trap:0xce2c2358a029c73d8f9928c4bfc93d828f15cfc832d807bb1f609f0c7a3670fc": {
-  "created": 1796319565,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for the US Dollar Index (DXY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0xd02874aa6308f04c59be42f0c0abbfdc59a736d8c16cbf25edea0fae51f18932": {
-  "created": 1796319493,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Rocket Lab USA, Inc.",
-  "ts": 1796319937
- },
  "trap:0xd08aae5eb13b4f8b88c338528c25081f4e86212ca3a190377ba283e4dd229c3b": {
   "created": 1796319783,
   "high": true,
@@ -2974,59 +2560,11 @@
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for SpaceX (SPCX) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
   "ts": 1796329851
  },
- "trap:0xd4c58840d5b5eb6bab9dbf7c8f7eafc4f57acf29be66a081abfd9fc44639d5d2": {
-  "created": 1796319565,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for South Korea ETF (EWY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
  "trap:0xd5a9bdf617a1b6d879ad26ba94d4cc5cb65ccf2d45bd7b8094394ec6fef428e3": {
   "created": 1796319782,
   "high": true,
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for the US Dollar Index (DXY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
   "ts": 1796325334
- },
- "trap:0xdcf489d86fab0e18ae0e6e36f743225995c444139023875ff9068de47543cabd": {
-  "created": 1796319783,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for South Korea ETF (EWY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0xdd44b73dae5648d732eaa34b4efdff811ddfa625de2308de4add31cba6c715ab": {
-  "created": 1796319422,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Netflix, Inc.",
-  "ts": 1796319937
- },
- "trap:0xdf200890193d739f47e0a851e3264d62e513641f1e75bf22cde8b2c8c8e98084": {
-  "created": 1796319565,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for the US Dollar Index (DXY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0xe50e1228d3447e53d92ac4ef77b86174fde41f165bc2224d4432041928fb6f1c": {
-  "created": 1796319494,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Micron Technology, Inc.",
-  "ts": 1796319937
- },
- "trap:0xe66b2e56da6963e4c03dee87ad9ff39a9f6677bb77cfa30f23206c142e139ccd": {
-  "created": 1796319642,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for Rocket Lab USA, Inc.",
-  "ts": 1796319937
- },
- "trap:0xe97e8c2ca4f2ffa77b804c079567c24dad8f131ab2922f521812869632c5324a": {
-  "created": 1796319493,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Micron Technology, Inc.",
-  "ts": 1796319937
- },
- "trap:0xe9e9cbc096c4f5de15d5fc38302ce09501a387e1d92f9bf73f6ff202049edd8a": {
-  "created": 1796319566,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during a trading session of the week of November 30 2026, any 1-minute candle for Silver (XAGUSD) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
  },
  "trap:0xeac0fe4d83534330921e4200446a71e0a86d154a18d4f559bccdedf367eed599": {
   "created": 1796319565,
@@ -3034,65 +2572,11 @@
   "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during a trading session of the week of November 30 2026, any 1-minute candle for Gold (XAUUSD) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
   "ts": 1796320966
  },
- "trap:0xec8bc5e3f5ffe4182fd5fb20827a5d74c2deb178fb23a8462f062ee7d92ae791": {
-  "created": 1796319493,
-  "high": true,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Robinhood Markets, Inc.",
-  "ts": 1796319937
- },
- "trap:0xecaa02b8fbfddbe762d68dc6f82d8d2ea086e06fdb8f18ccdcb990fe2274732f": {
-  "created": 1796319783,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during a trading session of December 2026, any 1-minute candle for Gold (XAUUSD) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
  "trap:0xed852a46e9be845e8ea4ccadd255a1fd045df7a4a688b7fa41393610ecf33b80": {
   "created": 1796398675,
   "high": false,
   "rule": "This market will resolve to \"Yes\" if Anthropic's next Claude Opus model is made available to the general public between market creation and the specified date (ET).",
   "ts": 1796399143
- },
- "trap:0xf4025359bf0dd5118ff2728e546601b6b296968c0857fd39d72a5f756031bcd4": {
-  "created": 1796319782,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during a trading session of December 2026, any 1-minute candle for Gold (XAUUSD) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0xf4414968e20108429c607a90cc382886b6fe081e53c5f2ad32fcdaabd8a76107": {
-  "created": 1796319493,
-  "high": true,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for SK hynix (SKHY) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0xf4a77789cca7d4be61f9cc7c166aa11131dceb49d36efca7cc5fc96a287f9e8e": {
-  "created": 1796319493,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Coinbase Global, Inc.",
-  "ts": 1796319937
- },
- "trap:0xfb572ba90f98a13b947e996449964873418603d6aae30c45188c65e3bb271ceb": {
-  "created": 1796319493,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Rocket Lab USA, Inc.",
-  "ts": 1796319937
- },
- "trap:0xfb995a7ed9a2e53ec4f0e0843318a006a9b1c221db2693b165aef27ff3532f2d": {
-  "created": 1796319494,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for MicroStrategy (MSTR) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price.",
-  "ts": 1796319937
- },
- "trap:0xfc7899d395da77b2a99ea5a3e66bb05b82005b100bf239946bc31ae4941249a9": {
-  "created": 1796319566,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during a trading session of the week of November 30 2026, any Pyth 1-minute candle for the Active Month of ICE Futures U.",
-  "ts": 1796319937
- },
- "trap:0xff697706742bfc14ca63bc1f43169da0ba4ae2a1195239fea68d1320e2231c2c": {
-  "created": 1796319641,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if, at any point after market creation and during December 2026, any 1-minute candle for Netflix, Inc.",
-  "ts": 1796319937
  },
  "trapmsg:0x0139eb0d60ef9bcdcc580db21d834fd2b5000000000000000000000000000000:high": {
   "cash": 0,
@@ -3154,18 +2638,6 @@
   "cash": 0,
   "ts": 1796320966
  },
- "trapmsg:0x83b4ba9c5211e2948140859d7069ec77edcebf1eee32d49287a3eda48e736ac3:high": {
-  "cash": 0,
-  "ts": 1796319937
- },
- "trapmsg:0xa7d02feb485615cfc64a28513d7e70726d2a9e88b4d9c1c5bf3acecd27a65b46:high": {
-  "cash": 0,
-  "ts": 1796319937
- },
- "trapmsg:0xad902aa4fa84e5142dc6f38ed2272059cf28c6ac061e09ec20d331038b483d20:high": {
-  "cash": 0,
-  "ts": 1796319937
- },
  "trapmsg:0xb079c6dc44b8818c3b14ae49a6516a88012799fcd2205d0ca9417fa9cb6c7dc2:high": {
   "cash": 0,
   "ts": 1796329851
@@ -3173,10 +2645,6 @@
  "trapmsg:0xb2a6d12542220f719d29a7074d135e61e05848666fc445f3479877db2b6ceb15:high": {
   "cash": 0,
   "ts": 1796320966
- },
- "trapmsg:0xb8c1f81b47a77ef2dcbcef02e4b480a4d62411f1af5cc9fa65bde22a4ea1280a:high": {
-  "cash": 0,
-  "ts": 1796319937
  },
  "trapmsg:0xbce115a9f47e3da6e50af4251e8fcaae9152e2958ea4442e33118e904ca4c5a6:high": {
   "cash": 0,
@@ -3206,23 +2674,15 @@
   "cash": 0,
   "ts": 1796320966
  },
- "trapmsg:0xec8bc5e3f5ffe4182fd5fb20827a5d74c2deb178fb23a8462f062ee7d92ae791:high": {
-  "cash": 0,
-  "ts": 1796319937
- },
- "trapmsg:0xf4414968e20108429c607a90cc382886b6fe081e53c5f2ad32fcdaabd8a76107:high": {
-  "cash": 0,
-  "ts": 1796319937
- },
  "traps:last": {
   "ts": 1796411734
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796923851
+  "ts": 1796924742
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796923851
+  "ts": 1796924742
  }
 }
