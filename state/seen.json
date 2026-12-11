@@ -215,6 +215,10 @@
   "cash": 1350.0,
   "ts": 1796833851
  },
+ "bet:0xe58dbd161dfcf6e8245484a16d3bc948d151cf4f:0x914f77b6298fd736d6f477303de84c27fd5fef104fb3e81c1fbbce0cdd001b4e:0": {
+  "cash": 1500.0,
+  "ts": 1796954458
+ },
  "bet:0xedc73dfd523096227613be0b071847a56af32320:0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8:1": {
   "cash": 9863.26,
   "ts": 1796400936
@@ -1511,6 +1515,10 @@
   "cash": 9421.160899577444,
   "ts": 1796736650
  },
+ "log:bet:0xe58dbd161dfcf6e8245484a16d3bc948d151cf4f:0x914f77b6298fd736d6f477303de84c27fd5fef104fb3e81c1fbbce0cdd001b4e:0": {
+  "cash": 1500.000000237702,
+  "ts": 1796954458
+ },
  "log:bet:0xe5982977b7979d9196e0f8585399bcf8e8912f57:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 7982.836409925104,
   "ts": 1796472934
@@ -1678,7 +1686,7 @@
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
   "last": 0.679,
   "ref": 0.679,
-  "ts": 1796954131
+  "ts": 1796954458
  },
  "report:hourly": {
   "ts": 1796940059
@@ -1689,7 +1697,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1796954131
+  "ts": 1796954458
  },
  "site:variational:app": {
   "snap": {
@@ -1718,7 +1726,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1796954131
+  "ts": 1796954458
  },
  "site:variational:index": {
   "snap": {
@@ -1796,7 +1804,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1796954131
+  "ts": 1796954458
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1838,7 +1846,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1796954131
+  "ts": 1796954458
  },
  "site:variational:telegram": {
   "snap": {
@@ -1863,7 +1871,7 @@
    "481": "Cloudflare`$NET` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/NET",
    "482": "For week 52 of the Omni points program, 150,000 points were distributed across 28,243 accounts."
   },
-  "ts": 1796954131
+  "ts": 1796954458
  },
  "site:variational:token": {
   "snap": [
@@ -1878,19 +1886,13 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1796954131
+  "ts": 1796954458
  },
  "trap:0x0123cecfa3316a108494e7d5bb33c2ecbf000000000000000000000000000000": {
   "created": 1796393370,
   "high": false,
   "rule": "This market will resolve to \"Yes\" if Donald Trump makes any public statement in which he praises the listed individual between market creation and the specified date (ET).",
   "ts": 1796393740
- },
- "trap:0x0139eb0d60ef9bcdcc580db21d834fd2b5000000000000000000000000000000": {
-  "created": 1796320584,
-  "high": true,
-  "rule": "Senate or House of Representatives holds a qualifying hearing on encryption and artificial intelligence or quantum computing between market creation and the specified date, 11:59 PM ET.",
-  "ts": 1796349658
  },
  "trap:0x0161158f720ace6acc62eb5a1389457a51000000000000000000000000000000": {
   "created": 1796390797,
@@ -1982,10 +1984,6 @@
   "rule": "This market will resolve to \"Yes\" if Anthropic's next Claude Opus model is made available to the general public between market creation and the specified date (ET).",
   "ts": 1796399143
  },
- "trapmsg:0x0139eb0d60ef9bcdcc580db21d834fd2b5000000000000000000000000000000:high": {
-  "cash": 0,
-  "ts": 1796349658
- },
  "trapmsg:0x01750327bc846fad7504d19f4a23b7e761000000000000000000000000000000:high": {
   "cash": 0,
   "ts": 1796405452
@@ -2011,10 +2009,10 @@
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796954131
+  "ts": 1796954458
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796954131
+  "ts": 1796954458
  }
 }
