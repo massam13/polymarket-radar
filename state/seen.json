@@ -147,10 +147,6 @@
   "cash": 1485.05,
   "ts": 1796840134
  },
- "bet:0x8f28821a0be0f8d51bdb46a9a6295e8069edcae2:0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0:0": {
-  "cash": 3020.0,
-  "ts": 1796393740
- },
  "bet:0x908fe8e39dc098c0c7ada98af479cfa5dcaf22e6:0xafefe6fc14ffb9bd92f2ad0578696345ed3484a566d393c16e717ccdc67c68ec:1": {
   "cash": 2772.84,
   "ts": 1796713267
@@ -718,10 +714,6 @@
  "log:bet:0x58aa47a2e3e0396f8c09259d87990db12e56a481:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 1250.0000000720831,
   "ts": 1796541333
- },
- "log:bet:0x58b3380f71bd6c706dd398a5e60bde55fa3a653c:0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8:1": {
-  "cash": 12270.279639117532,
-  "ts": 1796393740
  },
  "log:bet:0x58cd8e054a1726150c8747342f90519e80f9e4b7:0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0:0": {
   "cash": 3000.000000854863,
@@ -1700,9 +1692,9 @@
   "ts": 1796521534
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.6819999999999999,
+  "last": 0.683,
   "ref": 0.6819999999999999,
-  "ts": 1796998535
+  "ts": 1796999451
  },
  "report:hourly": {
   "ts": 1796997661
@@ -1713,7 +1705,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1796998535
+  "ts": 1796999451
  },
  "site:variational:app": {
   "snap": {
@@ -1742,7 +1734,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1796998535
+  "ts": 1796999451
  },
  "site:variational:index": {
   "snap": {
@@ -1820,7 +1812,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1796998535
+  "ts": 1796999451
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1862,7 +1854,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1796998535
+  "ts": 1796999451
  },
  "site:variational:telegram": {
   "snap": {
@@ -1887,7 +1879,7 @@
    "481": "Cloudflare`$NET` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/NET",
    "482": "For week 52 of the Omni points program, 150,000 points were distributed across 28,243 accounts."
   },
-  "ts": 1796998535
+  "ts": 1796999451
  },
  "site:variational:token": {
   "snap": [
@@ -1902,43 +1894,13 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1796998535
- },
- "trap:0x0123cecfa3316a108494e7d5bb33c2ecbf000000000000000000000000000000": {
-  "created": 1796393370,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if Donald Trump makes any public statement in which he praises the listed individual between market creation and the specified date (ET).",
-  "ts": 1796393740
- },
- "trap:0x01634d0f98a7713bbb6b3d00cdb24a4765000000000000000000000000000000": {
-  "created": 1796393370,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if Donald Trump makes any public statement in which he praises the listed individual between market creation and the specified date (ET).",
-  "ts": 1796393740
- },
- "trap:0x01650fa5111c073829c580bfd3bf1ed699000000000000000000000000000000": {
-  "created": 1796393370,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if Donald Trump makes any public statement in which he praises the listed individual between market creation and the specified date (ET).",
-  "ts": 1796393740
+  "ts": 1796999451
  },
  "trap:0x01750327bc846fad7504d19f4a23b7e761000000000000000000000000000000": {
   "created": 1796313061,
   "high": true,
   "rule": "This market will resolve to \"Yes\" if technical details of a finding that was a subject of the briefing described below are publicly released and identified as concerning the briefing between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796405452
- },
- "trap:0x019faf9d45bdbb227c9c2a49d387620264000000000000000000000000000000": {
-  "created": 1796393370,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if Donald Trump makes any public statement in which he praises the listed individual between market creation and the specified date (ET).",
-  "ts": 1796393740
- },
- "trap:0x01a71df0facd7297696e2e7677219ead1d000000000000000000000000000000": {
-  "created": 1796393370,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if Donald Trump makes any public statement in which he praises the listed individual between market creation and the specified date (ET).",
-  "ts": 1796393740
  },
  "trap:0x2bef3e56b987091d020d62f5001f8559ec560620499f521f2527b24b932d4355": {
   "created": 1796398675,
@@ -1977,10 +1939,10 @@
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796998535
+  "ts": 1796999451
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796998535
+  "ts": 1796999451
  }
 }
