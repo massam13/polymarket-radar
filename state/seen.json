@@ -235,10 +235,6 @@
   "cash": 1351.22,
   "ts": 1796838336
  },
- "log:bet:0x014c4e7ae2145992861c2d1b124af633a97f820c:0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8:1": {
-  "cash": 1463.9587999999999,
-  "ts": 1796391935
- },
  "log:bet:0x037edc7d8a99ce2d688b8e183cc446d83e80af90:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 20775.321428,
   "ts": 1796490062
@@ -314,10 +310,6 @@
  "log:bet:0x0f5801f1fe7dbadb5c1e92a310c9871447d90ff0:0x9cb23d04b2ded06147482076688b69b487a8d982c63ebdda2ab3678cf27cf390:1": {
   "cash": 10082.47697,
   "ts": 1796555734
- },
- "log:bet:0x1027e23d479c489249d7bf94d30de150502d8f1e:0xa5f8a44504de30fa36fff2406b2b27b3d15476ed50448e4fc3ead4861d8a5e3e:0": {
-  "cash": 2726.3357207877343,
-  "ts": 1796391053
  },
  "log:bet:0x112dad32d8e94685d75d1d511242bbf78e0018b9:0x7586a96520578acaaaa4ea84a2582f197f84255da1f3392a7aa300386c187b37:0": {
   "cash": 1000.000000048,
@@ -695,6 +687,10 @@
   "cash": 9731.6449998584,
   "ts": 1796493659
  },
+ "log:bet:0x539cadd00c32aa5aac815573940c5cf50eb92376:0xd94b47bdeba16ae948bfb147bda059f3543d6fca73291644dfff5268bba7a797:0": {
+  "cash": 2022.130001944516,
+  "ts": 1796996742
+ },
  "log:bet:0x53e55bc7cb3d67ad177c023ce891ad076a9d6177:0x602bf4a63f17aaccf05e62a9884f6abd6f01ca41c4ceb657d34957ed22b00179:0": {
   "cash": 4048.806611,
   "ts": 1796580056
@@ -902,10 +898,6 @@
  "log:bet:0x7ad3d7e5cda50dbe1fc5c29a1ffc2f61a9232e30:0x50642b28be893e8752649e9ae6d687558fc5dcfeeecd10713cf59ef6ea0edce4:1": {
   "cash": 11590.8918,
   "ts": 1796845537
- },
- "log:bet:0x7ad3d7e5cda50dbe1fc5c29a1ffc2f61a9232e30:0x9b1a03b41a1a68c209e9c3caf3d8af3f878420d6dbe8cb8afffd66049e73b114:1": {
-  "cash": 1461.85136,
-  "ts": 1796391935
  },
  "log:bet:0x7ad3d7e5cda50dbe1fc5c29a1ffc2f61a9232e30:0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c:0": {
   "cash": 5573.584615000001,
@@ -1415,10 +1407,6 @@
   "cash": 1286.4982599999998,
   "ts": 1796846461
  },
- "log:bet:0xd218e474776403a330142299f7796e8ba32eb5c9:0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8:1": {
-  "cash": 3246.64368,
-  "ts": 1796391935
- },
  "log:bet:0xd406291306cd389e987b2edf2cfc2f0f5faeca04:0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0:0": {
   "cash": 1000.0000026915027,
   "ts": 1796832936
@@ -1651,6 +1639,10 @@
   "cash": 6154.889999768856,
   "ts": 1796853668
  },
+ "move:0x22f1b2d9494340727bd949b2be955d42c643442eb581edbc3b6085315cea227a": {
+  "cash": 0,
+  "ts": 1796996742
+ },
  "move:0x2ec3186c25af8ca0e431db6fee3513489f6eddd7242c42eee59931b483d766ce": {
   "cash": 0,
   "ts": 1796907700
@@ -1704,9 +1696,9 @@
   "ts": 1796521534
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.73,
+  "last": 0.7295,
   "ref": 0.7255,
-  "ts": 1796995849
+  "ts": 1796996742
  },
  "report:hourly": {
   "ts": 1796994061
@@ -1717,7 +1709,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1796995849
+  "ts": 1796996742
  },
  "site:variational:app": {
   "snap": {
@@ -1746,7 +1738,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1796995849
+  "ts": 1796996742
  },
  "site:variational:index": {
   "snap": {
@@ -1824,7 +1816,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1796995849
+  "ts": 1796996742
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1866,7 +1858,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1796995849
+  "ts": 1796996742
  },
  "site:variational:telegram": {
   "snap": {
@@ -1891,7 +1883,7 @@
    "481": "Cloudflare`$NET` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/NET",
    "482": "For week 52 of the Omni points program, 150,000 points were distributed across 28,243 accounts."
   },
-  "ts": 1796995849
+  "ts": 1796996742
  },
  "site:variational:token": {
   "snap": [
@@ -1906,7 +1898,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1796995849
+  "ts": 1796996742
  },
  "trap:0x0123cecfa3316a108494e7d5bb33c2ecbf000000000000000000000000000000": {
   "created": 1796393370,
@@ -1914,23 +1906,11 @@
   "rule": "This market will resolve to \"Yes\" if Donald Trump makes any public statement in which he praises the listed individual between market creation and the specified date (ET).",
   "ts": 1796393740
  },
- "trap:0x0161158f720ace6acc62eb5a1389457a51000000000000000000000000000000": {
-  "created": 1796390797,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if Donald Trump meets with Vladimir Putin between market creation and the listed date, 11:59 PM ET.",
-  "ts": 1796391053
- },
  "trap:0x01634d0f98a7713bbb6b3d00cdb24a4765000000000000000000000000000000": {
   "created": 1796393370,
   "high": false,
   "rule": "This market will resolve to \"Yes\" if Donald Trump makes any public statement in which he praises the listed individual between market creation and the specified date (ET).",
   "ts": 1796393740
- },
- "trap:0x01642500a4135d11602d6d1a946081c20e000000000000000000000000000000": {
-  "created": 1796390795,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if Donald Trump meets with Vladimir Putin between market creation and the listed date, 11:59 PM ET.",
-  "ts": 1796391053
  },
  "trap:0x01650fa5111c073829c580bfd3bf1ed699000000000000000000000000000000": {
   "created": 1796393370,
@@ -1955,12 +1935,6 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if Donald Trump makes any public statement in which he praises the listed individual between market creation and the specified date (ET).",
   "ts": 1796393740
- },
- "trap:0x01bf258e5efc3ed868881eca5a32471501000000000000000000000000000000": {
-  "created": 1796390796,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if Donald Trump meets with Vladimir Putin between market creation and the listed date, 11:59 PM ET.",
-  "ts": 1796391053
  },
  "trap:0x2bef3e56b987091d020d62f5001f8559ec560620499f521f2527b24b932d4355": {
   "created": 1796398675,
@@ -1999,10 +1973,10 @@
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796995849
+  "ts": 1796996742
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796995849
+  "ts": 1796996742
  }
 }
