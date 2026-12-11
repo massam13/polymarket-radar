@@ -520,8 +520,8 @@
   "ts": 1796845537
  },
  "log:bet:0x30e443872ddf63b2908a49f92cd690c304a55102:0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c:0": {
-  "cash": 5929.210772,
-  "ts": 1796845537
+  "cash": 14023.2157,
+  "ts": 1796949051
  },
  "log:bet:0x35e22e5032c3a740cd7b8a71aeba61b141d8ab6c:0x602bf4a63f17aaccf05e62a9884f6abd6f01ca41c4ceb657d34957ed22b00179:0": {
   "cash": 1016.0799998332824,
@@ -1668,9 +1668,9 @@
   "ts": 1796521534
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.69,
+  "last": 0.6895,
   "ref": 0.6875,
-  "ts": 1796948142
+  "ts": 1796949051
  },
  "report:hourly": {
   "ts": 1796940059
@@ -1681,7 +1681,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1796948142
+  "ts": 1796949051
  },
  "site:variational:app": {
   "snap": {
@@ -1710,7 +1710,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1796948142
+  "ts": 1796949051
  },
  "site:variational:index": {
   "snap": {
@@ -1788,7 +1788,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1796948142
+  "ts": 1796949051
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1830,7 +1830,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1796948142
+  "ts": 1796949051
  },
  "site:variational:telegram": {
   "snap": {
@@ -1855,7 +1855,7 @@
    "481": "Cloudflare`$NET` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/NET",
    "482": "For week 52 of the Omni points program, 150,000 points were distributed across 28,243 accounts."
   },
-  "ts": 1796948142
+  "ts": 1796949051
  },
  "site:variational:token": {
   "snap": [
@@ -1870,7 +1870,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1796948142
+  "ts": 1796949051
  },
  "trap:0x010a2bae9b0dd1c226f20acc45128928b0000000000000000000000000000000": {
   "created": 1796345774,
@@ -2045,10 +2045,10 @@
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796948142
+  "ts": 1796949051
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796948142
+  "ts": 1796949051
  }
 }
