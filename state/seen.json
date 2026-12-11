@@ -907,10 +907,6 @@
   "cash": 1453.3698406016601,
   "ts": 1796598931
  },
- "log:bet:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b:0x602bf4a63f17aaccf05e62a9884f6abd6f01ca41c4ceb657d34957ed22b00179:0": {
-  "cash": 2834.786599973178,
-  "ts": 1796421658
- },
  "log:bet:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b:0x9c08dd09883c33419b3dc35ee73720c0f69c33246c1c8370f9572279707a40d5:1": {
   "cash": 1242.515434,
   "ts": 1796850938
@@ -1278,14 +1274,6 @@
  "log:bet:0xc1440e48bc3fb0467a746457ac390be1575c6bd2:0x7a913a3e5149b965a4062de00c3e73ff29d25886c8189eb85744d2b73151d680:1": {
   "cash": 1186.999999885,
   "ts": 1796436057
- },
- "log:bet:0xc24901c1189d2b3986a73bb399f146dbbbf03e9a:0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0:0": {
-  "cash": 3352.9106799999995,
-  "ts": 1796421658
- },
- "log:bet:0xc24901c1189d2b3986a73bb399f146dbbbf03e9a:0x9b1a03b41a1a68c209e9c3caf3d8af3f878420d6dbe8cb8afffd66049e73b114:1": {
-  "cash": 1360.0,
-  "ts": 1796421658
  },
  "log:bet:0xc3db6a07351313cc684759dee1722d2bb1e90f98:0xa7ba4563954892f7bdfd3cca6338d99bb4094ced275b459f121d2b40c046f585:1": {
   "cash": 1540.0519995495001,
@@ -1663,6 +1651,10 @@
   "cash": 0,
   "ts": 1796906735
  },
+ "move:0x506a2f7a1aae43e74f04d412afdc5982f669c7274c26463da72c23b28b2a6004": {
+  "cash": 0,
+  "ts": 1797027331
+ },
  "move:0x55a24068e5ab18a424d7b39d97604c69f45b9632ef9e0e8274d47c5b4a2e385e": {
   "cash": 0,
   "ts": 1796907700
@@ -1670,6 +1662,10 @@
  "move:0x575d41dd1659790a3d92bcd3c078d5d6a9f0f5d16c9a828e600cc85d1d08ea37": {
   "cash": 0,
   "ts": 1796595331
+ },
+ "move:0x59b9450bf0f4c029c4992f4ade12f5b2484264ba9ec9cd2407c63b04ced05106": {
+  "cash": 0,
+  "ts": 1797027331
  },
  "move:0x5c19f205507ce03ff5f3be08a8090a5969ea6870cc07b902a4ca2e61dfe48fdd": {
   "cash": 0,
@@ -1708,9 +1704,9 @@
   "ts": 1796521534
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.681,
+  "last": 0.683,
   "ref": 0.6805,
-  "ts": 1797026455
+  "ts": 1797027331
  },
  "report:hourly": {
   "ts": 1797026455
@@ -1721,7 +1717,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1797026455
+  "ts": 1797027331
  },
  "site:variational:app": {
   "snap": {
@@ -1750,7 +1746,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1797026455
+  "ts": 1797027331
  },
  "site:variational:index": {
   "snap": {
@@ -1828,7 +1824,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1797026455
+  "ts": 1797027331
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1870,7 +1866,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1797026455
+  "ts": 1797027331
  },
  "site:variational:telegram": {
   "snap": {
@@ -1895,7 +1891,7 @@
    "482": "For week 52 of the Omni points program, 150,000 points were distributed across 28,243 accounts.",
    "483": "Welcome back to the Variational biweekly update! Product \u2022 The most recent mainnet release was v0.42.2 \u25e6 Optimized mobile/tablet trading experience \u25e6 Scale order improvements: max order limit increase to 25 \u25e6 Miscellaneous trading API improvements Community \u2022 We launched the VAR Airdrop Program Terms and Conditions for eligible users to sign. \u2022 The first Omni public mainnet trading competition concluded with more than 4.7k participants. \u2022 CoinGecko highlighted Omni\u2019s dominance in index perps tr\u2026"
   },
-  "ts": 1797026455
+  "ts": 1797027331
  },
  "site:variational:token": {
   "snap": [
@@ -1910,14 +1906,14 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1797026455
+  "ts": 1797027331
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1797026455
+  "ts": 1797027331
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1797026455
+  "ts": 1797027331
  }
 }
