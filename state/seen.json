@@ -411,10 +411,6 @@
   "cash": 1396.880719879085,
   "ts": 1796469333
  },
- "log:bet:0x1d16b887703318582321c3c96687f565919ee798:0xa5f8a44504de30fa36fff2406b2b27b3d15476ed50448e4fc3ead4861d8a5e3e:0": {
-  "cash": 1721.9399991288233,
-  "ts": 1796367663
- },
  "log:bet:0x1dee0282a777efe557791efc4718402556d47488:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 3075.7340167897196,
   "ts": 1796412650
@@ -1087,10 +1083,6 @@
   "cash": 7721.3455,
   "ts": 1796876135
  },
- "log:bet:0x93fb8127a1b21a112b11af936361225df0563e4a:0xe802435286a79c0086810443a824d596619a6f34f901c112f0b70e4e140d6165:0": {
-  "cash": 1879.8486,
-  "ts": 1796368535
- },
  "log:bet:0x9453a389c73df7991249d9f2c6e2c854157b1a48:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 1289.3500000809279,
   "ts": 1796472059
@@ -1684,9 +1676,9 @@
   "ts": 1796521534
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.718,
+  "last": 0.7175,
   "ref": 0.7030000000000001,
-  "ts": 1796972462
+  "ts": 1796973337
  },
  "report:hourly": {
   "ts": 1796972462
@@ -1697,7 +1689,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1796972462
+  "ts": 1796973337
  },
  "site:variational:app": {
   "snap": {
@@ -1726,7 +1718,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1796972462
+  "ts": 1796973337
  },
  "site:variational:index": {
   "snap": {
@@ -1804,7 +1796,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1796972462
+  "ts": 1796973337
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1846,7 +1838,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1796972462
+  "ts": 1796973337
  },
  "site:variational:telegram": {
   "snap": {
@@ -1871,7 +1863,7 @@
    "481": "Cloudflare`$NET` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/NET",
    "482": "For week 52 of the Omni points program, 150,000 points were distributed across 28,243 accounts."
   },
-  "ts": 1796972462
+  "ts": 1796973337
  },
  "site:variational:token": {
   "snap": [
@@ -1886,7 +1878,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1796972462
+  "ts": 1796973337
  },
  "trap:0x0123cecfa3316a108494e7d5bb33c2ecbf000000000000000000000000000000": {
   "created": 1796393370,
@@ -1979,10 +1971,10 @@
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796972462
+  "ts": 1796973337
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796972462
+  "ts": 1796973337
  }
 }
