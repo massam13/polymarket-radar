@@ -491,6 +491,10 @@
   "cash": 11215.714515,
   "ts": 1796470248
  },
+ "log:bet:0x2b9dbf4b6e0e11309a9d6d2a09b72f65f652adc0:0x602bf4a63f17aaccf05e62a9884f6abd6f01ca41c4ceb657d34957ed22b00179:0": {
+  "cash": 6907.1670094642595,
+  "ts": 1796951732
+ },
  "log:bet:0x2b9dbf4b6e0e11309a9d6d2a09b72f65f652adc0:0x9c08dd09883c33419b3dc35ee73720c0f69c33246c1c8370f9572279707a40d5:1": {
   "cash": 4519.904899831728,
   "ts": 1796895935
@@ -686,10 +690,6 @@
  "log:bet:0x53e55bc7cb3d67ad177c023ce891ad076a9d6177:0x602bf4a63f17aaccf05e62a9884f6abd6f01ca41c4ceb657d34957ed22b00179:0": {
   "cash": 4048.806611,
   "ts": 1796580056
- },
- "log:bet:0x5400eae7fd1cca4c6edb72d0745c18a433551342:0xb7e58bb8beb863161f6e85c1ee06f1f912125bbab0f0eddf2c40f6967aecbef6:0": {
-  "cash": 2627.034090014611,
-  "ts": 1796346091
  },
  "log:bet:0x55b4af6a1cff148a307cad8ad098206a028e80ea:0x602bf4a63f17aaccf05e62a9884f6abd6f01ca41c4ceb657d34957ed22b00179:0": {
   "cash": 1023.4301588017681,
@@ -1672,9 +1672,9 @@
   "ts": 1796521534
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.683,
-  "ref": 0.683,
-  "ts": 1796950857
+  "last": 0.6819999999999999,
+  "ref": 0.6819999999999999,
+  "ts": 1796951732
  },
  "report:hourly": {
   "ts": 1796940059
@@ -1685,7 +1685,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1796950857
+  "ts": 1796951732
  },
  "site:variational:app": {
   "snap": {
@@ -1714,7 +1714,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1796950857
+  "ts": 1796951732
  },
  "site:variational:index": {
   "snap": {
@@ -1792,7 +1792,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1796950857
+  "ts": 1796951732
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1834,7 +1834,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1796950857
+  "ts": 1796951732
  },
  "site:variational:telegram": {
   "snap": {
@@ -1859,7 +1859,7 @@
    "481": "Cloudflare`$NET` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/NET",
    "482": "For week 52 of the Omni points program, 150,000 points were distributed across 28,243 accounts."
   },
-  "ts": 1796950857
+  "ts": 1796951732
  },
  "site:variational:token": {
   "snap": [
@@ -1874,25 +1874,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1796950857
- },
- "trap:0x010a2bae9b0dd1c226f20acc45128928b0000000000000000000000000000000": {
-  "created": 1796345774,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if the State of Virginia enacts a law or constitutional provision that establishes a statewide moratorium on new data centers between market creation and December 31, 2027, 11:59 PM ET.",
-  "ts": 1796346091
- },
- "trap:0x011d1529dbfc583ad58edf1cca7a189bd1000000000000000000000000000000": {
-  "created": 1796345769,
-  "high": false,
-  "rule": "4 to Part 744 of the Export Administration Regulations, 15 CFR Part 744) by the US Department of Commerce\u2019s Bureau of Industry and Security (BIS) between market creation and December 31, 2027, 11:59 PM ET.",
-  "ts": 1796346091
- },
- "trap:0x011dee654024f612ba7756f9abed6bb3e2000000000000000000000000000000": {
-  "created": 1796345767,
-  "high": false,
-  "rule": "4 to Part 744 of the Export Administration Regulations, 15 CFR Part 744) by the US Department of Commerce\u2019s Bureau of Industry and Security (BIS) between market creation and December 31, 2027, 11:59 PM ET.",
-  "ts": 1796346091
+  "ts": 1796951732
  },
  "trap:0x0123cecfa3316a108494e7d5bb33c2ecbf000000000000000000000000000000": {
   "created": 1796393370,
@@ -1930,12 +1912,6 @@
   "rule": "This market will resolve to \"Yes\" if Donald Trump makes any public statement in which he praises the listed individual between market creation and the specified date (ET).",
   "ts": 1796393740
  },
- "trap:0x016e68fb7f8b8a5b05782150fa8a31738a000000000000000000000000000000": {
-  "created": 1796345765,
-  "high": false,
-  "rule": "4 to Part 744 of the Export Administration Regulations, 15 CFR Part 744) by the US Department of Commerce\u2019s Bureau of Industry and Security (BIS) between market creation and December 31, 2027, 11:59 PM ET.",
-  "ts": 1796346091
- },
  "trap:0x01750327bc846fad7504d19f4a23b7e761000000000000000000000000000000": {
   "created": 1796313061,
   "high": true,
@@ -1953,12 +1929,6 @@
   "high": false,
   "rule": "This market will resolve to \"Yes\" if Donald Trump makes any public statement in which he praises the listed individual between market creation and the specified date (ET).",
   "ts": 1796393740
- },
- "trap:0x01af149b237d9d669f365ad87cddefd4e2000000000000000000000000000000": {
-  "created": 1796345768,
-  "high": false,
-  "rule": "4 to Part 744 of the Export Administration Regulations, 15 CFR Part 744) by the US Department of Commerce\u2019s Bureau of Industry and Security (BIS) between market creation and December 31, 2027, 11:59 PM ET.",
-  "ts": 1796346091
  },
  "trap:0x01beac4eef970535724507d7446392ef13000000000000000000000000000000": {
   "created": 1796346513,
@@ -2049,10 +2019,10 @@
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796950857
+  "ts": 1796951732
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796950857
+  "ts": 1796951732
  }
 }
