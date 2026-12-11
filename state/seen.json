@@ -1676,12 +1676,12 @@
   "ts": 1796521534
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.729,
-  "ref": 0.7175,
-  "ts": 1797003934
+  "last": 0.681,
+  "ref": 0.681,
+  "ts": 1797004861
  },
  "report:hourly": {
-  "ts": 1797001261
+  "ts": 1797004861
  },
  "site:variational:api": {
   "snap": {
@@ -1689,7 +1689,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1797003934
+  "ts": 1797004861
  },
  "site:variational:app": {
   "snap": {
@@ -1718,7 +1718,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1797003934
+  "ts": 1797004861
  },
  "site:variational:index": {
   "snap": {
@@ -1796,7 +1796,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1797003934
+  "ts": 1797004861
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1838,11 +1838,10 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1797003934
+  "ts": 1797004861
  },
  "site:variational:telegram": {
   "snap": {
-   "463": "For week 49 of the Omni points program, 150,000 points were distributed across 29,296 accounts.",
    "464": "Tencent`$TENCENT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/TENCENT",
    "465": "Popmart`$POPMART` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/POPMART",
    "466": "Early access to the Omni API is now available in testnet. Experiment with the new API to power scripts, agents, and automated trading strategies before the API is released to mainnet. Image We are releasing an early preview of the API to gather feedback and iterate together with the community. Omni\u2019s API is a REST API with intentionally low rate limits to start. Additional endpoints and a websocket API will be released after early access. Feedback and questions can be shared in Discord. Read th\u2026",
@@ -1861,9 +1860,10 @@
    "479": "Occidental Petroleum`$OXY` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/OXY",
    "480": "EQT Corporation`$EQT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/EQT",
    "481": "Cloudflare`$NET` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/NET",
-   "482": "For week 52 of the Omni points program, 150,000 points were distributed across 28,243 accounts."
+   "482": "For week 52 of the Omni points program, 150,000 points were distributed across 28,243 accounts.",
+   "483": "Welcome back to the Variational biweekly update! Product \u2022 The most recent mainnet release was v0.42.2 \u25e6 Optimized mobile/tablet trading experience \u25e6 Scale order improvements: max order limit increase to 25 \u25e6 Miscellaneous trading API improvements Community \u2022 We launched the VAR Airdrop Program Terms and Conditions for eligible users to sign. \u2022 The first Omni public mainnet trading competition concluded with more than 4.7k participants. \u2022 CoinGecko highlighted Omni\u2019s dominance in index perps tr\u2026"
   },
-  "ts": 1797003934
+  "ts": 1797004861
  },
  "site:variational:token": {
   "snap": [
@@ -1878,7 +1878,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1797003934
+  "ts": 1797004861
  },
  "trap:0x01750327bc846fad7504d19f4a23b7e761000000000000000000000000000000": {
   "created": 1796313061,
@@ -1886,29 +1886,11 @@
   "rule": "This market will resolve to \"Yes\" if technical details of a finding that was a subject of the briefing described below are publicly released and identified as concerning the briefing between market creation and the specified date, 11:59 PM ET.",
   "ts": 1796405452
  },
- "trap:0x2bef3e56b987091d020d62f5001f8559ec560620499f521f2527b24b932d4355": {
-  "created": 1796398675,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if Anthropic's next Claude Opus model is made available to the general public between market creation and the specified date (ET).",
-  "ts": 1796399143
- },
- "trap:0x391f4acda9df8553e1dce23b45ef8d6d2cf7e2d16d1db5f87d923e4d2d3c1201": {
-  "created": 1796398687,
-  "high": false,
-  "rule": "8+) is made available to the general public between market creation and the specified date (ET).",
-  "ts": 1796399143
- },
  "trap:0xbce115a9f47e3da6e50af4251e8fcaae9152e2958ea4442e33118e904ca4c5a6": {
   "created": 1796398687,
   "high": true,
   "rule": "8+) is made available to the general public between market creation and the specified date (ET).",
   "ts": 1796405452
- },
- "trap:0xed852a46e9be845e8ea4ccadd255a1fd045df7a4a688b7fa41393610ecf33b80": {
-  "created": 1796398675,
-  "high": false,
-  "rule": "This market will resolve to \"Yes\" if Anthropic's next Claude Opus model is made available to the general public between market creation and the specified date (ET).",
-  "ts": 1796399143
  },
  "trapmsg:0x01750327bc846fad7504d19f4a23b7e761000000000000000000000000000000:high": {
   "cash": 0,
@@ -1923,10 +1905,10 @@
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1797003934
+  "ts": 1797004861
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1797003934
+  "ts": 1797004861
  }
 }
