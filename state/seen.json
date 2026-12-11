@@ -1159,10 +1159,6 @@
   "cash": 1000.000000552088,
   "ts": 1796562056
  },
- "log:bet:0x9f2fe025f84839ca81dd8e0338892605702d2ca8:0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0:0": {
-  "cash": 1500.0015,
-  "ts": 1796416253
- },
  "log:bet:0xa135bfd0ab33114ac16f664b13b99b3258c2590f:0x50642b28be893e8752649e9ae6d687558fc5dcfeeecd10713cf59ef6ea0edce4:1": {
   "cash": 1500.0000001,
   "ts": 1796910336
@@ -1395,10 +1391,6 @@
   "cash": 4381.409200304564,
   "ts": 1796571052
  },
- "log:bet:0xd11c9de747d270acbabdf32f1d4912fd937bdc40:0xf36edb44b661bacc57be95ed6a7062809e91a0aec6802f16aac62398dbbce69e:0": {
-  "cash": 1218.221900330544,
-  "ts": 1796416253
- },
  "log:bet:0xd218e474776403a330142299f7796e8ba32eb5c9:0x67f3f8d0a0ecdfc008c99650284a4674388a8c3029b0eb7ca0abd65dde8d996f:1": {
   "cash": 1286.4982599999998,
   "ts": 1796846461
@@ -1410,6 +1402,10 @@
  "log:bet:0xd406291306cd389e987b2edf2cfc2f0f5faeca04:0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8:1": {
   "cash": 1700.0000007184717,
   "ts": 1796840134
+ },
+ "log:bet:0xd426adbc3c4461c86099c26221c877f20e42334a:0x84c625fdccf5c5246a15e476361e4563033906ee225800e1136c0d737596a72f:0": {
+  "cash": 1188.238240687576,
+  "ts": 1797021934
  },
  "log:bet:0xd426adbc3c4461c86099c26221c877f20e42334a:0x9c08dd09883c33419b3dc35ee73720c0f69c33246c1c8370f9572279707a40d5:1": {
   "cash": 1299.5080110000001,
@@ -1706,7 +1702,7 @@
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
   "last": 0.6819999999999999,
   "ref": 0.6805,
-  "ts": 1797021047
+  "ts": 1797021934
  },
  "report:hourly": {
   "ts": 1797019258
@@ -1717,7 +1713,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1797021047
+  "ts": 1797021934
  },
  "site:variational:app": {
   "snap": {
@@ -1746,7 +1742,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1797021047
+  "ts": 1797021934
  },
  "site:variational:index": {
   "snap": {
@@ -1824,7 +1820,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1797021047
+  "ts": 1797021934
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1866,7 +1862,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1797021047
+  "ts": 1797021934
  },
  "site:variational:telegram": {
   "snap": {
@@ -1891,7 +1887,7 @@
    "482": "For week 52 of the Omni points program, 150,000 points were distributed across 28,243 accounts.",
    "483": "Welcome back to the Variational biweekly update! Product \u2022 The most recent mainnet release was v0.42.2 \u25e6 Optimized mobile/tablet trading experience \u25e6 Scale order improvements: max order limit increase to 25 \u25e6 Miscellaneous trading API improvements Community \u2022 We launched the VAR Airdrop Program Terms and Conditions for eligible users to sign. \u2022 The first Omni public mainnet trading competition concluded with more than 4.7k participants. \u2022 CoinGecko highlighted Omni\u2019s dominance in index perps tr\u2026"
   },
-  "ts": 1797021047
+  "ts": 1797021934
  },
  "site:variational:token": {
   "snap": [
@@ -1906,14 +1902,14 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1797021047
+  "ts": 1797021934
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1797021047
+  "ts": 1797021934
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1797021047
+  "ts": 1797021934
  }
 }
