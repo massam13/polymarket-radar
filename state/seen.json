@@ -1119,6 +1119,10 @@
   "cash": 9626.440000154367,
   "ts": 1796598057
  },
+ "log:bet:0x97e6b74dcf6b53bb180d994ec6c0aa6b411eb085:0x062387a9b41e16b2afdf994f8f3918eaecba0dbc68d336e8d3415004bb34bb81:0": {
+  "cash": 2733.333332,
+  "ts": 1796972462
+ },
  "log:bet:0x97e6b74dcf6b53bb180d994ec6c0aa6b411eb085:0x2e96ac1c97ca2b41f9f9bb823adab342e9eeabf9aa4e762a7bf6574fac3ce205:0": {
   "cash": 3600.0,
   "ts": 1796808650
@@ -1680,12 +1684,12 @@
   "ts": 1796521534
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.7030000000000001,
+  "last": 0.718,
   "ref": 0.7030000000000001,
-  "ts": 1796971533
+  "ts": 1796972462
  },
  "report:hourly": {
-  "ts": 1796940059
+  "ts": 1796972462
  },
  "site:variational:api": {
   "snap": {
@@ -1693,7 +1697,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1796971533
+  "ts": 1796972462
  },
  "site:variational:app": {
   "snap": {
@@ -1722,7 +1726,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1796971533
+  "ts": 1796972462
  },
  "site:variational:index": {
   "snap": {
@@ -1800,7 +1804,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1796971533
+  "ts": 1796972462
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1842,7 +1846,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1796971533
+  "ts": 1796972462
  },
  "site:variational:telegram": {
   "snap": {
@@ -1867,7 +1871,7 @@
    "481": "Cloudflare`$NET` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/NET",
    "482": "For week 52 of the Omni points program, 150,000 points were distributed across 28,243 accounts."
   },
-  "ts": 1796971533
+  "ts": 1796972462
  },
  "site:variational:token": {
   "snap": [
@@ -1882,7 +1886,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1796971533
+  "ts": 1796972462
  },
  "trap:0x0123cecfa3316a108494e7d5bb33c2ecbf000000000000000000000000000000": {
   "created": 1796393370,
@@ -1975,10 +1979,10 @@
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1796971533
+  "ts": 1796972462
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1796971533
+  "ts": 1796972462
  }
 }
