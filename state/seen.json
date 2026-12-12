@@ -219,10 +219,6 @@
   "cash": 1000.0,
   "ts": 1796751938
  },
- "log:bet:0x066db61cb41e262d3c773172ae7179d7c20c07bc:0xc4b07998e8f9bf6b95f079d6dc0529f3c6f59698d4e168817ad5f99304de6c57:1": {
-  "cash": 1037.5317,
-  "ts": 1796493659
- },
  "log:bet:0x0862666d536e63e38d2e27fb03a6d635be06d6b3:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 2300.0000022319646,
   "ts": 1796521534
@@ -559,10 +555,6 @@
   "cash": 1001.419380620961,
   "ts": 1796796059
  },
- "log:bet:0x537967b45d7f5f0e4a310e5a0a737a4bbd8f7301:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
-  "cash": 9731.6449998584,
-  "ts": 1796493659
- },
  "log:bet:0x539cadd00c32aa5aac815573940c5cf50eb92376:0xd94b47bdeba16ae948bfb147bda059f3543d6fca73291644dfff5268bba7a797:0": {
   "cash": 2022.130001944516,
   "ts": 1796996742
@@ -702,6 +694,10 @@
  "log:bet:0x71ca04d689bc38c5e4dcda8a4d743f279c5a3501:0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c:0": {
   "cash": 11827.4553,
   "ts": 1796914864
+ },
+ "log:bet:0x736539924a5602b37a03a54fc12c1cc8f98964da:0xc1c7b5a6803c6df65d9443a780997845be9709bedb35b6ca829a57f9f55d34fc:0": {
+  "cash": 2195.0208000000002,
+  "ts": 1797099331
  },
  "log:bet:0x74471a007ddcc488f6d57b5e86dfb35a8d48a16d:0xba0808fbb35d07e14ecf98e22ca74bc4b5613947f614029432337298af267e4d:0": {
   "cash": 1394.411918925172,
@@ -1464,9 +1460,9 @@
   "ts": 1796521534
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.7144999999999999,
+  "last": 0.7324999999999999,
   "ref": 0.7144999999999999,
-  "ts": 1797098458
+  "ts": 1797099331
  },
  "report:hourly": {
   "ts": 1797098458
@@ -1477,7 +1473,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1797098458
+  "ts": 1797099331
  },
  "site:variational:app": {
   "snap": {
@@ -1506,7 +1502,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1797098458
+  "ts": 1797099331
  },
  "site:variational:index": {
   "snap": {
@@ -1584,7 +1580,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1797098458
+  "ts": 1797099331
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1626,7 +1622,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1797098458
+  "ts": 1797099331
  },
  "site:variational:telegram": {
   "snap": {
@@ -1651,7 +1647,7 @@
    "482": "For week 52 of the Omni points program, 150,000 points were distributed across 28,243 accounts.",
    "483": "Welcome back to the Variational biweekly update! Product \u2022 The most recent mainnet release was v0.42.2 \u25e6 Optimized mobile/tablet trading experience \u25e6 Scale order improvements: max order limit increase to 25 \u25e6 Miscellaneous trading API improvements Community \u2022 We launched the VAR Airdrop Program Terms and Conditions for eligible users to sign. \u2022 The first Omni public mainnet trading competition concluded with more than 4.7k participants. \u2022 CoinGecko highlighted Omni\u2019s dominance in index perps tr\u2026"
   },
-  "ts": 1797098458
+  "ts": 1797099331
  },
  "site:variational:token": {
   "snap": [
@@ -1666,14 +1662,14 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1797098458
+  "ts": 1797099331
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1797098458
+  "ts": 1797099331
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1797098458
+  "ts": 1797099331
  }
 }
