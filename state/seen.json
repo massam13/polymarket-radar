@@ -411,6 +411,10 @@
   "cash": 1170.33159996778,
   "ts": 1796997661
  },
+ "log:bet:0x277989790d4a8c782d7a4992e13c2dcaa031239a:0x018782462046122347362409956cedb983000000000000000000000000000000:0": {
+  "cash": 1160.642699904942,
+  "ts": 1797079536
+ },
  "log:bet:0x277989790d4a8c782d7a4992e13c2dcaa031239a:0x01ef9070b823b0b8ca222ed653470403eb000000000000000000000000000000:0": {
   "cash": 1148.263151,
   "ts": 1797036332
@@ -602,10 +606,6 @@
  "log:bet:0x5188fa0e8a77e87bc6a58e6781fdfc4e165cc804:0xba0808fbb35d07e14ecf98e22ca74bc4b5613947f614029432337298af267e4d:0": {
   "cash": 1001.419380620961,
   "ts": 1796796059
- },
- "log:bet:0x524db836890e08aceb3abcdee98d44240e324495:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
-  "cash": 12322.564340267581,
-  "ts": 1796473848
  },
  "log:bet:0x537967b45d7f5f0e4a310e5a0a737a4bbd8f7301:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 9731.6449998584,
@@ -922,6 +922,10 @@
  "log:bet:0x8d27d2ecdd36995b2690bdab29be3387adad676e:0xe4f4b614a6c2b4ecd8eb700d19c0e6533d3fbd1bc28193b2255394ef74006e6f:0": {
   "cash": 1629.628630054491,
   "ts": 1796492732
+ },
+ "log:bet:0x8d9fd8fd7116fc45da3d63caadcbf3a410bdc7ba:0xa61a94b6744681fc76126a1da4b3027efebc60f3bcc18e5d4757b059e7b19ac3:0": {
+  "cash": 1999.999999943126,
+  "ts": 1797079536
  },
  "log:bet:0x8f42ae0a01c0383c7ca8bd060b86a645ee74b88f:0x1c4c6a698f0591ddf0c96e1beb56f8c75112ef849331bf3b0388f14830a7421d:1": {
   "cash": 6173.635799079322,
@@ -1534,7 +1538,7 @@
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
   "last": 0.6930000000000001,
   "ref": 0.6805,
-  "ts": 1797078646
+  "ts": 1797079536
  },
  "report:hourly": {
   "ts": 1797076856
@@ -1545,7 +1549,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1797078646
+  "ts": 1797079536
  },
  "site:variational:app": {
   "snap": {
@@ -1574,7 +1578,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1797078646
+  "ts": 1797079536
  },
  "site:variational:index": {
   "snap": {
@@ -1652,7 +1656,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1797078646
+  "ts": 1797079536
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1694,7 +1698,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1797078646
+  "ts": 1797079536
  },
  "site:variational:telegram": {
   "snap": {
@@ -1719,7 +1723,7 @@
    "482": "For week 52 of the Omni points program, 150,000 points were distributed across 28,243 accounts.",
    "483": "Welcome back to the Variational biweekly update! Product \u2022 The most recent mainnet release was v0.42.2 \u25e6 Optimized mobile/tablet trading experience \u25e6 Scale order improvements: max order limit increase to 25 \u25e6 Miscellaneous trading API improvements Community \u2022 We launched the VAR Airdrop Program Terms and Conditions for eligible users to sign. \u2022 The first Omni public mainnet trading competition concluded with more than 4.7k participants. \u2022 CoinGecko highlighted Omni\u2019s dominance in index perps tr\u2026"
   },
-  "ts": 1797078646
+  "ts": 1797079536
  },
  "site:variational:token": {
   "snap": [
@@ -1734,14 +1738,14 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1797078646
+  "ts": 1797079536
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1797078646
+  "ts": 1797079536
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1797078646
+  "ts": 1797079536
  }
 }
