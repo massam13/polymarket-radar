@@ -367,10 +367,6 @@
   "cash": 6000.0,
   "ts": 1796819451
  },
- "log:bet:0x1cf570d836910ed778a58cb43190b16ced19ca6b:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
-  "cash": 1396.880719879085,
-  "ts": 1796469333
- },
  "log:bet:0x1e0f2a7ac232e767b35a2ea5e9447a06c2759556:0x602bf4a63f17aaccf05e62a9884f6abd6f01ca41c4ceb657d34957ed22b00179:0": {
   "cash": 1000.000000059623,
   "ts": 1796853668
@@ -555,10 +551,6 @@
   "cash": 1686.329999788991,
   "ts": 1796859051
  },
- "log:bet:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
-  "cash": 7838.114925219074,
-  "ts": 1796469333
- },
  "log:bet:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1:0x575d41dd1659790a3d92bcd3c078d5d6a9f0f5d16c9a828e600cc85d1d08ea37:0": {
   "cash": 38337.489987452085,
   "ts": 1796593534
@@ -594,10 +586,6 @@
  "log:bet:0x49e0276b03317fd36985f202b23b77523d2c55e3:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 13946.5307105,
   "ts": 1796491848
- },
- "log:bet:0x4a2be7a7e6e3b41dc2de00706b4c09660ca9af20:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
-  "cash": 2546.926824,
-  "ts": 1796469333
  },
  "log:bet:0x4a2be7a7e6e3b41dc2de00706b4c09660ca9af20:0x9c08dd09883c33419b3dc35ee73720c0f69c33246c1c8370f9572279707a40d5:1": {
   "cash": 1269.5696000000003,
@@ -751,10 +739,6 @@
   "cash": 1110.6785999624312,
   "ts": 1796535931
  },
- "log:bet:0x660622caad009a8cc1f38038c0913be658621338:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
-  "cash": 8963.448622991638,
-  "ts": 1796469333
- },
  "log:bet:0x674887d1ac838099a48b629dff53f25b7b87ee08:0xc0b8c838c69aa6765547ccbd3dc2774808433d416b2dd60578a5135039482f4e:0": {
   "cash": 2273.9892301079994,
   "ts": 1796984135
@@ -798,10 +782,6 @@
  "log:bet:0x6ee89d857ede7924fda771254f7a1c731edbafc9:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
   "cash": 2060.8499996052647,
   "ts": 1796482859
- },
- "log:bet:0x6f6bc4f8a73430f59213d8812173c85e75111ab6:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
-  "cash": 4678.396307488809,
-  "ts": 1796469333
  },
  "log:bet:0x6ffb4354cbe6e0f9989e3b55564ec5fb8646a834:0x575d41dd1659790a3d92bcd3c078d5d6a9f0f5d16c9a828e600cc85d1d08ea37:0": {
   "cash": 1329.2006898819382,
@@ -1327,10 +1307,6 @@
   "cash": 2070.012160085612,
   "ts": 1796470248
  },
- "log:bet:0xd0bce9eb7709e2ab7b234cf7778074c23a6c37fc:0x602bf4a63f17aaccf05e62a9884f6abd6f01ca41c4ceb657d34957ed22b00179:0": {
-  "cash": 1000.0000002472566,
-  "ts": 1796469333
- },
  "log:bet:0xd1049158a102840ce595efc6ab683a0cb6fbacef:0x7586a96520578acaaaa4ea84a2582f197f84255da1f3392a7aa300386c187b37:0": {
   "cash": 4381.409200304564,
   "ts": 1796571052
@@ -1507,10 +1483,6 @@
   "cash": 1261.7729849999998,
   "ts": 1796722250
  },
- "log:bet:0xf1f2b3c6c5bea42a6664fe3a8395addc1ab28c8d:0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c:0": {
-  "cash": 10346.382018999999,
-  "ts": 1796469333
- },
  "log:bet:0xf47d3b1bff0c04eb7f582bad0020c37a75f9bc27:0xd0b4d80c014e7e420eb11dc4a3b8716c644f11aaacad6b0d8d325d503c3fa0e4:1": {
   "cash": 1460.8435000527238,
   "ts": 1796911265
@@ -1646,7 +1618,7 @@
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
   "last": 0.6815,
   "ref": 0.6805,
-  "ts": 1797073265
+  "ts": 1797074140
  },
  "report:hourly": {
   "ts": 1797073265
@@ -1657,7 +1629,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1797073265
+  "ts": 1797074140
  },
  "site:variational:app": {
   "snap": {
@@ -1686,7 +1658,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1797073265
+  "ts": 1797074140
  },
  "site:variational:index": {
   "snap": {
@@ -1764,7 +1736,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1797073265
+  "ts": 1797074140
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1806,7 +1778,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1797073265
+  "ts": 1797074140
  },
  "site:variational:telegram": {
   "snap": {
@@ -1831,7 +1803,7 @@
    "482": "For week 52 of the Omni points program, 150,000 points were distributed across 28,243 accounts.",
    "483": "Welcome back to the Variational biweekly update! Product \u2022 The most recent mainnet release was v0.42.2 \u25e6 Optimized mobile/tablet trading experience \u25e6 Scale order improvements: max order limit increase to 25 \u25e6 Miscellaneous trading API improvements Community \u2022 We launched the VAR Airdrop Program Terms and Conditions for eligible users to sign. \u2022 The first Omni public mainnet trading competition concluded with more than 4.7k participants. \u2022 CoinGecko highlighted Omni\u2019s dominance in index perps tr\u2026"
   },
-  "ts": 1797073265
+  "ts": 1797074140
  },
  "site:variational:token": {
   "snap": [
@@ -1846,14 +1818,14 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1797073265
+  "ts": 1797074140
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1797073265
+  "ts": 1797074140
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1797073265
+  "ts": 1797074140
  }
 }
