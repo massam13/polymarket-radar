@@ -1,6 +1,7 @@
 """Comptes surveillés : chaque nouvel achat ou vente d'un compte de watchlist.json est envoyé, quel que soit le score.
 
 watchlist.json (racine du dépôt) : {"0xadresse": {"name": "pseudo", "note": "pourquoi on le suit"}, ...}
+"until": "AAAA-MM-JJ" (facultatif) : dernier jour de surveillance, heure de Paris ; ensuite le compte est ignoré.
 Au premier passage, l'historique existant n'est pas envoyé : on part de l'instant présent.
 """
 from __future__ import annotations
@@ -11,7 +12,7 @@ from pathlib import Path
 
 from . import config
 from . import polymarket as pm
-from .report import paris
+from .report import local, paris
 from .scoring import fmt_usd
 
 WATCHLIST = Path(__file__).resolve().parent.parent / "watchlist.json"
@@ -66,7 +67,10 @@ def check(seen: dict, now: int, fetch=None, watchlist: dict | None = None) -> li
     """(clé, message) pour chaque compte surveillé qui a bougé depuis le dernier passage. Met à jour seen."""
     fetch = fetch or (lambda w: pm._rows(pm.get(pm.DATA, "/v2/activity", {"user": w, "limit": 200}))[0])
     out = []
+    today = local(now).date().isoformat()
     for wallet, info in (load() if watchlist is None else watchlist).items():
+        if info.get("until") and today > info["until"]:
+            continue
         key = f"watch:{wallet}"
         last = seen.get(key, {}).get("last")
         try:

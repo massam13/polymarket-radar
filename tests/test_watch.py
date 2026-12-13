@@ -21,6 +21,15 @@ class TestComptesSurveilles(unittest.TestCase):
         self.assertIn("Achat « Yes » 3 100 $", text.replace(" ", " "))
         self.assertEqual(watch.check(seen, 4500, lambda w: acts, wl), [])  # déjà envoyé
 
+    def test_surveillance_arretee_apres_la_date_de_fin(self):
+        acts = [act(1000, 1892, 0.0547)]
+        wl = {W: {"name": "x", "until": "2026-12-31"}}
+        dec31 = 1798671600 + 23 * 3600  # 31/12/2026 23:00 heure de Paris
+        seen = {f"watch:{W}": {"last": 0}}
+        self.assertEqual(len(watch.check(seen, dec31, lambda w: acts, wl)), 1)  # encore surveillé le 31
+        seen = {f"watch:{W}": {"last": 0}}
+        self.assertEqual(watch.check(seen, dec31 + 3600, lambda w: acts, wl), [])  # 01/01 : ignoré
+
     def test_ventes_signalees_et_poussiere_ignoree(self):
         moves = watch.summarize([act(10, 800, 0.2, side="SELL"), act(11, 20, 0.05)], 0)
         self.assertEqual([m["side"] for m in moves], ["SELL"])
