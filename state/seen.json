@@ -291,6 +291,10 @@
   "cash": 2067.3943180805527,
   "ts": 1796841051
  },
+ "log:bet:0x264cbb7263b0c336c58fb5a5de1773896e6bbaca:0x0150e178a4e4c0c3f9ba1af36bf5ede659000000000000000000000000000000:0": {
+  "cash": 1275.7438120000002,
+  "ts": 1797249666
+ },
  "log:bet:0x277989790d4a8c782d7a4992e13c2dcaa031239a:0x010ba93214ea18a2adbfe5e585f8e0cb43000000000000000000000000000000:0": {
   "cash": 1170.33159996778,
   "ts": 1796997661
@@ -470,6 +474,10 @@
  "log:bet:0x4b2b13657724b2ead87da8ab852ada6f5c98af53:0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0:0": {
   "cash": 4932.9900028079755,
   "ts": 1796758250
+ },
+ "log:bet:0x4b8ae011176b76888949476d7fb7a56985faf4a4:0x0150e178a4e4c0c3f9ba1af36bf5ede659000000000000000000000000000000:0": {
+  "cash": 1059.9984,
+  "ts": 1797249666
  },
  "log:bet:0x4b8ae011176b76888949476d7fb7a56985faf4a4:0x0164fa295cd761c18006338ff5d6b76992000000000000000000000000000000:0": {
   "cash": 1548.740892004407,
@@ -726,10 +734,6 @@
  "log:bet:0x82ac8fbc90a63e375dc7dca41c349794e458bbee:0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0:0": {
   "cash": 1245.293520993102,
   "ts": 1796836536
- },
- "log:bet:0x85e171ac3e0cca89890cca544d08b25e98fbd343:0xb817da457dae6a61243545179b07b247ff68da8d9b491d186423e9e7ec8f8445:0": {
-  "cash": 1920.0,
-  "ts": 1796644863
  },
  "log:bet:0x85ff1deb08862f7c98ee1ee24885aed2922c0d46:0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0:0": {
   "cash": 1861.834,
@@ -1247,10 +1251,6 @@
   "cash": 1070.7506699532892,
   "ts": 1796943666
  },
- "log:bet:0xf8b9f7aa9586aaf86d2a71265d31c0a1677e5411:0x85647246dede70416c9c71ea851d87facf4b5efe58c685f4acc5ea94a9487c10:0": {
-  "cash": 1998.3394989999997,
-  "ts": 1796644863
- },
  "log:bet:0xf96dcefc4461a3c758e4f18494d28b73312a214b:0x6b38bfa254446db7ac6eae207218a73dc887ebfca80fadef7c293df232bf2122:0": {
   "cash": 1000.0000000272186,
   "ts": 1797061531
@@ -1340,12 +1340,12 @@
   "ts": 1796858134
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.688,
-  "ref": 0.688,
-  "ts": 1797248731
+  "last": 0.6859999999999999,
+  "ref": 0.6859999999999999,
+  "ts": 1797249666
  },
  "report:hourly": {
-  "ts": 1797246063
+  "ts": 1797249666
  },
  "site:variational:api": {
   "snap": {
@@ -1353,7 +1353,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1797248731
+  "ts": 1797249666
  },
  "site:variational:app": {
   "snap": {
@@ -1382,7 +1382,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1797248731
+  "ts": 1797249666
  },
  "site:variational:index": {
   "snap": {
@@ -1460,7 +1460,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1797248731
+  "ts": 1797249666
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1502,7 +1502,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1797248731
+  "ts": 1797249666
  },
  "site:variational:telegram": {
   "snap": {
@@ -1527,7 +1527,7 @@
    "482": "For week 52 of the Omni points program, 150,000 points were distributed across 28,243 accounts.",
    "483": "Welcome back to the Variational biweekly update! Product \u2022 The most recent mainnet release was v0.42.2 \u25e6 Optimized mobile/tablet trading experience \u25e6 Scale order improvements: max order limit increase to 25 \u25e6 Miscellaneous trading API improvements Community \u2022 We launched the VAR Airdrop Program Terms and Conditions for eligible users to sign. \u2022 The first Omni public mainnet trading competition concluded with more than 4.7k participants. \u2022 CoinGecko highlighted Omni\u2019s dominance in index perps tr\u2026"
   },
-  "ts": 1797248731
+  "ts": 1797249666
  },
  "site:variational:token": {
   "snap": [
@@ -1542,15 +1542,15 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1797248731
+  "ts": 1797249666
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1797248731
+  "ts": 1797249666
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1797248731
+  "ts": 1797249666
  },
  "watch:0xf74b7bfa8653931c7ed405634099d9a019ce9ae1": {
   "last": 1797206403,
