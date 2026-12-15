@@ -27,10 +27,6 @@
   "cash": 2067.39,
   "ts": 1796841051
  },
- "bet:0x2a7cd9d95eadd583c79b7b3afbbada638afa474f:0xc45dbac1d15aab96d6d9d0cab44fc3055177c690bf418e93eb46fc011a92ef76:0": {
-  "cash": 1800.0,
-  "ts": 1796715051
- },
  "bet:0x320deb0a16274237263c7f2fcb16bb719fd5804e:0xfb0b73b8b75b7a5b16c8ef33527db8419eff97e0f886cbd16a8a2d22af350178:1": {
   "cash": 1850.0,
   "ts": 1797105656
@@ -294,10 +290,6 @@
  "log:bet:0x2783ffbaf3c8b7e2381937541fd8c2507c58b7f2:0xf36edb44b661bacc57be95ed6a7062809e91a0aec6802f16aac62398dbbce69e:0": {
   "cash": 5701.35130119558,
   "ts": 1797088532
- },
- "log:bet:0x2a7cd9d95eadd583c79b7b3afbbada638afa474f:0xc45dbac1d15aab96d6d9d0cab44fc3055177c690bf418e93eb46fc011a92ef76:0": {
-  "cash": 1800.0000000007199,
-  "ts": 1796715051
  },
  "log:bet:0x2b9dbf4b6e0e11309a9d6d2a09b72f65f652adc0:0x602bf4a63f17aaccf05e62a9884f6abd6f01ca41c4ceb657d34957ed22b00179:0": {
   "cash": 6907.1670094642595,
@@ -1175,6 +1167,10 @@
   "cash": 1402.9372301421004,
   "ts": 1797285656
  },
+ "log:bet:0xecaa8806a9a05049d7d5260a33dc924220e377a9:0xe4f4b614a6c2b4ecd8eb700d19c0e6533d3fbd1bc28193b2255394ef74006e6f:0": {
+  "cash": 1785.1088579999998,
+  "ts": 1797320732
+ },
  "log:bet:0xecb1d3b9d240a8347415108882cb8fa1f7e2f1c4:0x1c4c6a698f0591ddf0c96e1beb56f8c75112ef849331bf3b0388f14830a7421d:1": {
   "cash": 1872.4155,
   "ts": 1796915737
@@ -1338,7 +1334,7 @@
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
   "last": 0.6915,
   "ref": 0.687,
-  "ts": 1797319847
+  "ts": 1797320732
  },
  "report:hourly": {
   "ts": 1797318064
@@ -1349,7 +1345,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1797319847
+  "ts": 1797320732
  },
  "site:variational:app": {
   "snap": {
@@ -1378,7 +1374,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1797319847
+  "ts": 1797320732
  },
  "site:variational:index": {
   "snap": {
@@ -1456,7 +1452,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1797319847
+  "ts": 1797320732
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1498,7 +1494,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1797319847
+  "ts": 1797320732
  },
  "site:variational:telegram": {
   "snap": {
@@ -1523,7 +1519,7 @@
    "483": "Welcome back to the Variational biweekly update! Product \u2022 The most recent mainnet release was v0.42.2 \u25e6 Optimized mobile/tablet trading experience \u25e6 Scale order improvements: max order limit increase to 25 \u25e6 Miscellaneous trading API improvements Community \u2022 We launched the VAR Airdrop Program Terms and Conditions for eligible users to sign. \u2022 The first Omni public mainnet trading competition concluded with more than 4.7k participants. \u2022 CoinGecko highlighted Omni\u2019s dominance in index perps tr\u2026",
    "484": "Today, we're starting the Omni API rollout on mainnet. The top 100 addresses by points held have had their addresses whitelisted. We will expand the whitelist further and open the API up to all users shortly."
   },
-  "ts": 1797319847
+  "ts": 1797320732
  },
  "site:variational:token": {
   "snap": [
@@ -1538,15 +1534,15 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1797319847
+  "ts": 1797320732
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1797319847
+  "ts": 1797320732
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1797319847
+  "ts": 1797320732
  },
  "watch:0xf74b7bfa8653931c7ed405634099d9a019ce9ae1": {
   "last": 1797206403,
