@@ -14,11 +14,9 @@ import json
 from . import polymarket as pm
 
 # slug du marché (Gamma), issue à suivre, montée en points (0.03 = +3 points) qui déclenche l'alerte
-MARKETS = [
-    {"slug": "will-variational-launch-a-token-by-december-31-2026-577-621", "outcome": "Yes", "rise": 0.03,
-     "label": "Variational token d'ici le 31/12", "event": "will-variational-launch-a-token-in-2025",
-     "why": "position « Non » de Tim"},
-]
+# Variational retiré le 15/12 à la demande de Tim. Exemple d'entrée :
+# {"slug": "...", "outcome": "Yes", "rise": 0.03, "label": "...", "event": "...", "why": "..."}
+MARKETS: list[dict] = []
 
 
 def price(m: dict, outcome: str) -> float | None:

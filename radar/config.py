@@ -24,7 +24,7 @@ TRAP_HIGH = _num("TRAP_HIGH", 0.85)                # « Oui » au-dessus : le pu
 TRAP_ALERT_NEW = _num("TRAP_ALERT_NEW", 0) > 0      # 1 : alerter aussi dès la création (bruyant)
 
 # --- Veille de sites (radar/sitewatch.py) ---
-SITEWATCH_ENABLED = _num("SITEWATCH_ENABLED", 1) > 0  # doc et app Variational (ajouté le 07/12)
+SITEWATCH_ENABLED = _num("SITEWATCH_ENABLED", 0) > 0  # doc et app Variational (ajouté le 07/12, coupé le 15/12)
 
 # --- Paris suspects ---
 MIN_GROUP_CASH = _num("MIN_GROUP_CASH", 1000)      # mise cumulée minimale d'un compte sur une issue

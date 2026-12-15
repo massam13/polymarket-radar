@@ -13,7 +13,7 @@ import os
 import time
 from pathlib import Path
 
-from . import notify, pricewatch, sitewatch
+from . import config, notify, pricewatch, sitewatch
 
 STATE_DIR = Path(os.environ.get("RADAR_LOCAL_STATE", "~/Library/Application Support/polymarket-radar")).expanduser()
 SEEN = STATE_DIR / "local_seen.json"
@@ -37,7 +37,7 @@ def save(seen: dict, now: int) -> None:
 def run(dry_run: bool = False) -> int:
     now = int(time.time())
     seen = load()
-    alerts = sitewatch.check(seen, now) + pricewatch.check(seen, now)
+    alerts = (sitewatch.check(seen, now) if config.SITEWATCH_ENABLED else []) + pricewatch.check(seen, now)
     for _, text in alerts:
         text = "⚡ " + text
         print(time.strftime("%d/%m %H:%M:%S"), text.replace("\n", " | "))
