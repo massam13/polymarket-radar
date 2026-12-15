@@ -455,10 +455,6 @@
   "cash": 3454.4696999999996,
   "ts": 1797345932
  },
- "log:bet:0x4fe4e644af4d5f44d293e5678e5ada0261057828:0x128e8e725fff25f7ab942cbdae8eca9ed287ea8efc6cfa1cc9b1230f2fca2162:0": {
-  "cash": 14948.469398904772,
-  "ts": 1796747450
- },
  "log:bet:0x50396e4d9d11d38b0dcfd75280101a315f50946d:0xa01d48a973e40770719dab42faf1aeae5da4376d9eca46e77265c7551d1be0f7:0": {
   "cash": 1225.5614496307628,
   "ts": 1797187539
@@ -1220,9 +1216,9 @@
   "ts": 1796858134
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.4235,
-  "ref": 0.4235,
-  "ts": 1797351333
+  "last": 0.483,
+  "ref": 0.483,
+  "ts": 1797352258
  },
  "report:hourly": {
   "ts": 1797350458
@@ -1233,7 +1229,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1797351333
+  "ts": 1797352258
  },
  "site:variational:app": {
   "snap": {
@@ -1262,7 +1258,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1797351333
+  "ts": 1797352258
  },
  "site:variational:index": {
   "snap": {
@@ -1340,7 +1336,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1797351333
+  "ts": 1797352258
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1382,7 +1378,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1797351333
+  "ts": 1797352258
  },
  "site:variational:telegram": {
   "snap": {
@@ -1407,7 +1403,7 @@
    "483": "Welcome back to the Variational biweekly update! Product \u2022 The most recent mainnet release was v0.42.2 \u25e6 Optimized mobile/tablet trading experience \u25e6 Scale order improvements: max order limit increase to 25 \u25e6 Miscellaneous trading API improvements Community \u2022 We launched the VAR Airdrop Program Terms and Conditions for eligible users to sign. \u2022 The first Omni public mainnet trading competition concluded with more than 4.7k participants. \u2022 CoinGecko highlighted Omni\u2019s dominance in index perps tr\u2026",
    "484": "Today, we're starting the Omni API rollout on mainnet. The top 100 addresses by points held have had their addresses whitelisted. We will expand the whitelist further and open the API up to all users shortly."
   },
-  "ts": 1797351333
+  "ts": 1797352258
  },
  "site:variational:token": {
   "snap": [
@@ -1422,15 +1418,15 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1797351333
+  "ts": 1797352258
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1797351333
+  "ts": 1797352258
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1797351333
+  "ts": 1797352258
  },
  "watch:0xf74b7bfa8653931c7ed405634099d9a019ce9ae1": {
   "last": 1797206403,
