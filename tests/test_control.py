@@ -95,5 +95,44 @@ class TestBouton(unittest.TestCase):
         self.assertEqual((self.dir / "ui_token").stat().st_mode & 0o777, 0o600)
 
 
+class TestComptesCopies(unittest.TestCase):
+    W = "0x" + "ab" * 20
+
+    def test_ajout_retrait(self):
+        from radar import follow
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "scout.json").write_text(json.dumps({"candidates": [{"wallet": self.W, "name": "Nouveau"}]}))
+            self.assertEqual(control.set_leader(d, self.W, True), (True, ""))
+            cur = follow.load(d / "leaders.json")
+            self.assertEqual(cur[self.W], "Nouveau")
+            self.assertEqual(len(cur), len(follow.DEFAULT) + 1)
+            self.assertEqual(control.set_leader(d, self.W, False), (True, ""))
+            self.assertNotIn(self.W, follow.load(d / "leaders.json"))
+            self.assertFalse(follow.change(d / "leaders.json", "0xpasbon", True)[0])
+
+    def test_api_relie_au_serveur(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "REMOTE").write_text("tim@serveur.local")
+            calls = []
+            run = lambda host, cmd: calls.append(cmd) or b'{"ok": true}'
+            srv = ThreadingHTTPServer(("127.0.0.1", 0), control.handler(d, d / "COPY_LIVE", d / "STOP", "s", run=run))
+            port, hosts = srv.server_address[1], control.HOSTS
+            control.HOSTS = {f"127.0.0.1:{port}"}
+            threading.Thread(target=srv.serve_forever, daemon=True).start()
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+                c.request("POST", "/api/leaders", body=json.dumps({"wallet": self.W, "on": True, "token": "s"}),
+                          headers={"Origin": f"http://127.0.0.1:{port}"})
+                self.assertEqual(c.getresponse().status, 200)
+                self.assertEqual(calls, ["follow " + self.W])  # le serveur d'abord
+                self.assertIn(self.W, json.loads((d / "leaders.json").read_text()))  # puis ce Mac
+            finally:
+                control.HOSTS = hosts
+                srv.shutdown()
+                srv.server_close()
+
+
 if __name__ == "__main__":
     unittest.main()

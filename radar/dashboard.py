@@ -37,7 +37,7 @@ def _log_for(lines: list[str], book: str) -> list[str]:
 
 
 def build(st: dict, now: int, book: str, live: bool, stopped: bool, prices: dict, settings: dict,
-          spent_today: float, ui_token: str = "") -> dict:
+          spent_today: float, ui_token: str = "", scouting: dict | None = None) -> dict:
     b = st["books"][book]
     stats = st["stats"]
     lags = stats.get("lags", []) if book == "sim" else stats.get("live_lags", [])
@@ -45,6 +45,8 @@ def build(st: dict, now: int, book: str, live: bool, stopped: bool, prices: dict
     if book == "live":
         for k, v in stats.get("live_skips", {}).items():
             skips[k] = skips.get(k, 0) + v
+    scouting = scouting or {}
+    cards = scouting.get("followed", {})
     leaders = []
     for wallet, name in settings["leaders"].items():
         closed = [c for c in b["closed"] if c["wallet"] == wallet]
@@ -52,7 +54,7 @@ def build(st: dict, now: int, book: str, live: bool, stopped: bool, prices: dict
         leaders.append({"name": name, "wallet": wallet, "copies": len(mine), "closed": len(closed),
                         "wins": sum(1 for c in closed if c["pnl"] > 0), "pnl": sum(c["pnl"] for c in closed),
                         "open": sum(1 for p in b["open"].values() if p["wallet"] == wallet),
-                        "lag": statistics.median(mine) if mine else None})
+                        "lag": statistics.median(mine) if mine else None, "card": cards.get(wallet)})
     opened = [{"leader": p["leader"], "title": p["title"], "slug": p["event_slug"], "outcome": p["outcome"],
                "cost": p["cost"], "shares": p["shares"], "paid": p["cost"] / p["shares"] if p["shares"] else 0,
                "leader_price": p.get("leader_price"), "bid": prices.get(p["token"]), "buys": p.get("buys", 1),
@@ -61,16 +63,20 @@ def build(st: dict, now: int, book: str, live: bool, stopped: bool, prices: dict
     closed = sorted(({"leader": c["leader"], "title": c["title"], "slug": c["event_slug"], "outcome": c["outcome"],
                       "cost": c["cost"], "proceeds": c.get("proceeds", 0), "pnl": c["pnl"], "how": c.get("how", ""),
                       "ts": c.get("closed_ts", 0)} for c in b["closed"]), key=lambda r: -r["ts"])[:50]
-    return {"book": book, "files": FILES, "ui_token": ui_token if book == "live" else "", "now": now, "live": live, "stopped": stopped, "spent_today": spent_today,
+    return {"book": book, "files": FILES, "ui_token": ui_token, "now": now, "live": live, "stopped": stopped, "spent_today": spent_today,
             "settings": settings, "stats": _book_stats(b, prices), "curve": _curve(b),
             "lag": statistics.median([lag for *_, lag in lags]) if lags else None, "copies": len(lags),
             "skips": skips, "leaders": leaders, "open": opened, "closed": closed,
+            "scout": {"ts": scouting.get("ts"), "days": scouting.get("days", 30), "scanned": scouting.get("scanned", 0),
+                      "rules": scouting.get("rules", {}),
+                      "candidates": [c for c in scouting.get("candidates", []) if c["wallet"] not in settings["leaders"]]},
             "log": _log_for(st["log"], book)[-40:][::-1]}
 
 
 def render(st: dict, now: int, book: str = "sim", live: bool = False, stopped: bool = False,
-           prices: dict | None = None, settings: dict | None = None, spent_today: float = 0.0, ui_token: str = "") -> str:
-    data = build(st, now, book, live, stopped, prices or {}, settings or {"leaders": {}}, spent_today, ui_token)
+           prices: dict | None = None, settings: dict | None = None, spent_today: float = 0.0, ui_token: str = "",
+           scouting: dict | None = None) -> str:
+    data = build(st, now, book, live, stopped, prices or {}, settings or {"leaders": {}}, spent_today, ui_token, scouting)
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     return PAGE.replace("/*DATA*/null", blob)
 
@@ -293,15 +299,66 @@ function chart(pts) {
   return card;
 }
 
-// ---- par compte copié + raisons de non-copie
+// ---- par compte copié (case cochée = copié) + comptes au même profil à ajouter
+const followEditable = location.protocol === "http:" && D.ui_token;
+const money = v => (v < 0 ? "−" : "") + Math.round(Math.abs(v)).toLocaleString("fr-FR") + " $";
+const ago = ts => { if (!ts) return "—"; const h = (D.now - ts) / 3600;
+  return h < 1 ? "il y a " + Math.max(1, Math.round(h * 60)) + " min" : h < 48 ? "il y a " + Math.round(h) + " h" : "il y a " + Math.round(h / 24) + " j"; };
+const profile = (wallet, name) => { const a = el("a", { target: "_blank", rel: "noopener" }, name);
+  a.href = "https://polymarket.com/profile/" + encodeURIComponent(wallet); return a; };
+const followMsg = el("div", { class: "muted", style: "font-size:12px;margin-top:8px" });
+const toggle = (wallet, on) => {
+  const box = el("input", { type: "checkbox", "aria-label": on ? "Arrêter de copier ce compte" : "Copier ce compte" });
+  box.checked = on; box.disabled = !followEditable;
+  box.addEventListener("change", async () => {
+    const add = box.checked;
+    if (!confirm(add ? "Copier ce compte (simulation et réel, mêmes règles) ?" : "Arrêter de copier ce compte ? Les paris déjà pris restent ouverts.")) {
+      box.checked = !add; return; }
+    box.disabled = true; followMsg.textContent = "Enregistrement…";
+    try {
+      const r = await fetch("/api/leaders", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ wallet, on: add, token: D.ui_token }) });
+      const j = await r.json();
+      if (!j.ok) { followMsg.textContent = "⚠ " + (j.error || "refusé"); box.checked = !add; box.disabled = false; return; }
+      followMsg.textContent = add ? "Ajouté : ses prochains ordres seront copiés." : "Retiré.";
+      setTimeout(() => location.reload(), 1500);
+    } catch (e) { followMsg.textContent = "⚠ bot injoignable"; box.checked = !add; box.disabled = false; }
+  });
+  return box;
+};
+const cardCells = c => c ? [
+  el("td", { class: "num" }, c.trades), el("td", { class: "num" }, c.resolved ? pct(c.wins / c.resolved) + " sur " + c.resolved : "—"),
+  el("td", { class: "num" }, money(c.avg) + " · méd. " + money(c.med)), el("td", { class: "num " + tone(c.pnl) }, (c.pnl > 0 ? "+" : "") + money(c.pnl)),
+  el("td", { class: "num" }, ago(c.last))] : [el("td", { class: "num muted", colspan: 5 }, "fiche en cours de calcul")];
+const head30 = ["Paris (" + D.scout.days + " j)", "Réussite", "Mise moyenne", "Gains (" + D.scout.days + " j)", "Dernier pari"];
 const leaders = el("div", { class: "card" }, el("h2", {}, "Par compte copié"),
+  el("div", { class: "muted", style: "font-size:13px;margin-bottom:10px" },
+    "Case cochée = compte copié. Leur activité sur Polymarket (" + D.scout.days + " derniers jours), puis ce que donnent nos copies."),
   el("div", { class: "scroll" }, el("table", {},
-    el("thead", {}, el("tr", {}, ...["Compte", "Copies", "Terminés", "Gagnants", "Résultat", "En cours", "Délai médian"].map((h, i) => el("th", { class: i ? "num" : "" }, h)))),
-    el("tbody", {}, ...D.leaders.map(r => { const a = el("a", { target: "_blank", rel: "noopener" }, r.name); a.href = "https://polymarket.com/profile/" + encodeURIComponent(r.wallet);
-      return el("tr", {}, el("td", {}, a), el("td", { class: "num" }, r.copies), el("td", { class: "num" }, r.closed),
-        el("td", { class: "num" }, r.closed ? r.wins + " (" + pct(r.wins / r.closed) + ")" : "—"),
-        el("td", { class: "num " + tone(r.pnl) }, usd(r.pnl, true)), el("td", { class: "num" }, r.open),
-        el("td", { class: "num" }, r.lag == null ? "—" : Math.round(r.lag) + " s")); })))));
+    el("thead", {}, el("tr", {}, el("th", {}, ""), el("th", {}, "Compte"), ...head30.map(h => el("th", { class: "num" }, h)),
+      ...["Nos copies", "Notre résultat", "En cours", "Délai"].map(h => el("th", { class: "num" }, h)))),
+    el("tbody", {}, ...D.leaders.map(r => el("tr", {}, el("td", {}, toggle(r.wallet, true)), el("td", {}, profile(r.wallet, r.name)),
+        ...cardCells(r.card), el("td", { class: "num" }, r.copies),
+        el("td", { class: "num " + tone(r.pnl) }, r.closed ? usd(r.pnl, true) + " · " + r.wins + "/" + r.closed : "—"),
+        el("td", { class: "num" }, r.open), el("td", { class: "num" }, r.lag == null ? "—" : Math.round(r.lag) + " s")))))),
+  followEditable ? null : el("div", { class: "muted", style: "font-size:12px;margin-top:8px" }, "Pour cocher ou décocher, ouvre la page via le bot : ",
+    el("a", { href: "http://127.0.0.1:8790/" + (SIM ? "" : "reel") }, "http://127.0.0.1:8790/" + (SIM ? "" : "reel"))),
+  followMsg);
+
+const R = D.scout.rules || {};
+const scoutCard = el("div", { class: "card" }, el("h2", {}, "Comptes au même profil à ajouter"),
+  el("div", { class: "muted", style: "font-size:13px;margin-bottom:10px" },
+    D.scout.ts ? "Mis à jour " + ago(D.scout.ts) + " · " + D.scout.scanned + " comptes des classements du mois et de la semaine passés en revue. " +
+      "Retenus : rentables sur " + D.scout.days + " jours, au moins " + Math.round((R.min_win || 0) * 100) + " % de réussite sur " + (R.min_resolved || 0) +
+      " paris réglés, actifs au moins " + (R.min_days || 0) + " jours, mise médiane de " + (R.med_min || 0) + " à " + (R.med_max || 0) +
+      " $, au moins " + Math.round((R.min_mid || 0) * 100) + " % d'achats entre 20 et 70 %, un pari dans les " + (R.max_idle_h || 0) + " h. " +
+      "Les résultats passés ne garantissent rien."
+      : "Premier repérage en cours (quelques minutes), la liste apparaîtra ici."));
+if (D.scout.ts && !D.scout.candidates.length) scoutCard.append(el("div", { class: "empty" }, "Aucun nouveau compte ne colle au profil pour l'instant."));
+else if (D.scout.candidates.length) scoutCard.append(el("div", { class: "scroll" }, el("table", {},
+  el("thead", {}, el("tr", {}, el("th", {}, "Copier"), el("th", {}, "Compte"), ...head30.map(h => el("th", { class: "num" }, h)), el("th", {}, "Sujets"))),
+  el("tbody", {}, ...D.scout.candidates.map(c => el("tr", {}, el("td", {}, toggle(c.wallet, false)), el("td", {}, profile(c.wallet, c.name)),
+    ...cardCells(c), el("td", { class: "muted", style: "font-size:12px" }, (c.topics || []).join(" · "))))))));
 const skips = Object.entries(D.skips).sort((a, b) => b[1] - a[1]);
 const skipCard = el("div", { class: "card" }, el("h2", {}, "Ordres non copiés"),
   skips.length ? el("table", {}, el("tbody", {}, ...skips.map(([k, v]) => el("tr", {}, el("td", {}, k), el("td", { class: "num" }, v)))))
@@ -310,7 +367,7 @@ const skipCard = el("div", { class: "card" }, el("h2", {}, "Ordres non copiés")
      "Règles : ordre ≥ " + D.settings.min_cash + " $, entre " + Math.round(D.settings.min_price * 100) + " et " + Math.round(D.settings.max_price * 100) +
      "¢, vu moins de " + D.settings.max_lag + " s après lui, match pas commencé ; écart de prix max " + Math.round(D.settings.slippage * 100) + "¢ à l'achat comme à la vente." +
      (SIM ? "" : " Réel : " + D.settings.stake + " $ par mise, " + D.settings.max_day + " $ par jour au maximum.")));
-app.append(chart(D.curve), el("div", { class: "grid2" }, leaders, skipCard));
+app.append(chart(D.curve), leaders, scoutCard, skipCard);
 
 // ---- positions en cours
 const openCard = el("div", { class: "card" }, el("h2", {}, "Paris en cours (" + D.open.length + ")"));

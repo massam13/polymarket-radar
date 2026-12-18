@@ -7,7 +7,7 @@ if [ -z "$HOST" ] && { [ ! -x "$STATE/venv/bin/python" ] || ! /usr/bin/security 
   echo "Le réel n'est pas encore configuré : lance d'abord  sh ~/Documents/polymarket-radar/scripts/copy_live_setup.sh"
   exit 1
 fi
-echo "Copie en RÉEL : 1 \$ par mise, 20 \$ par jour au maximum, sur Parkan312, 0xA2770432 et 0x77266604."
+echo "Copie en RÉEL : 1 \$ par mise, 20 \$ par jour au maximum, sur les comptes cochés dans le tableau."
 [ -n "$HOST" ] && echo "Elle tournera sur le Mac serveur ($HOST)."
 echo "Le VPN doit rester actif et le Mac allumé."
 printf "Tape OUI pour lancer : "; read -r r

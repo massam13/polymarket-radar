@@ -9,8 +9,8 @@ jeton secret lu dans un fichier que seul ton compte peut lire, et « OUI » exig
 
 Deux Macs : si le fichier REMOTE (ex. « tim@Mac-serveur.local ») existe dans le dossier d'état, ce Mac ne passe
 jamais d'ordre lui-même. Son bouton et sa page Réel sont relayés au serveur par SSH, avec une clé dédiée que le
-serveur limite à quatre commandes (voir scripts/copy_remote_setup.sh) :
-  python -m radar.control status|on|off|page     (lancé côté serveur par scripts/copy_remote_cmd.sh)
+serveur limite à quelques commandes (voir scripts/copy_remote_setup.sh) :
+  python -m radar.control status|on|off|page|follow 0x…|unfollow 0x…   (côté serveur, via scripts/copy_remote_cmd.sh)
 """
 from __future__ import annotations
 
@@ -23,6 +23,8 @@ import subprocess
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
+from . import follow
 
 PORT = 8790
 SSH_KEY = Path.home() / ".ssh" / "polymarket_radar"
@@ -68,6 +70,18 @@ def switch(on: bool, live_flag: Path, stop_flag: Path, check_ready=ready) -> tup
         return 200, {"ok": True, "live": True}
     live_flag.unlink(missing_ok=True)
     return 200, {"ok": True, "live": False}
+
+
+def set_leader(state_dir: Path, wallet: str, on: bool) -> tuple[bool, str]:
+    """Ajoute ou retire un compte copié ; le pseudo vient de la fiche du repérage (scout.json) s'il y est."""
+    name = None
+    try:
+        sc = json.loads((state_dir / "scout.json").read_text())
+        name = next((c.get("name") for c in sc.get("candidates", []) if c.get("wallet") == wallet), None) \
+            or (sc.get("followed", {}).get(wallet) or {}).get("name")
+    except (OSError, ValueError, AttributeError):
+        pass
+    return follow.change(state_dir / "leaders.json", wallet, on, name)
 
 
 def remote(state_dir: Path) -> str | None:
@@ -142,7 +156,7 @@ def handler(state_dir: Path, live_flag: Path, stop_flag: Path, secret: str, chec
                 raw = None
             if self.headers.get("Host") not in HOSTS or self.headers.get("Origin") not in {f"http://{h}" for h in HOSTS}:
                 return self._json(403, {"ok": False, "error": "demande refusée (origine)"})
-            if self.path != "/api/live":
+            if self.path not in ("/api/live", "/api/leaders"):
                 return self._json(404, {"ok": False, "error": "inconnu"})
             try:
                 req = json.loads(raw or b"{}") if raw is not None else None
@@ -152,6 +166,17 @@ def handler(state_dir: Path, live_flag: Path, stop_flag: Path, secret: str, chec
                 return self._json(400, {"ok": False, "error": "demande illisible"})
             if not hmac.compare_digest(str(req.get("token", "")), secret):
                 return self._json(403, {"ok": False, "error": "jeton invalide : recharge la page"})
+            if self.path == "/api/leaders":
+                if not isinstance(req.get("on"), bool) or not follow.WALLET.fullmatch(str(req.get("wallet", "")).lower()):
+                    return self._json(400, {"ok": False, "error": "demande incomplète"})
+                wallet = str(req["wallet"]).lower()
+                host = remote(state_dir)
+                if host:  # le serveur d'abord (c'est lui qui passe les ordres), puis la simulation de ce Mac
+                    code, out = remote_json(host, ("follow " if req["on"] else "unfollow ") + wallet, run)
+                    if not out.get("ok"):
+                        return self._json(code, out)
+                ok, why = set_leader(state_dir, wallet, req["on"])
+                return self._json(200 if ok else 409, {"ok": ok, "error": why})
             if req.get("on") is True and req.get("confirm") != "OUI":
                 return self._json(400, {"ok": False, "error": "confirmation manquante"})
             if not isinstance(req.get("on"), bool):
@@ -195,7 +220,16 @@ def main(argv: list[str] | None = None) -> int:
     """Côté serveur, appelé par la clé SSH du portable : status | on | off | page. Répond en JSON (page : HTML)."""
     import sys
     from radar.copytrade import LIVE_FLAG, STATE_DIR, STOP_FLAG
-    cmd = (argv if argv is not None else sys.argv[1:] or [""])[0]
+    args = argv if argv is not None else sys.argv[1:]
+    cmd = args[0] if args else ""
+    if cmd in ("follow", "unfollow"):
+        wallet = (args[1] if len(args) > 1 else "").lower()
+        if not follow.WALLET.fullmatch(wallet):
+            print(json.dumps({"ok": False, "error": "adresse invalide"}))
+            return 1
+        ok, why = set_leader(STATE_DIR, wallet, cmd == "follow")
+        print(json.dumps({"ok": ok, "error": why}, ensure_ascii=False))
+        return 0 if ok else 1
     if cmd == "page":
         try:
             page = (STATE_DIR / "tableau-reel.html").read_text(encoding="utf-8")

@@ -1,4 +1,5 @@
-"""Copie des paris de quelques comptes (Parkan312, 0xA2770432, 0x77266604), en continu sur le Mac.
+"""Copie des paris de quelques comptes (au départ Parkan312, 0xA2770432, 0x77266604 ; liste modifiable depuis les
+tableaux, voir radar/follow.py et radar/scout.py), en continu sur le Mac.
 
 Service launchd à part (scripts/install_local_watch.sh) : `python -m radar.copytrade --loop` regarde leurs comptes
 toutes les POLL secondes et copie chaque ordre dès qu'il apparaît dans l'API publique (quelques secondes après lui).
@@ -30,15 +31,11 @@ import re
 import time
 from pathlib import Path
 
-from . import control, dashboard, notify, tgcontrol
+from . import control, dashboard, follow, notify, scout, tgcontrol
 from . import polymarket as pm
 from .report import local
 
-LEADERS = {
-    "0xe8ca3f758c93f44f3ec210542ab78afb7c0bcccb": "Parkan312",
-    "0xa2770432a5e6bd24c347c976b0d815db1f2c1182": "0xA2770432",
-    "0x77266604e63f5caf08d19caebae0c563ce064aee": "0x77266604",
-}
+LEADERS = follow.DEFAULT  # comptes d'origine ; la liste en cours est dans leaders.json (current_leaders)
 STAKE = 1.0            # $ par copie
 HARD_MAX = 1.0         # plafond absolu par ordre réel, vérifié juste avant l'envoi (≈ 0,95 €)
 MAX_DAY = 20.0         # $ engagés au plus par jour en réel
@@ -57,6 +54,12 @@ STATE_DIR = Path(os.environ.get("RADAR_LOCAL_STATE", "~/Library/Application Supp
 STATE = STATE_DIR / "copy_state.json"
 LIVE_FLAG = STATE_DIR / "COPY_LIVE"
 STOP_FLAG = STATE_DIR / "STOP"
+LEADERS_FILE = STATE_DIR / "leaders.json"
+SCOUT_FILE = STATE_DIR / "scout.json"
+
+
+def current_leaders() -> dict[str, str]:
+    return follow.load(LEADERS_FILE)
 
 
 # ---------- état ----------
@@ -229,12 +232,12 @@ def link(slug: str, title: str) -> str:
     return f'<a href="https://polymarket.com/event/{html.escape(slug)}">{html.escape(title)}</a>'
 
 
-def check(now: int, st: dict, fetch=None, get_market=None, get_book=None, trader=None) -> list[str]:
+def check(now: int, st: dict, fetch=None, get_market=None, get_book=None, trader=None, leaders=None) -> list[str]:
     """Un passage : copie ses nouveaux ordres, réessaie les ventes en attente. Renvoie les messages Telegram."""
     fetch = fetch or (lambda w: pm._rows(pm.get(pm.DATA, "/v2/activity", {"user": w, "limit": 50}))[0])
     get_market, get_book = get_market or market_info, get_book or book
     msgs: list[str] = []
-    for wallet, name in LEADERS.items():
+    for wallet, name in (current_leaders() if leaders is None else leaders).items():
         try:
             acts = [a for a in fetch(wallet) if str(a.get("type", "")).upper() == "TRADE"]
         except Exception as e:
@@ -456,6 +459,7 @@ def tg_status(st: dict, now: int) -> str:
     live = LIVE_FLAG.exists()
     head = ("🟢 Réel <b>ACTIVÉ</b>" if live else "⚪ Réel <b>coupé</b>") + (" · ⏸ PAUSE (fichier STOP)" if STOP_FLAG.exists() else "")
     head += f"\nMises réelles aujourd'hui : {live_spent_today(st, now):.2f} $ sur {MAX_DAY:.0f} $"
+    head += "\nComptes copiés : " + html.escape(", ".join(current_leaders().values()))
     return head + "\n" + summary(st, live) + "\n" + tgcontrol.HELP
 
 
@@ -506,20 +510,21 @@ def write_dashboard(st: dict, now: int, live: bool, prices: dict, folder: Path |
     folder = folder or STATE_DIR
     folder.mkdir(parents=True, exist_ok=True)
     settings = {"stake": STAKE, "max_day": MAX_DAY, "min_cash": LEADER_MIN_CASH, "min_price": MIN_PRICE,
-                "max_price": MAX_PRICE, "slippage": SLIPPAGE, "max_lag": MAX_LAG, "poll": POLL, "leaders": LEADERS}
+                "max_price": MAX_PRICE, "slippage": SLIPPAGE, "max_lag": MAX_LAG, "poll": POLL, "leaders": current_leaders()}
+    scouting = scout.load(SCOUT_FILE)
     for b, name in dashboard.FILES.items():
         path = folder / name
         tmp = path.with_suffix(".tmp")
         tmp.write_text(dashboard.render(st, now, book=b, live=live, stopped=STOP_FLAG.exists(), prices=prices,
                                         settings=settings, spent_today=live_spent_today(st, now),
-                                        ui_token=control.token(folder)), encoding="utf-8")
+                                        ui_token=control.token(folder), scouting=scouting), encoding="utf-8")
         tmp.replace(path)
     (folder / "tableau.html").unlink(missing_ok=True)  # ancienne page unique
 
 
 def loop() -> int:
     """Tourne en continu (service launchd KeepAlive). Sort pour être relancé quand il faut relire le trousseau."""
-    st, trader, written, cache, drawn, polled = load_state(), None, "", {}, 0, 0
+    st, trader, written, cache, drawn, polled, scouted = load_state(), None, "", {}, 0, 0, 0
     control.serve(STATE_DIR, LIVE_FLAG, STOP_FLAG)  # tableaux + bouton sur http://127.0.0.1:8790
     print(f"{time.strftime('%d/%m %H:%M:%S')} [copie] démarrage, un regard toutes les {POLL} s", flush=True)
     if not control.remote(STATE_DIR) and os.environ.get("TELEGRAM_BOT_TOKEN"):
@@ -534,6 +539,11 @@ def loop() -> int:
         if live and control.remote(STATE_DIR):  # ce Mac pilote le serveur : il ne passe jamais d'ordre lui-même
             LIVE_FLAG.unlink(missing_ok=True)
             live = False
+        if now - scouted >= 600:  # repérage des comptes au même profil, en tâche de fond (toutes les 12 h)
+            scouted = now
+            sc, lead = scout.load(SCOUT_FILE), current_leaders()
+            if now - sc.get("ts", 0) >= scout.REFRESH or set(lead) - set(sc.get("followed", {})):
+                scout.refresh_in_background(SCOUT_FILE, lead)
         if now - drawn >= 15:
             try:
                 write_dashboard(st, now, live, marks(st, cache, now))

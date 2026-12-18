@@ -27,7 +27,7 @@ AIDE = ("🤖 <b>Commandes du bot de copie</b>\n"
         "/reel_on : lancer le réel, puis répondre <b>OUI</b> dans les 2 minutes\n"
         "/reel_off : couper le réel tout de suite (les paris déjà pris restent ouverts)\n"
         "/aide : ce récapitulatif\n\n"
-        "Règles du réel : 1 $ par mise, 20 $ par jour au maximum, copie de Parkan312, 0xA2770432 et 0x77266604 "
+        "Règles du réel : 1 $ par mise, 20 $ par jour au maximum, copie des comptes cochés dans le tableau (liste dans /etat) "
         "(ordres de 10 $ et plus, cote entre 20 et 70 %, moins de 90 s de retard), achat au plus 3¢ au-dessus de leur prix, revente au plus 3¢ en dessous.\n"
         "Le serveur doit être allumé, avec le VPN.")
 
@@ -67,7 +67,7 @@ def handle(text: str, now: int, tg: dict, status, switch) -> str | None:
         return AIDE
     if cmd == "/reel_on":
         tg["confirm_until"] = now + CONFIRM_WINDOW
-        return ("⚠ Copie en <b>RÉEL</b> : 1 $ par mise, 20 $ par jour au maximum, sur Parkan312, 0xA2770432 et 0x77266604.\n"
+        return ("⚠ Copie en <b>RÉEL</b> : 1 $ par mise, 20 $ par jour au maximum, sur les comptes cochés dans le tableau.\n"
                 "Réponds <b>OUI</b> (en majuscules) dans les 2 minutes pour lancer.")
     if cmd == "/reel_off":
         tg["confirm_until"] = 0

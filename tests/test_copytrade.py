@@ -35,7 +35,7 @@ class FakeTrader:
 
 def run(st, acts, now=NOW, market=OPEN, trader=None, book=BOOK):
     return ct.check(now, st, fetch=lambda w: acts if w == P else [], get_market=lambda c: market,
-                    get_book=lambda t: book, trader=trader)
+                    get_book=lambda t: book, trader=trader, leaders=ct.LEADERS)
 
 
 class TestCopie(unittest.TestCase):
