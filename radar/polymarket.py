@@ -141,9 +141,17 @@ CLOB = "https://clob.polymarket.com"
 
 
 def price_history(token_id: str, start_ts: int, end_ts: int, fidelity: int = 60) -> list[tuple[int, float]]:
-    """Cote d'une issue dans le temps (points toutes les `fidelity` minutes)."""
-    res = get(CLOB, "/prices-history", {"market": token_id, "startTs": start_ts, "endTs": end_ts, "fidelity": fidelity})
-    return [(int(p["t"]), float(p["p"])) for p in (res or {}).get("history", []) if "t" in p and "p" in p]
+    """Cote d'une issue dans le temps (points toutes les `fidelity` minutes, fenêtre de 15 jours au plus).
+    Data API v2 /v2/prices-history (l'ancien /prices-history du CLOB répond 410 depuis le 18/12/2026)."""
+    out: list[tuple[int, float]] = []
+    params = {"token_id": token_id, "start": start_ts, "end": end_ts, "bucket_seconds": fidelity * 60}
+    for _ in range(10):
+        rows, cur = _rows(get(DATA, "/v2/prices-history", params))
+        out += [(int(p["timestamp"]), float(p["price"])) for p in rows if "timestamp" in p and "price" in p]
+        if not cur or not rows:
+            break
+        params = {**params, "cursor": cur}
+    return out
 
 
 def outcome_token(market: dict | None, outcome_index: int) -> str | None:
