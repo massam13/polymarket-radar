@@ -187,10 +187,6 @@
   "cash": 5245.228800000001,
   "ts": 1797217258
  },
- "log:bet:0x3c593aeb73ebdadbc9ce76d4264a6a2af4011766:0x46ca741da4abd7ffa993f59ac65bfe83de43ae027accac71d263a493e44064e7:0": {
-  "cash": 1107.058909454199,
-  "ts": 1797023742
- },
  "log:bet:0x3cd63e65f3df4aaf8ebe9de56fe5f8f633b218e4:0xf8446923a5100797caa47c0d0502d2403568d45ccddc995f2aa56a8611dcb024:0": {
   "cash": 1682.959319966,
   "ts": 1797480936
@@ -226,10 +222,6 @@
  "log:bet:0x4b8ae011176b76888949476d7fb7a56985faf4a4:0x0164fa295cd761c18006338ff5d6b76992000000000000000000000000000000:0": {
   "cash": 1548.740892004407,
   "ts": 1797161454
- },
- "log:bet:0x4e3a66fb7f59aba0257e0ef906b30cdaa6c09d88:0xbb4d51e6364066d92eb6f9b8413dd7193de70966736044463b205834805a1f3b:0": {
-  "cash": 1095.7001,
-  "ts": 1797023742
  },
  "log:bet:0x4f1d5ae26fc31472966e951af3183308736d8de2:0x50642b28be893e8752649e9ae6d687558fc5dcfeeecd10713cf59ef6ea0edce4:1": {
   "cash": 3454.4696999999996,
@@ -298,6 +290,14 @@
  "log:bet:0x640807f5a8e61c6e76fba29e94c123e87a365807:0x602bf4a63f17aaccf05e62a9884f6abd6f01ca41c4ceb657d34957ed22b00179:0": {
   "cash": 1000.0000002404298,
   "ts": 1797607851
+ },
+ "log:bet:0x640807f5a8e61c6e76fba29e94c123e87a365807:0x6c0729dba2e460029a245555ad5609bba1244e9dfc44b6fe892e9bd52cd840aa:0": {
+  "cash": 1200.0000004671306,
+  "ts": 1797628557
+ },
+ "log:bet:0x640807f5a8e61c6e76fba29e94c123e87a365807:0x74d764246a39cb0d1ca236753be5686117dbf9422992f8ce3500748d15de67f2:0": {
+  "cash": 2299.9999999474912,
+  "ts": 1797628557
  },
  "log:bet:0x6ab8d0f0431f9513f4290dbe368f8f9e79932a30:0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c:0": {
   "cash": 2490.8012,
@@ -812,9 +812,9 @@
   "ts": 1797366648
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.4895,
+  "last": 0.49,
   "ref": 0.48,
-  "ts": 1797627664
+  "ts": 1797628557
  },
  "report:hourly": {
   "ts": 1797627664
@@ -825,7 +825,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1797627664
+  "ts": 1797628557
  },
  "site:variational:app": {
   "snap": {
@@ -854,7 +854,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1797627664
+  "ts": 1797628557
  },
  "site:variational:index": {
   "snap": {
@@ -932,7 +932,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1797627664
+  "ts": 1797628557
  },
  "site:variational:roadmap": {
   "snap": {
@@ -974,7 +974,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1797627664
+  "ts": 1797628557
  },
  "site:variational:telegram": {
   "snap": {
@@ -999,7 +999,7 @@
    "489": "iShares Bitcoin Trust ETF`$IBIT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/IBIT",
    "490": "For week 53 of the Omni points program, 150,000 points were distributed across 25,316 accounts."
   },
-  "ts": 1797627664
+  "ts": 1797628557
  },
  "site:variational:token": {
   "snap": [
@@ -1014,27 +1014,27 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1797627664
+  "ts": 1797628557
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1797627664
+  "ts": 1797628557
  },
  "watch:0x77266604e63f5caf08d19caebae0c563ce064aee": {
   "last": 1797621139,
-  "ts": 1797627664
+  "ts": 1797628557
  },
  "watch:0xa2770432a5e6bd24c347c976b0d815db1f2c1182": {
   "last": 1797609822,
-  "ts": 1797627664
+  "ts": 1797628557
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1797627664
+  "ts": 1797628557
  },
  "watch:0xe8ca3f758c93f44f3ec210542ab78afb7c0bcccb": {
   "last": 1797623857,
-  "ts": 1797627664
+  "ts": 1797628557
  },
  "watch:0xf74b7bfa8653931c7ed405634099d9a019ce9ae1": {
   "last": 1797206403,
