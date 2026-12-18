@@ -398,7 +398,9 @@ if (D.scout.ts && !D.scout.candidates.length) scoutCard.append(el("div", { class
 else if (D.scout.candidates.length) scoutCard.append(el("div", { class: "scroll" }, el("table", {},
   el("thead", {}, el("tr", {}, el("th", {}, "Copier"), el("th", {}, "Compte"), ...head30.map(h => el("th", { class: "num" }, h)), el("th", {}, "Sujets"))),
   el("tbody", {}, ...D.scout.candidates.map(c => el("tr", {}, el("td", {}, toggle(c.wallet, false)), el("td", {}, profile(c.wallet, c.name)),
-    ...cardCells(c), el("td", { class: "muted", style: "font-size:12px" }, (c.topics || []).join(" · "))))))));
+    ...cardCells(c), el("td", { class: "muted", style: "font-size:12px" },
+      el("div", { title: (c.topics || []).join(" · "), style: "width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" },
+        (c.topics || []).join(" · ")))))))));
 const skips = Object.entries(D.skips).sort((a, b) => b[1] - a[1]);
 const skipCard = el("div", { class: "card" }, el("h2", {}, "Ordres non copiés"),
   skips.length ? el("table", {}, el("tbody", {}, ...skips.map(([k, v]) => el("tr", {}, el("td", {}, k), el("td", { class: "num" }, v)))))
