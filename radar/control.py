@@ -6,6 +6,11 @@ Lancé dans le service de copie (radar.copytrade --loop), seulement sur 127.0.0.
 POST /api/live {"on": true|false, "confirm": "OUI", "token": …} crée ou supprime le fichier COPY_LIVE.
 Protections : écoute locale seulement, Host et Origin vérifiés (un autre site ne peut pas appuyer à ta place),
 jeton secret lu dans un fichier que seul ton compte peut lire, et « OUI » exigé pour lancer.
+
+Deux Macs : si le fichier REMOTE (ex. « tim@Mac-serveur.local ») existe dans le dossier d'état, ce Mac ne passe
+jamais d'ordre lui-même. Son bouton et sa page Réel sont relayés au serveur par SSH, avec une clé dédiée que le
+serveur limite à quatre commandes (voir scripts/copy_remote_setup.sh) :
+  python -m radar.control status|on|off|page     (lancé côté serveur par scripts/copy_remote_cmd.sh)
 """
 from __future__ import annotations
 
@@ -20,6 +25,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 PORT = 8790
+SSH_KEY = Path.home() / ".ssh" / "polymarket_radar"
+TOKEN_MARK = "@@JETON@@"  # remplace le jeton du serveur dans la page relayée (il ne quitte jamais le serveur)
 HOSTS = {f"127.0.0.1:{PORT}", f"localhost:{PORT}"}
 PAGES = {"/": "tableau-simulation.html", "/simulation": "tableau-simulation.html", "/reel": "tableau-reel.html",
          "/tableau-simulation.html": "tableau-simulation.html", "/tableau-reel.html": "tableau-reel.html"}
@@ -42,15 +49,54 @@ def ready() -> tuple[bool, str]:
     """Le réel peut-il être lancé ? (bibliothèque présente, clé rangée dans le trousseau)."""
     if importlib.util.find_spec("polymarket") is None:
         return False, "bibliothèque Polymarket absente : lance d'abord scripts/copy_live_setup.sh"
-    try:
+    try:  # 44 = élément introuvable ; un trousseau verrouillé (session SSH) ne prouve pas que la clé manque
         ok = subprocess.run(["/usr/bin/security", "find-generic-password", "-s", "polymarket-radar", "-a", "poly_private_key"],
-                            capture_output=True, timeout=10).returncode == 0
+                            capture_output=True, timeout=10).returncode != 44
     except Exception:
-        ok = False
+        ok = True
     return (True, "") if ok else (False, "clé du portefeuille absente du trousseau : lance d'abord scripts/copy_live_setup.sh")
 
 
-def handler(state_dir: Path, live_flag: Path, stop_flag: Path, secret: str, check_ready=ready):
+def switch(on: bool, live_flag: Path, stop_flag: Path, check_ready=ready) -> tuple[int, dict]:
+    """Allume ou coupe le réel sur CE Mac (fichier COPY_LIVE). Le bot le voit en moins de 5 s."""
+    if on:
+        ok, why = check_ready()
+        if not ok:
+            return 409, {"ok": False, "error": why}
+        stop_flag.unlink(missing_ok=True)
+        live_flag.touch()
+        return 200, {"ok": True, "live": True}
+    live_flag.unlink(missing_ok=True)
+    return 200, {"ok": True, "live": False}
+
+
+def remote(state_dir: Path) -> str | None:
+    """Adresse SSH du Mac serveur si ce Mac le pilote (fichier REMOTE), sinon None."""
+    try:
+        host = (state_dir / "REMOTE").read_text().strip()
+    except OSError:
+        return None
+    return host or None
+
+
+def ssh(host: str, cmd: str) -> bytes:
+    """Une commande sur le serveur avec la clé dédiée (le serveur n'accepte que status / on / off / page)."""
+    r = subprocess.run(["/usr/bin/ssh", "-i", str(SSH_KEY), "-o", "IdentitiesOnly=yes", "-o", "BatchMode=yes",
+                        "-o", "ConnectTimeout=5", host, cmd], capture_output=True, timeout=20)
+    if r.returncode != 0 and not r.stdout:
+        raise RuntimeError((r.stderr.decode(errors="replace").strip().splitlines() or ["échec SSH"])[-1][:200])
+    return r.stdout
+
+
+def remote_json(host: str, cmd: str, run=ssh) -> tuple[int, dict]:
+    try:
+        out = json.loads(run(host, cmd) or b"{}")
+    except Exception as e:
+        return 502, {"ok": False, "error": f"serveur injoignable ({host}) : {e}"[:300]}
+    return (200 if out.get("ok") else 409), out
+
+
+def handler(state_dir: Path, live_flag: Path, stop_flag: Path, secret: str, check_ready=ready, run=ssh):
     class H(BaseHTTPRequestHandler):
         def log_message(self, *args):  # pas de bruit dans le journal
             pass
@@ -72,6 +118,17 @@ def handler(state_dir: Path, live_flag: Path, stop_flag: Path, secret: str, chec
             name = PAGES.get(self.path.split("?")[0])
             if not name:
                 return self._send(404, "Page inconnue".encode(), "text/plain; charset=utf-8")
+            host = remote(state_dir)
+            if host and name == "tableau-reel.html":  # le réel tourne sur le serveur : on affiche SA page
+                try:
+                    page = run(host, "page")
+                    if not page.lstrip().startswith(b"<"):
+                        raise RuntimeError(page.decode(errors="replace")[:200] or "page vide")
+                except Exception as e:
+                    return self._send(502, html_msg(f"Mac serveur injoignable ({host}) : {e}. Le réel ne se pilote que "
+                                                    "sur le serveur ; ce Mac ne passe jamais d'ordre."), "text/html; charset=utf-8")
+                page = page.replace(TOKEN_MARK.encode(), secret.encode())
+                return self._send(200, banner(page, host), "text/html; charset=utf-8")
             try:
                 return self._send(200, (state_dir / name).read_bytes(), "text/html; charset=utf-8")
             except OSError:
@@ -95,20 +152,32 @@ def handler(state_dir: Path, live_flag: Path, stop_flag: Path, secret: str, chec
                 return self._json(400, {"ok": False, "error": "demande illisible"})
             if not hmac.compare_digest(str(req.get("token", "")), secret):
                 return self._json(403, {"ok": False, "error": "jeton invalide : recharge la page"})
-            if req.get("on") is True:
-                if req.get("confirm") != "OUI":
-                    return self._json(400, {"ok": False, "error": "confirmation manquante"})
-                ok, why = check_ready()
-                if not ok:
-                    return self._json(409, {"ok": False, "error": why})
-                stop_flag.unlink(missing_ok=True)
-                live_flag.touch()
-                return self._json(200, {"ok": True, "live": True})
-            if req.get("on") is False:
-                live_flag.unlink(missing_ok=True)
-                return self._json(200, {"ok": True, "live": False})
-            return self._json(400, {"ok": False, "error": "demande incomplète"})
+            if req.get("on") is True and req.get("confirm") != "OUI":
+                return self._json(400, {"ok": False, "error": "confirmation manquante"})
+            if not isinstance(req.get("on"), bool):
+                return self._json(400, {"ok": False, "error": "demande incomplète"})
+            host = remote(state_dir)
+            if host:
+                return self._json(*remote_json(host, "on" if req["on"] else "off", run))
+            return self._json(*switch(req["on"], live_flag, stop_flag, check_ready))
     return H
+
+
+def html_msg(text: str) -> bytes:
+    import html as h
+    return (f'<!doctype html><meta charset="utf-8"><title>Copie de paris</title><body style="font:16px system-ui;'
+            f'max-width:640px;margin:60px auto;padding:0 20px"><p>⚠ {h.escape(text)}</p>'
+            f'<p><a href="/reel">Réessayer</a> · <a href="/">Simulation de ce Mac</a></p>').encode()
+
+
+def banner(page: bytes, host: str) -> bytes:
+    """Bandeau en haut de la page relayée, pour savoir qu'on regarde le serveur."""
+    import html as h
+    i = page.find(b"<body")
+    j = page.find(b">", i) + 1 if i >= 0 else 0
+    tag = (f'<div style="font:13px system-ui;padding:6px 12px;background:#257de0;color:#fff">Réel du Mac serveur '
+           f'({h.escape(host)}) — le bouton agit sur lui</div>').encode()
+    return page[:j] + tag + page[j:] if j else page
 
 
 def serve(state_dir: Path, live_flag: Path, stop_flag: Path) -> ThreadingHTTPServer | None:
@@ -120,3 +189,30 @@ def serve(state_dir: Path, live_flag: Path, stop_flag: Path) -> ThreadingHTTPSer
         return None
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Côté serveur, appelé par la clé SSH du portable : status | on | off | page. Répond en JSON (page : HTML)."""
+    import sys
+    from radar.copytrade import LIVE_FLAG, STATE_DIR, STOP_FLAG
+    cmd = (argv if argv is not None else sys.argv[1:] or [""])[0]
+    if cmd == "page":
+        try:
+            page = (STATE_DIR / "tableau-reel.html").read_text(encoding="utf-8")
+        except OSError:
+            print("tableau pas encore écrit, réessaie dans 15 s")
+            return 1
+        sys.stdout.write(page.replace(token(STATE_DIR), TOKEN_MARK))
+        return 0
+    if cmd in ("on", "off"):
+        code, out = switch(cmd == "on", LIVE_FLAG, STOP_FLAG)
+    elif cmd == "status":
+        out = {"ok": True, "live": LIVE_FLAG.exists(), "stopped": STOP_FLAG.exists()}
+    else:
+        out = {"ok": False, "error": "commande inconnue"}
+    print(json.dumps(out, ensure_ascii=False))
+    return 0 if out.get("ok") else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

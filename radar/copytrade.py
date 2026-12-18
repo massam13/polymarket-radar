@@ -517,6 +517,9 @@ def loop() -> int:
         t0 = time.time()
         now = int(t0)
         live = LIVE_FLAG.exists()
+        if live and control.remote(STATE_DIR):  # ce Mac pilote le serveur : il ne passe jamais d'ordre lui-même
+            LIVE_FLAG.unlink(missing_ok=True)
+            live = False
         if now - drawn >= 15:
             try:
                 write_dashboard(st, now, live, marks(st, cache, now))
@@ -570,7 +573,9 @@ def main() -> int:
             print(f"  [{b}] en cours : {p['leader']} · « {p['outcome']} » {p['cost']:.2f} $ ({p.get('buys', 1)} achats){wait} · {p['title'][:60]}")
     for line in st["log"][-args.journal:] if args.journal else []:
         print("  " + line)
-    print("Mode réel : " + ("ACTIVÉ" if LIVE_FLAG.exists() else "coupé") + (" · PAUSE (fichier STOP)" if STOP_FLAG.exists() else ""))
+    host = control.remote(STATE_DIR)
+    print("Mode réel : " + (f"piloté sur le serveur {host} (ce Mac ne passe pas d'ordre)" if host else
+                            "ACTIVÉ" if LIVE_FLAG.exists() else "coupé") + (" · PAUSE (fichier STOP)" if STOP_FLAG.exists() else ""))
     return 0
 
 

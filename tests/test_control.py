@@ -16,8 +16,9 @@ class TestBouton(unittest.TestCase):
         (self.dir / "tableau-reel.html").write_text("<p>reel</p>")
         self.live, self.stop = self.dir / "COPY_LIVE", self.dir / "STOP"
         self.ok = (True, "")
+        self.calls, self.reply = [], {}
         self.srv = ThreadingHTTPServer(("127.0.0.1", 0), control.handler(self.dir, self.live, self.stop, "s3cret",
-                                                                         check_ready=lambda: self.ok))
+                                                                         check_ready=lambda: self.ok, run=self.fake_ssh))
         self.port = self.srv.server_address[1]
         self.hosts = control.HOSTS
         control.HOSTS = {f"127.0.0.1:{self.port}"}
@@ -58,6 +59,35 @@ class TestBouton(unittest.TestCase):
         self.assertFalse(self.stop.exists())
         self.assertEqual(self.req("POST", "/api/live", {"on": False, "token": "s3cret"})[0], 200)
         self.assertFalse(self.live.exists())
+
+    def fake_ssh(self, host, cmd):
+        self.calls.append((host, cmd))
+        r = self.reply.get(cmd)
+        if isinstance(r, Exception):
+            raise r
+        return r
+
+    def test_relie_au_serveur(self):
+        (self.dir / "REMOTE").write_text("tim@serveur.local\n")
+        self.reply = {"page": b'<html><body><script>{"ui_token": "@@JETON@@"}</script></body></html>',
+                      "on": b'{"ok": true, "live": true}', "off": b'{"ok": true, "live": false}'}
+        code, body = self.req("GET", "/reel")
+        self.assertEqual(code, 200)
+        self.assertIn(b'"ui_token": "s3cret"', body)  # jeton local, pas celui du serveur
+        self.assertIn(b"Mac serveur", body)
+        self.assertEqual(self.req("GET", "/")[1].count(b"Mac serveur"), 0)  # simulation : page locale
+        self.assertEqual(self.req("POST", "/api/live", {"on": True, "token": "s3cret"})[0], 400)  # OUI toujours exigé
+        self.assertEqual(self.req("POST", "/api/live", {"on": True, "confirm": "OUI", "token": "s3cret"})[0], 200)
+        self.assertFalse(self.live.exists())  # rien en local
+        self.assertEqual(self.req("POST", "/api/live", {"on": False, "token": "s3cret"})[0], 200)
+        self.assertEqual([c for _, c in self.calls], ["page", "on", "off"])
+        self.reply = {"on": b'{"ok": false, "error": "absente"}', "page": RuntimeError("Connection refused")}
+        self.assertEqual(self.req("POST", "/api/live", {"on": True, "confirm": "OUI", "token": "s3cret"})[0], 409)
+        self.assertEqual(self.req("GET", "/reel")[0], 502)
+        self.reply = {"off": RuntimeError("timeout")}
+        code, body = self.req("POST", "/api/live", {"on": False, "token": "s3cret"})
+        self.assertEqual(code, 502)
+        self.assertIn("injoignable", json.loads(body)["error"])
 
     def test_jeton_prive(self):
         t = control.token(self.dir)
