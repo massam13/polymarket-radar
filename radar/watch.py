@@ -2,6 +2,7 @@
 
 watchlist.json (racine du dépôt) : {"0xadresse": {"name": "pseudo", "note": "pourquoi on le suit"}, ...}
 "until": "AAAA-MM-JJ" (facultatif) : dernier jour de surveillance, heure de Paris ; ensuite le compte est ignoré.
+"min_cash": 10 (facultatif) : seuil d'alerte en $ pour ce compte, à la place de WATCH_MIN_CASH.
 Au premier passage, l'historique existant n'est pas envoyé : on part de l'instant présent.
 """
 from __future__ import annotations
@@ -25,7 +26,7 @@ def load(path: Path = WATCHLIST) -> dict[str, dict]:
         return {}
 
 
-def summarize(acts: list[dict], since: int) -> list[dict]:
+def summarize(acts: list[dict], since: int, min_cash: float | None = None) -> list[dict]:
     """Trades postérieurs à since, regroupés par marché, issue et sens (les petits ordres d'un même achat ensemble)."""
     out: dict[tuple, dict] = {}
     for a in acts:
@@ -45,7 +46,8 @@ def summarize(acts: list[dict], since: int) -> list[dict]:
         g["shares"] += shares
         g["fills"] += 1
         g["first"], g["last"] = min(g["first"], ts), max(g["last"], ts)
-    return sorted((g for g in out.values() if g["cash"] >= config.WATCH_MIN_CASH), key=lambda g: g["first"])
+    floor = config.WATCH_MIN_CASH if min_cash is None else min_cash
+    return sorted((g for g in out.values() if g["cash"] >= floor), key=lambda g: g["first"])
 
 
 def message(wallet: str, info: dict, moves: list[dict]) -> str:
@@ -80,7 +82,7 @@ def check(seen: dict, now: int, fetch=None, watchlist: dict | None = None) -> li
             continue
         newest = max([pm._ts(pm._pick(a, "timestamp", default=0)) for a in acts] + [last or 0])
         if last is not None:
-            moves = summarize(acts, last)
+            moves = summarize(acts, last, info.get("min_cash"))
             if moves:
                 out.append((key, message(wallet, info, moves)))
         seen[key] = {"ts": now, "last": newest if last is not None else max(newest, now)}

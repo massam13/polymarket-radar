@@ -34,6 +34,13 @@ class TestComptesSurveilles(unittest.TestCase):
         moves = watch.summarize([act(10, 800, 0.2, side="SELL"), act(11, 20, 0.05)], 0)
         self.assertEqual([m["side"] for m in moves], ["SELL"])
 
+    def test_seuil_propre_a_un_compte(self):
+        acts = [act(10, 12, 0.4), act(11, 5, 0.4, outcome="No")]
+        self.assertEqual(watch.summarize(acts, 0), [])  # 12 $ < 50 $ par défaut
+        self.assertEqual([m["cash"] for m in watch.summarize(acts, 0, 10)], [12])
+        seen = {f"watch:{W}": {"last": 0}}
+        self.assertEqual(len(watch.check(seen, 100, lambda w: acts, {W: {"name": "p", "min_cash": 10}})), 1)
+
 
 class TestBandeauSurveille(unittest.TestCase):
     def test_alerte_d_un_compte_surveille(self):

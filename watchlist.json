@@ -9,14 +9,17 @@
   },
   "0xe8ca3f758c93f44f3ec210542ab78afb7c0bcccb": {
     "name": "Parkan312",
-    "note": "copie : 65 % de réussite à 47¢ moy. sur 312 paris (sport de niche, surtout avant match), mise ~12 $"
+    "note": "copie : 65 % de réussite à 47¢ moy. sur 312 paris (sport de niche, surtout avant match), mise ~12 $",
+    "min_cash": 10
   },
   "0xa2770432a5e6bd24c347c976b0d815db1f2c1182": {
     "name": "0xA2770432",
-    "note": "copie : 64 % de réussite à 48¢ moy. sur 121 paris (IA, tech, SpaceX), mise ~140 $"
+    "note": "copie : 64 % de réussite à 48¢ moy. sur 121 paris (IA, tech, SpaceX), mise ~140 $",
+    "min_cash": 10
   },
   "0x77266604e63f5caf08d19caebae0c563ce064aee": {
     "name": "0x77266604",
-    "note": "copie : 62 % de réussite à 49¢ moy. sur 56 paris (CPI, GPU, TIME, politique), mise ~1 100 $"
+    "note": "copie : 62 % de réussite à 49¢ moy. sur 56 paris (CPI, GPU, TIME, politique), mise ~1 100 $",
+    "min_cash": 10
   }
 }
