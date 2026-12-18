@@ -26,7 +26,7 @@ def _curve(book: dict) -> list:
     pts, cum = [], 0.0
     for c in sorted(book["closed"], key=lambda c: c.get("closed_ts", 0)):
         cum += c["pnl"]
-        pts.append([c.get("closed_ts", 0), round(cum, 4)])
+        pts.append([c.get("closed_ts", 0), round(cum, 4), round(c["pnl"], 4), c.get("title", "")])
     return pts
 
 
@@ -109,7 +109,7 @@ PAGE = r"""<!DOCTYPE html>
 body { margin: 0; }
 .viz-root { background: var(--plane); color: var(--text-primary); min-height: 100vh;
   font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 24px; }
-.wrap { max-width: 1100px; margin: 0 auto; display: grid; gap: 16px; }
+.wrap { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
 h1 { font-size: 20px; margin: 0; font-weight: 650; }
 h2 { font-size: 15px; margin: 0 0 12px; font-weight: 600; }
@@ -119,7 +119,7 @@ h2 { font-size: 15px; margin: 0 0 12px; font-weight: 600; }
 .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 .banner { padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-1);
   border-left: 4px solid var(--warning); }
-.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px; min-width: 0; }
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
 .kpi .label { color: var(--text-secondary); font-size: 13px; }
 .kpi .value { font-size: 28px; font-weight: 650; margin-top: 2px; }
@@ -140,9 +140,9 @@ a { color: inherit; text-decoration-color: var(--axis); text-underline-offset: 2
 .btn.go { background: var(--series-2); border-color: var(--series-2); color: #ffffff; }
 .btn:disabled { opacity: .5; cursor: default; }
 .chart { position: relative; }
-.chart svg { width: 100%; height: auto; display: block; }
+.chart svg { display: block; max-width: 100%; }
 .tip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
-  border-radius: 8px; padding: 6px 10px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.12); display: none; white-space: nowrap; }
+  border-radius: 8px; padding: 6px 10px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.12); display: none; max-width: 340px; }
 .legend { display: flex; gap: 16px; font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { width: 14px; height: 2px; display: inline-block; }
@@ -246,56 +246,69 @@ if (!SIM) {
 }
 app.append(kpis);
 
-// ---- courbe du résultat cumulé (marches : il ne change qu'à la fin d'un pari)
+// ---- courbe du résultat cumulé (marches : il ne change qu'à la fin d'un pari), dessinée à la taille réelle
 function chart(pts) {
   const card = el("div", { class: "card" }, el("h2", {}, "Résultat cumulé des paris terminés"));
   if (!pts.length) { card.append(el("div", { class: "empty" }, "Pas encore de pari terminé : la courbe apparaîtra au premier résultat.")); return card; }
-  const W = 760, H = 260, m = { l: 56, r: 96, t: 12, b: 28 };
-  let x0 = pts[0][0], x1 = Math.max(D.now, pts[pts.length - 1][0]);
-  if (x1 - x0 < 3600) x0 = x1 - 3600;
-  const vals = pts.map(p => p[1]).concat([0]);
-  let y0 = Math.min(...vals), y1 = Math.max(...vals);
-  const span = Math.max(1, y1 - y0), stepY = [0.5, 1, 2, 5, 10, 20, 50, 100].find(s => span / s <= 5) || 200;
-  y0 = Math.floor(y0 / stepY) * stepY; y1 = Math.ceil(y1 / stepY) * stepY; if (y1 === y0) y1 = y0 + stepY;
-  const X = t => m.l + (t - x0) / (x1 - x0) * (W - m.l - m.r), Y = v => m.t + (y1 - v) / (y1 - y0) * (H - m.t - m.b);
+  const H = 220, m = { l: 58, r: 70, t: 14, b: 26 };
   const NS = "http://www.w3.org/2000/svg", s = (tag, a) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); return n; };
-  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Résultat cumulé en dollars au fil du temps" });
-  for (let v = y0; v <= y1 + 1e-9; v += stepY) {
-    svg.append(s("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: Math.abs(v) < 1e-9 ? "var(--axis)" : "var(--grid)", "stroke-width": 1 }));
-    const t = s("text", { x: m.l - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 11, fill: "var(--text-secondary)" });
-    t.textContent = (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toLocaleString("fr-FR") + " $"; svg.append(t);
-  }
+  const box = el("div", { class: "chart" }), tip = el("div", { class: "tip" });
+  const first = pts[0][0], x1 = Math.max(D.now, pts[pts.length - 1][0]);
+  const x0 = first - Math.max(600, (x1 - first) * 0.04);  // un peu d'air avant le premier pari
+  const vals = pts.map(p => p[1]).concat([0]);
+  const lo = Math.min(...vals), hi = Math.max(...vals), span = Math.max(hi - lo, 0.1);
+  const stepY = [0.02, 0.05, 0.1, 0.2, 0.25, 0.5, 1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000].find(v => span / v <= 4) || 2000;
+  const y0 = Math.floor(lo / stepY - 1e-9) * stepY, y1 = Math.max(Math.ceil(hi / stepY + 1e-9) * stepY, y0 + stepY);
+  const dec = stepY < 1 ? 2 : 0;
+  const fmt = v => (v > 1e-9 ? "+" : v < -1e-9 ? "−" : "") + Math.abs(v).toLocaleString("fr-FR", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + " $";
   const short = x1 - x0 < 3 * 86400;
-  for (let i = 0; i <= 4; i++) {
-    const t0 = x0 + (x1 - x0) * i / 4, t = s("text", { x: X(t0), y: H - 8, "text-anchor": i === 0 ? "start" : i === 4 ? "end" : "middle", "font-size": 11, fill: "var(--text-secondary)" });
-    t.textContent = new Date(t0 * 1000).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: short ? "2-digit" : undefined, minute: short ? "2-digit" : undefined });
-    svg.append(t);
-  }
-  const at = t => { let v = 0; for (const p of pts) if (p[0] <= t) v = p[1]; return v; };
-  let d = `M${X(x0)},${Y(0)}`;
-  for (const [t, v] of pts) d += `H${X(t)}V${Y(v)}`;
-  d += `H${X(x1)}`;
-  svg.append(s("path", { d, fill: "none", stroke: COLOR, "stroke-width": 2, "stroke-linejoin": "round" }));
-  const last = pts[pts.length - 1][1];
-  const lb = s("text", { x: X(x1) + 6, y: Y(last) + 4, "font-size": 12, fill: "var(--text-primary)" });
-  lb.textContent = usd(last, true); svg.append(lb);
-  const cross = s("line", { y1: m.t, y2: H - m.b, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" }); svg.append(cross);
-  const hit = s("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent" }); svg.append(hit);
-  const box = el("div", { class: "chart" }, svg), tip = el("div", { class: "tip" }); box.append(tip);
-  const times = pts.map(p => p[0]);
-  hit.addEventListener("pointermove", e => {
-    const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * W;
-    const t = times.reduce((b, c) => Math.abs(X(c) - px) < Math.abs(X(b) - px) ? c : b, times[0]);
-    cross.setAttribute("x1", X(t)); cross.setAttribute("x2", X(t)); cross.setAttribute("visibility", "visible");
-    tip.replaceChildren(el("div", { class: "muted" }, when(t)), el("div", {}, "Résultat cumulé : " + usd(at(t), true)));
-    tip.style.display = "block";
-    const left = X(t) / W * r.width; tip.style.left = Math.min(left + 12, r.width - tip.offsetWidth) + "px"; tip.style.top = "8px";
-  });
-  hit.addEventListener("pointerleave", () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); });
+  const draw = () => {
+    const W = Math.max(320, box.clientWidth || 760);
+    const X = t => m.l + (t - x0) / (x1 - x0) * (W - m.l - m.r), Y = v => m.t + (y1 - v) / (y1 - y0) * (H - m.t - m.b);
+    const svg = s("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Résultat cumulé en dollars au fil du temps" });
+    for (let v = y0; v <= y1 + 1e-9; v += stepY) {
+      const zero = Math.abs(v) < 1e-9;
+      svg.append(s("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: zero ? "var(--axis)" : "var(--grid)", "stroke-width": 1 }));
+      const t = s("text", { x: m.l - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 11, fill: "var(--text-secondary)" });
+      t.textContent = fmt(v); svg.append(t);
+    }
+    const ticks = Math.max(2, Math.min(5, Math.floor((W - m.l - m.r) / 140)));
+    for (let i = 0; i <= ticks; i++) {
+      const t0 = x0 + (x1 - x0) * i / ticks, t = s("text", { x: X(t0), y: H - 6, "text-anchor": i === 0 ? "start" : i === ticks ? "end" : "middle", "font-size": 11, fill: "var(--text-secondary)" });
+      t.textContent = new Date(t0 * 1000).toLocaleString("fr-FR", short ? { hour: "2-digit", minute: "2-digit" } : { day: "2-digit", month: "2-digit" });
+      svg.append(t);
+    }
+    let d = `M${X(x0)},${Y(0)}`;
+    for (const [t, v] of pts) d += `H${X(t)}V${Y(v)}`;
+    d += `H${X(x1)}`;
+    svg.append(s("path", { d: d + `V${Y(0)}Z`, fill: COLOR, "fill-opacity": 0.10, stroke: "none" }));
+    svg.append(s("path", { d, fill: "none", stroke: COLOR, "stroke-width": 2, "stroke-linejoin": "round" }));
+    for (const [t, v, pnl] of pts)
+      svg.append(s("circle", { cx: X(t), cy: Y(v), r: 4, fill: pnl > 0 ? "var(--up)" : pnl < 0 ? "var(--down)" : "var(--axis)", stroke: "var(--surface-1)", "stroke-width": 2 }));
+    const last = pts[pts.length - 1][1];
+    const lb = s("text", { x: X(x1) + 8, y: Y(last) + 4, "font-size": 12, "font-weight": 600, fill: "var(--text-primary)" });
+    lb.textContent = usd(last, true); svg.append(lb);
+    const cross = s("line", { y1: m.t, y2: H - m.b, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" }); svg.append(cross);
+    const hit = s("rect", { x: m.l, y: 0, width: W - m.l - m.r, height: H, fill: "transparent" }); svg.append(hit);
+    hit.addEventListener("pointermove", e => {
+      const px = e.clientX - svg.getBoundingClientRect().left;
+      const p = pts.reduce((b, c) => Math.abs(X(c[0]) - px) < Math.abs(X(b[0]) - px) ? c : b, pts[0]);
+      cross.setAttribute("x1", X(p[0])); cross.setAttribute("x2", X(p[0])); cross.setAttribute("visibility", "visible");
+      tip.replaceChildren(el("div", { class: "muted" }, when(p[0])), p[3] ? el("div", {}, p[3]) : "",
+        el("div", {}, "Ce pari : ", el("b", { class: tone(p[2]) }, usd(p[2], true)), " · cumul : ", el("b", {}, usd(p[1], true))));
+      tip.style.display = "block";
+      tip.style.left = Math.max(0, Math.min(X(p[0]) + 12, W - tip.offsetWidth)) + "px"; tip.style.top = "8px";
+    });
+    hit.addEventListener("pointerleave", () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); });
+    box.replaceChildren(svg, tip);
+  };
+  let lastW = 0;
+  new ResizeObserver(() => { if (box.clientWidth && box.clientWidth !== lastW) { lastW = box.clientWidth; draw(); } }).observe(box);
   card.append(box);
   card.append(el("details", {}, el("summary", {}, "Voir les valeurs"),
-    el("div", { class: "scroll" }, el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Date"), el("th", { class: "num" }, "Résultat cumulé"))),
-      el("tbody", {}, ...pts.map(([t, v]) => el("tr", {}, el("td", {}, when(t)), el("td", { class: "num" }, usd(v, true)))))))));
+    el("div", { class: "scroll" }, el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Date"), el("th", {}, "Pari"), el("th", { class: "num" }, "Résultat"), el("th", { class: "num" }, "Cumul"))),
+      el("tbody", {}, ...pts.map(([t, v, pnl, title]) => el("tr", {}, el("td", {}, when(t)), el("td", {}, title || "—"),
+        el("td", { class: "num " + tone(pnl) }, usd(pnl, true)), el("td", { class: "num" }, usd(v, true)))))))));
   return card;
 }
 
