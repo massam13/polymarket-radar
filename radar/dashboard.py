@@ -37,7 +37,7 @@ def _log_for(lines: list[str], book: str) -> list[str]:
 
 
 def build(st: dict, now: int, book: str, live: bool, stopped: bool, prices: dict, settings: dict,
-          spent_today: float, ui_token: str = "", scouting: dict | None = None) -> dict:
+          spent_today: float, ui_token: str = "", scouting: dict | None = None, odds: dict | None = None) -> dict:
     b = st["books"][book]
     stats = st["stats"]
     lags = stats.get("lags", []) if book == "sim" else stats.get("live_lags", [])
@@ -57,7 +57,7 @@ def build(st: dict, now: int, book: str, live: bool, stopped: bool, prices: dict
                         "lag": statistics.median(mine) if mine else None, "card": cards.get(wallet)})
     opened = [{"leader": p["leader"], "title": p["title"], "slug": p["event_slug"], "outcome": p["outcome"],
                "cost": p["cost"], "shares": p["shares"], "paid": p["cost"] / p["shares"] if p["shares"] else 0,
-               "leader_price": p.get("leader_price"), "bid": prices.get(p["token"]), "buys": p.get("buys", 1),
+               "leader_price": p.get("leader_price"), "bid": prices.get(p["token"]), "odds": (odds or {}).get(p["token"]), "buys": p.get("buys", 1),
                "ts": p.get("ts", 0), "sell_floor": p.get("sell_floor")}
               for p in sorted(b["open"].values(), key=lambda p: -p.get("ts", 0))]
     closed = sorted(({"leader": c["leader"], "title": c["title"], "slug": c["event_slug"], "outcome": c["outcome"],
@@ -75,8 +75,8 @@ def build(st: dict, now: int, book: str, live: bool, stopped: bool, prices: dict
 
 def render(st: dict, now: int, book: str = "sim", live: bool = False, stopped: bool = False,
            prices: dict | None = None, settings: dict | None = None, spent_today: float = 0.0, ui_token: str = "",
-           scouting: dict | None = None) -> str:
-    data = build(st, now, book, live, stopped, prices or {}, settings or {"leaders": {}}, spent_today, ui_token, scouting)
+           scouting: dict | None = None, odds: dict | None = None) -> str:
+    data = build(st, now, book, live, stopped, prices or {}, settings or {"leaders": {}}, spent_today, ui_token, scouting, odds)
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     return PAGE.replace("/*DATA*/null", blob)
 
@@ -376,21 +376,26 @@ const skipCard = el("div", { class: "card" }, el("h2", {}, "Ordres non copiés")
      "Règles : ordre ≥ " + D.settings.min_cash + " $, entre " + Math.round(((D.settings || {}).min_price || .2) * 100) + " et " + Math.round(((D.settings || {}).max_price || .7) * 100) +
      "¢, vu moins de " + D.settings.max_lag + " s après lui, match pas commencé ; écart de prix max " + Math.round(D.settings.slippage * 100) + "¢ à l'achat comme à la vente." +
      (SIM ? "" : " Réel : " + D.settings.stake + " $ par mise, " + D.settings.max_day + " $ par jour au maximum.")));
-app.append(chart(D.curve), leaders, scoutCard, skipCard);
 
 // ---- positions en cours
-const openCard = el("div", { class: "card" }, el("h2", {}, "Paris en cours (" + D.open.length + ")"));
+const pctOf = v => v == null ? "—" : Math.round(v * 100) + " %";
+const openCard = el("div", { class: "card" }, el("h2", {}, "Paris en cours (" + D.open.length + ")"),
+  el("div", { class: "muted", style: "font-size:13px;margin-bottom:10px" },
+    "Notre pari : l'issue achetée. Payé : notre prix d'achat. Cote actuelle : la probabilité affichée par Polymarket " +
+    "(en vert si elle a monté depuis notre achat). Revente : ce qu'un acheteur paierait tout de suite. Rafraîchi toutes les minutes."));
 if (!D.open.length) openCard.append(el("div", { class: "empty" }, "Aucun pari en cours."));
 else openCard.append(el("div", { class: "scroll" }, el("table", {},
-  el("thead", {}, el("tr", {}, ...["Compte", "Marché", "Issue", "Misé", "Prix payé", "Son prix", "Revente", "Latent", "Depuis"].map((h, i) => el("th", { class: i > 2 ? "num" : "" }, h)))),
+  el("thead", {}, el("tr", {}, ...["Compte", "Marché", "Notre pari", "Misé", "Payé", "Cote actuelle", "Son prix", "Revente", "Latent", "Depuis"].map((h, i) => el("th", { class: i > 2 ? "num" : "" }, h)))),
   el("tbody", {}, ...D.open.map(p => { const lat = p.bid == null ? null : p.shares * p.bid - p.cost;
     return el("tr", {}, el("td", {}, p.leader), el("td", {}, link(p.slug, p.title),
         p.sell_floor ? el("div", { class: "muted", style: "font-size:12px" }, "⏳ vente en attente (≥ " + cents(p.sell_floor) + ")") : null),
       el("td", {}, p.outcome), el("td", { class: "num" }, usd(p.cost) + (p.buys > 1 ? " (" + p.buys + "×)" : "")),
-      el("td", { class: "num" }, cents(p.paid)), el("td", { class: "num" }, cents(p.leader_price)),
-      el("td", { class: "num" }, cents(p.bid)), el("td", { class: "num " + (lat == null ? "" : tone(lat)) }, lat == null ? "—" : usd(lat, true)),
+      el("td", { class: "num" }, pctOf(p.paid)),
+      el("td", { class: "num " + (p.odds == null ? "" : tone(Math.round(p.odds * 100) - Math.round(p.paid * 100))) }, el("b", {}, pctOf(p.odds))),
+      el("td", { class: "num" }, pctOf(p.leader_price)),
+      el("td", { class: "num" }, pctOf(p.bid)), el("td", { class: "num " + (lat == null ? "" : tone(lat)) }, lat == null ? "—" : usd(lat, true)),
       el("td", { class: "num" }, when(p.ts))); })))));
-app.append(openCard);
+app.append(chart(D.curve), openCard, leaders, scoutCard, skipCard);
 
 // ---- terminés + journal
 const doneCard = el("div", { class: "card" }, el("h2", {}, "Derniers paris terminés"));

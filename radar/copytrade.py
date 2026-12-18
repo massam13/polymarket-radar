@@ -491,15 +491,31 @@ def run(now: int | None = None) -> list[str]:
     return msgs
 
 
+ODDS: dict[str, float] = {}  # cote affichée par Polymarket de chaque issue détenue (remplie par marks)
+
+
+def odds_of(bk: dict) -> float | None:
+    """Cote comme Polymarket l'affiche : milieu entre acheteur et vendeur, ou dernier prix payé si l'écart dépasse 10¢."""
+    bids = [float(x["price"]) for x in bk.get("bids", [])]
+    asks = [float(x["price"]) for x in bk.get("asks", [])]
+    if bids and asks and min(asks) - max(bids) <= 0.10 + 1e-9:
+        return round((max(bids) + min(asks)) / 2, 4)
+    last = bk.get("last_trade_price")
+    return float(last) if last not in (None, "") else None
+
+
 def marks(st: dict, cache: dict, now: int, get_book=None) -> dict:
-    """Meilleur prix acheteur de chaque issue détenue (valeur de revente), rafraîchi toutes les 60 s."""
+    """Meilleur prix acheteur de chaque issue détenue (valeur de revente), rafraîchi toutes les 60 s.
+    Met aussi à jour ODDS, la cote affichée de chacune."""
     get_book = get_book or book
     tokens = {p["token"] for b in ("sim", "live") for p in st["books"][b]["open"].values()}
     for t in tokens:
         if now - cache.get(t, (0, None))[0] >= 60:
             try:
-                bids = [float(x["price"]) for x in get_book(t).get("bids", [])]
+                bk = get_book(t)
+                bids = [float(x["price"]) for x in bk.get("bids", [])]
                 cache[t] = (now, max(bids) if bids else 0.0)
+                ODDS[t] = odds_of(bk)
             except Exception:
                 pass
     return {t: v for t, (_, v) in cache.items() if t in tokens}
@@ -516,7 +532,7 @@ def write_dashboard(st: dict, now: int, live: bool, prices: dict, folder: Path |
         path = folder / name
         tmp = path.with_suffix(".tmp")
         tmp.write_text(dashboard.render(st, now, book=b, live=live, stopped=STOP_FLAG.exists(), prices=prices,
-                                        settings=settings, spent_today=live_spent_today(st, now),
+                                        odds=ODDS, settings=settings, spent_today=live_spent_today(st, now),
                                         ui_token=control.token(folder), scouting=scouting), encoding="utf-8")
         tmp.replace(path)
     (folder / "tableau.html").unlink(missing_ok=True)  # ancienne page unique
