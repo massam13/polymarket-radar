@@ -59,6 +59,22 @@ class TestCopie(unittest.TestCase):
         self.assertAlmostEqual(pos["cost"], 2.0)
         self.assertEqual(self.st["books"]["live"]["open"], {})  # pas de réel sans trader
 
+    def test_tes_propres_ordres(self):
+        """Tes achats et ventes sont annoncés (👤), une fois chacun ; ceux du bot (1 $) ne le sont pas deux fois."""
+        me = [act(NOW - 4000, 20, 0.4, token="OLD")]
+        self.assertEqual(ct.my_trades(NOW - 60, self.st, "0xme", fetch=lambda w: me), [])  # premier passage
+        buy = act(NOW - 5, 25, 0.5, token="M1")
+        [msg] = ct.my_trades(NOW, self.st, "0xme", fetch=lambda w: [buy] + me)
+        self.assertIn("Achat", msg)
+        self.assertIn("25.00 $", msg)
+        self.assertEqual(ct.my_trades(NOW + 30, self.st, "0xme", fetch=lambda w: [buy] + me), [])  # pas deux fois
+        sell = act(NOW + 40, 30, 0.6, side="SELL", token="M1")
+        [msg] = ct.my_trades(NOW + 60, self.st, "0xme", fetch=lambda w: [sell, buy] + me)
+        self.assertIn("Vente", msg)
+        ct.mark_bot(self.st, "B1", NOW + 70)  # ordre réel du bot sur B1
+        bot = act(NOW + 70, 1, 0.5, token="B1")
+        self.assertEqual(ct.my_trades(NOW + 90, self.st, "0xme", fetch=lambda w: [bot, sell, buy] + me), [])
+
     def test_filtres(self):
         cases = [act(NOW - 4, 5, 0.48), act(NOW - 4, 50, 0.85, token="T2"), act(NOW - 4, 50, 0.10, token="T3"),
                  act(NOW - 100, 50, 0.48, token="T4")]  # petite mise, prix hors 20–70¢ (×2), vu 100 s après

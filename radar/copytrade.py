@@ -228,6 +228,38 @@ def live_spent_today(st: dict, now: int) -> float:
     return float(st["day"].get(day_key(now), {}).get("live_spent", 0.0))
 
 
+MY_EVERY = 30  # s entre deux regards sur ton propre portefeuille
+
+
+def my_trades(now: int, st: dict, wallet: str, fetch=None) -> list[str]:
+    """Tes propres achats et ventes sur Polymarket (pas ceux du bot) : un message Telegram par ordre."""
+    fetch = fetch or (lambda w: pm._rows(pm.get(pm.DATA, "/v2/activity", {"user": w, "limit": 50}))[0])
+    mine = st.setdefault("mine", {})
+    acts = [a for a in fetch(wallet) if str(a.get("type", "")).upper() == "TRADE"]
+    seen = set(mine.get("ids", []))
+    last = mine.get("last")
+    fresh = [a for a in acts if fill_id(a) not in seen and (last is None or pm._ts(a.get("timestamp")) > last - 600)]
+    mine["ids"] = [fill_id(a) for a in acts]  # les 50 dernières suffisent : l'API les rend des plus récentes aux plus anciennes
+    mine["last"] = max([pm._ts(a.get("timestamp")) for a in acts] + [last or 0, now if last is None else 0])
+    if last is None:
+        return []  # premier passage : on part de maintenant
+    bot = st.get("bot_orders", [])
+    msgs = []
+    for mv in group(fresh):
+        # ordre passé par le bot (déjà annoncé par 🤖) : même issue, petite mise, moins de 5 min d'écart
+        if mv["cash"] <= STAKE * 1.6 and any(t == mv["token"] and abs(ts - mv["last"]) < 300 for t, ts in bot):
+            continue
+        verb = "Achat" if mv["side"] == "BUY" else "Vente"
+        msgs.append(f"👤 <b>Ton ordre · {verb}</b> « {html.escape(mv['outcome'])} » {mv['cash']:.2f} $ à {mv['price']:.0%} "
+                    f"({mv['shares']:.2f} parts)\n{link(mv['event_slug'], mv['title'])}")
+    return msgs
+
+
+def mark_bot(st: dict, token: str, now: int) -> None:
+    """Retient les ordres réels du bot (30 min) pour ne pas les annoncer une 2e fois comme les tiens."""
+    st["bot_orders"] = [o for o in st.get("bot_orders", []) if o[1] > now - 1800] + [[token, now]]
+
+
 def link(slug: str, title: str) -> str:
     return f'<a href="https://polymarket.com/event/{html.escape(slug)}">{html.escape(title)}</a>'
 
@@ -314,6 +346,7 @@ def copy_buy(now, st, wallet, name, mv, get_market, get_book, trader) -> list[st
     d = st["day"].setdefault(day_key(now), {})
     d["live_spent"] = round(d.get("live_spent", 0.0) + lspent, 4)
     add(st["books"]["live"]["open"], key, base, lshares, lspent, mv["price"])
+    mark_bot(st, mv["token"], now)
     note(st, now, f"réel : achat {lspent:.2f} $ ({lshares:.2f} parts)")
     st["stats"]["live_lags"].append([now, name, now - mv["last"]])
     return [f"🤖 <b>Copie de {html.escape(name)}</b> : achat « {html.escape(mv['outcome'])} » {lspent:.2f} $ à {lspent / lshares:.0%}"
@@ -366,6 +399,8 @@ def sell(now, st, book_name, key, floor, get_book, trader, why) -> list[str]:
         return []
     part = min(1.0, sold / pos["shares"])
     cost = pos["cost"] * part
+    if book_name == "live":
+        mark_bot(st, pos["token"], now)
     st["books"][book_name]["closed"].append(dict(pos, shares=sold, cost=cost, proceeds=got, pnl=got - cost,
                                                  closed_ts=now, how="vendu"))
     if part >= 0.999:
@@ -542,7 +577,8 @@ def write_dashboard(st: dict, now: int, live: bool, prices: dict, folder: Path |
 
 def loop() -> int:
     """Tourne en continu (service launchd KeepAlive). Sort pour être relancé quand il faut relire le trousseau."""
-    st, trader, written, cache, drawn, polled, scouted = load_state(), None, "", {}, 0, 0, 0
+    st, trader, written, cache, drawn, polled, scouted, watched = load_state(), None, "", {}, 0, 0, 0, 0
+    my_wallet = os.environ.get("MY_WALLET", "").strip().lower()  # ton portefeuille Polymarket (adresse publique)
     control.serve(STATE_DIR, LIVE_FLAG, STOP_FLAG)  # tableaux + bouton sur http://127.0.0.1:8790
     print(f"{time.strftime('%d/%m %H:%M:%S')} [copie] démarrage, un regard toutes les {POLL} s", flush=True)
     if not control.remote(STATE_DIR) and os.environ.get("TELEGRAM_BOT_TOKEN"):
@@ -588,6 +624,13 @@ def loop() -> int:
                     live = LIVE_FLAG.exists()
             except Exception as e:
                 print(f"::warning title=Commandes Telegram KO::{type(e).__name__}: {e}"[:300], flush=True)
+        if my_wallet and not control.remote(STATE_DIR) and now - watched >= MY_EVERY:
+            watched = now
+            try:  # tes propres ordres, un seul Mac prévient (celui qui passe les ordres)
+                for text in my_trades(now, st, my_wallet):
+                    notify.send(text, as_html=True)
+            except Exception as e:
+                print(f"::warning title=Tes ordres KO::{type(e).__name__}: {e}"[:300], flush=True)
         if STOP_FLAG.exists():
             time.sleep(POLL)
             continue

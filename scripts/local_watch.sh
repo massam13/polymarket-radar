@@ -9,6 +9,9 @@ export TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID
 cd "$(dirname "$0")" || exit 1
 [ -d radar ] || cd ..  # lancé depuis le dépôt (scripts/) plutôt que depuis la copie installée
 if [ "$1" = "copy" ]; then
+  # Adresse publique de ton portefeuille (pas la clé) : pour te prévenir de tes propres ordres.
+  MY_WALLET="$(/usr/bin/security find-generic-password -s polymarket-radar -a poly_funder -w 2>/dev/null)"
+  export MY_WALLET
   # Mode réel : la clé du portefeuille n'est lue que si Tim a créé le fichier COPY_LIVE.
   if [ -f "$STATE/COPY_LIVE" ]; then
     POLY_PRIVATE_KEY="$(/usr/bin/security find-generic-password -s polymarket-radar -a poly_private_key -w 2>/dev/null)"
