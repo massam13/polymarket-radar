@@ -1,9 +1,9 @@
 """Repérage de comptes à copier, au même profil que ceux déjà suivis, et fiche de chaque compte.
 
 Fiche d'un compte (30 derniers jours, données publiques Polymarket) : nombre d'ordres, marchés joués (positions
-différentes achetées), positions terminées et part de gagnantes, rentabilité (gains ÷ sommes misées sur ces
-positions terminées), rentabilité copiable (la même, sur ses seules positions achetées entre 20 et 70 %,
-celles que le bot copie), mise moyenne et médiane, gains, dernier pari, sujets favoris.
+différentes achetées), positions terminées et part de gagnantes, rentabilité avec 1 $ misé sur chacune de ses positions terminées (moyenne des gains
+÷ mise de chaque position, comme le bot qui mise pareil partout), rentabilité copiable (la même, sur ses seules
+positions achetées entre 20 et 70 %, celles que le bot copie), mise moyenne et médiane, gains, dernier pari, sujets favoris.
 
 Profil recherché (celui de Parkan312, 0xA2770432 et 0x77266604) : rentable sur 30 jours, au moins 65 % de paris
 gagnants sur au moins 20 paris réglés, actif presque tous les jours, mise médiane de particulier (5 à 500 $, pas
@@ -26,9 +26,10 @@ from pathlib import Path
 from . import polymarket as pm
 
 DAYS = 30
-VERSION = 4  # change quand la fiche change : le bot refait alors le repérage sans attendre 12 h
+VERSION = 6  # change quand la fiche change : le bot refait alors le repérage sans attendre 12 h
 REFRESH = 12 * 3600
 MAX_SHOWN = 25
+MAX_POSITIONS = 10000  # positions terminées lues par statut (Alpharo30 en a ~3 000 en 30 j ; 2 000 tronquait et faussait)
 COPY_MIN, COPY_MAX = 0.20, 0.70  # fourchette de prix copiée par le bot (copytrade.MIN_PRICE / MAX_PRICE)
 RULES = {"min_resolved": 20, "min_win": 0.65, "min_days": 15, "min_pnl": 0.0, "med_min": 5.0, "med_max": 500.0,
          "min_mid": 0.40, "max_idle_h": 48}
@@ -56,7 +57,7 @@ def card(wallet: str, now: int, get=pm.get) -> dict:
     cost: dict[str, float] = {}  # mise totale de chaque position terminée (parts achetées × prix moyen)
     copyable: set[str] = set()  # positions achetées en moyenne dans la fourchette copiée par le bot
     for status in ("CLOSED", "REDEEMABLE", "REDEEMABLE_LOST"):
-        for p in _pages("/v2/positions", 2000, get, user=wallet, status=status, start=since):
+        for p in _pages("/v2/positions", MAX_POSITIONS, get, user=wallet, status=status, start=since):
             tok = str(p.get("token_id"))
             settled[tok] = float(p.get("realized_pnl") or 0) if status == "CLOSED" \
                 else float(p.get("total_pnl") or p.get("realized_pnl") or 0)
@@ -64,7 +65,9 @@ def card(wallet: str, now: int, get=pm.get) -> dict:
             if COPY_MIN <= float(p.get("avg_price") or 0) <= COPY_MAX:
                 copyable.add(tok)
     topics = collections.Counter(_topic(a) for a in buys)
-    c_pnl, c_cost = sum(settled[t] for t in copyable), sum(cost[t] for t in copyable)
+    # rentabilité d'une mise de 1 $ sur chaque position (ce que fait le bot), et non pondérée par ses mises
+    per = {t: settled[t] / cost[t] for t in settled if cost.get(t, 0) > 0}
+    flat = lambda ts: round(sum(per[t] for t in ts) / len(ts), 4) if ts else None
     return {
         "wallet": wallet.lower(),
         "name": next((a.get("name") or a.get("pseudonym") for a in acts if a.get("name") or a.get("pseudonym")), None),
@@ -77,9 +80,9 @@ def card(wallet: str, now: int, get=pm.get) -> dict:
         "resolved": len(settled), "wins": sum(1 for v in settled.values() if v > 0),
         "pnl": round(sum(settled.values()), 2),
         "staked": round(sum(cost.values()), 2),
-        "roi": round(sum(settled.values()) / sum(cost.values()), 4) if sum(cost.values()) > 0 else None,
+        "roi": flat(list(per)),
         "copy_n": len(copyable), "copy_wins": sum(1 for t in copyable if settled[t] > 0),
-        "copy_roi": round(c_pnl / c_cost, 4) if c_cost > 0 else None,
+        "copy_roi": flat([t for t in per if t in copyable]),
         "last": max((pm._ts(a.get("timestamp")) for a in acts), default=0),
         "topics": [t for t, _ in topics.most_common(3) if t],
     }

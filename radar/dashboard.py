@@ -334,14 +334,15 @@ const cardCells = c => c ? [
     (c.copy_roi > 0 ? "+" : c.copy_roi < 0 ? "−" : "") + Math.abs(Math.round(c.copy_roi * 100)) + " % · " + c.copy_n + " paris"),
   el("td", { class: "num" }, money(c.avg) + " · méd. " + money(c.med)), el("td", { class: "num " + tone(c.pnl) }, (c.pnl > 0 ? "+" : "") + money(c.pnl)),
   el("td", { class: "num" }, ago(c.last))] : [el("td", { class: "num muted", colspan: 8 }, "fiche en cours de calcul")];
-const head30 = ["Ordres (" + D.scout.days + " j)", "Marchés joués", "Terminés · réussite", "Rentabilité", "Rentabilité copiable", "Mise moyenne", "Gains (" + D.scout.days + " j)", "Dernier pari"];
+const head30 = ["Ordres (" + D.scout.days + " j)", "Marchés joués", "Terminés · réussite", "Rentabilité (1 $ partout)", "Copiable (1 $, 20–70 %)", "Mise moyenne", "Gains (" + D.scout.days + " j)", "Dernier pari"];
 const leaders = el("div", { class: "card" }, el("h2", {}, "Par compte copié"),
   el("div", { class: "muted", style: "font-size:13px;margin-bottom:10px" },
     "Case cochée = compte copié. Leur activité sur Polymarket (" + D.scout.days + " derniers jours), puis ce que donnent nos copies. " +
     "Ordres : achats et ventes, un pari en compte souvent plusieurs. Marchés joués : positions différentes achetées. " +
     "Terminés : positions réglées ou revendues, avec la part de gagnantes. " +
-    "Rentabilité : gains de ces positions terminées ÷ sommes qu'il y avait misées (+10 % = 10 $ gagnés pour 100 $ misés). " +
-    "Rentabilité copiable : la même, sur ses seules positions achetées entre " + Math.round(((D.settings || {}).min_price || .2) * 100) + " et " +
+    "Rentabilité (1 $ partout) : ce qu'aurait rapporté 1 $ misé sur chacune de ses positions terminées, comme le fait le bot, " +
+    "quelle que soit sa propre mise (+10 % = 10 $ gagnés pour 100 $ misés). " +
+    "Copiable : la même, sur ses seules positions achetées entre " + Math.round(((D.settings || {}).min_price || .2) * 100) + " et " +
     Math.round(((D.settings || {}).max_price || .7) * 100) + " % (celles que le bot copie) : c'est le chiffre le plus proche de ce que rapporte sa copie."),
   el("div", { class: "scroll" }, el("table", {},
     el("thead", {}, el("tr", {}, el("th", {}, ""), el("th", {}, "Compte"), ...head30.map(h => el("th", { class: "num" }, h)),
