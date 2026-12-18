@@ -1,0 +1,344 @@
+"""Tableaux de bord de la copie de paris : deux pages HTML autonomes (simulation, réel), réécrites toutes les 15 s.
+
+Ouvrir : open "$HOME/Library/Application Support/polymarket-radar/tableau-simulation.html" (ou tableau-reel.html).
+Les données sont incluses dans la page ; les textes venant de Polymarket sont insérés en textContent, jamais en HTML.
+"""
+from __future__ import annotations
+
+import json
+import re
+import statistics
+
+FILES = {"sim": "tableau-simulation.html", "live": "tableau-reel.html"}
+
+
+def _book_stats(book: dict, prices: dict) -> dict:
+    closed, opn = book["closed"], book["open"]
+    staked = sum(c["cost"] for c in closed)
+    value = sum(p["shares"] * prices.get(p["token"], 0.0) for p in opn.values() if p["token"] in prices)
+    priced = all(p["token"] in prices for p in opn.values())
+    return {"closed": len(closed), "wins": sum(1 for c in closed if c["pnl"] > 0), "pnl": sum(c["pnl"] for c in closed),
+            "staked": staked, "open": len(opn), "open_cost": sum(p["cost"] for p in opn.values()),
+            "open_value": value if priced else None, "pending": sum(1 for p in opn.values() if p.get("sell_floor"))}
+
+
+def _curve(book: dict) -> list:
+    pts, cum = [], 0.0
+    for c in sorted(book["closed"], key=lambda c: c.get("closed_ts", 0)):
+        cum += c["pnl"]
+        pts.append([c.get("closed_ts", 0), round(cum, 4)])
+    return pts
+
+
+def _log_for(lines: list[str], book: str) -> list[str]:
+    """Journal d'une page : ses propres lignes et les lignes communes (ordres ignorés, erreurs)."""
+    other = "réel" if book == "sim" else "sim"
+    return [ln for ln in lines if not re.match(rf"^\S+ \S+ {other}\b", ln)]
+
+
+def build(st: dict, now: int, book: str, live: bool, stopped: bool, prices: dict, settings: dict,
+          spent_today: float, ui_token: str = "") -> dict:
+    b = st["books"][book]
+    stats = st["stats"]
+    lags = stats.get("lags", []) if book == "sim" else stats.get("live_lags", [])
+    skips = dict(stats.get("skips", {}))
+    if book == "live":
+        for k, v in stats.get("live_skips", {}).items():
+            skips[k] = skips.get(k, 0) + v
+    leaders = []
+    for wallet, name in settings["leaders"].items():
+        closed = [c for c in b["closed"] if c["wallet"] == wallet]
+        mine = [lag for _, who, lag in lags if who == name]
+        leaders.append({"name": name, "wallet": wallet, "copies": len(mine), "closed": len(closed),
+                        "wins": sum(1 for c in closed if c["pnl"] > 0), "pnl": sum(c["pnl"] for c in closed),
+                        "open": sum(1 for p in b["open"].values() if p["wallet"] == wallet),
+                        "lag": statistics.median(mine) if mine else None})
+    opened = [{"leader": p["leader"], "title": p["title"], "slug": p["event_slug"], "outcome": p["outcome"],
+               "cost": p["cost"], "shares": p["shares"], "paid": p["cost"] / p["shares"] if p["shares"] else 0,
+               "leader_price": p.get("leader_price"), "bid": prices.get(p["token"]), "buys": p.get("buys", 1),
+               "ts": p.get("ts", 0), "sell_floor": p.get("sell_floor")}
+              for p in sorted(b["open"].values(), key=lambda p: -p.get("ts", 0))]
+    closed = sorted(({"leader": c["leader"], "title": c["title"], "slug": c["event_slug"], "outcome": c["outcome"],
+                      "cost": c["cost"], "proceeds": c.get("proceeds", 0), "pnl": c["pnl"], "how": c.get("how", ""),
+                      "ts": c.get("closed_ts", 0)} for c in b["closed"]), key=lambda r: -r["ts"])[:50]
+    return {"book": book, "files": FILES, "ui_token": ui_token if book == "live" else "", "now": now, "live": live, "stopped": stopped, "spent_today": spent_today,
+            "settings": settings, "stats": _book_stats(b, prices), "curve": _curve(b),
+            "lag": statistics.median([lag for *_, lag in lags]) if lags else None, "copies": len(lags),
+            "skips": skips, "leaders": leaders, "open": opened, "closed": closed,
+            "log": _log_for(st["log"], book)[-40:][::-1]}
+
+
+def render(st: dict, now: int, book: str = "sim", live: bool = False, stopped: bool = False,
+           prices: dict | None = None, settings: dict | None = None, spent_today: float = 0.0, ui_token: str = "") -> str:
+    data = build(st, now, book, live, stopped, prices or {}, settings or {"leaders": {}}, spent_today, ui_token)
+    blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    return PAGE.replace("/*DATA*/null", blob)
+
+
+PAGE = r"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="15">
+<title>Copie de paris</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --plane: #f9f9f9; --surface-1: #ffffff; --text-primary: #191919; --text-secondary: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+  --series-1: #257de0; --series-2: #f47230;
+  --up: #006c10; --down: #c62f30; --good: #0aac23; --warning: #fbb315; --critical: #dc3c3d;
+  --meter-track: #cce3fd;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --plane: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --series-1: #338ced; --series-2: #e76624; --up: #53c556; --down: #eb6263; --meter-track: #0e3d7e;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root { background: var(--plane); color: var(--text-primary); min-height: 100vh;
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 24px; }
+.wrap { max-width: 1100px; margin: 0 auto; display: grid; gap: 16px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
+h1 { font-size: 20px; margin: 0; font-weight: 650; }
+h2 { font-size: 15px; margin: 0 0 12px; font-weight: 600; }
+.muted { color: var(--text-secondary); }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface-1); font-weight: 600; font-size: 13px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.banner { padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-1);
+  border-left: 4px solid var(--warning); }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.kpi .label { color: var(--text-secondary); font-size: 13px; }
+.kpi .value { font-size: 28px; font-weight: 650; margin-top: 2px; }
+.kpi .sub { color: var(--text-secondary); font-size: 13px; margin-top: 2px; }
+.up { color: var(--up); } .down { color: var(--down); }
+.meter { height: 8px; border-radius: 4px; background: var(--meter-track); margin-top: 8px; overflow: hidden; }
+.meter > i { display: block; height: 100%; background: var(--series-1); border-radius: 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; color: var(--text-secondary); font-weight: 500; padding: 6px 8px; border-bottom: 1px solid var(--axis); white-space: nowrap; }
+td { padding: 6px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+a { color: inherit; text-decoration-color: var(--axis); text-underline-offset: 2px; }
+.scroll { overflow-x: auto; }
+.control { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.control-act { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.btn { font: inherit; font-weight: 600; padding: 8px 16px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); }
+.btn.go { background: var(--series-2); border-color: var(--series-2); color: #ffffff; }
+.btn:disabled { opacity: .5; cursor: default; }
+.chart { position: relative; }
+.chart svg { width: 100%; height: auto; display: block; }
+.tip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.12); display: none; white-space: nowrap; }
+.legend { display: flex; gap: 16px; font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 14px; height: 2px; display: inline-block; }
+.empty { color: var(--text-secondary); padding: 24px 0; text-align: center; }
+details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px; margin-top: 10px; }
+.log { font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text-secondary); max-height: 320px; overflow: auto; }
+.grid2 { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+@media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } .viz-root { padding: 12px; } }
+</style>
+</head>
+<body>
+<div class="viz-root"><div class="wrap" id="app"></div></div>
+<script>
+const D = /*DATA*/null;
+const app = document.getElementById("app");
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") n.className = v; else if (k === "style") n.style.cssText = v; else n.setAttribute(k, v);
+  }
+  for (const k of kids) if (k !== null && k !== undefined) n.append(k instanceof Node ? k : document.createTextNode(String(k)));
+  return n;
+};
+const usd = (v, sign = false) => (sign && v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2).replace(".", ",") + " $";
+const pct = v => v == null ? "—" : Math.round(v * 100) + " %";
+const cents = v => v == null ? "—" : (v * 100).toFixed(1).replace(".", ",") + "¢";
+const tone = v => v > 0.005 ? "up" : v < -0.005 ? "down" : "";
+const when = ts => new Date(ts * 1000).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+const link = (slug, title) => { const a = el("a", { target: "_blank", rel: "noopener" }, title);
+  a.href = "https://polymarket.com/event/" + encodeURIComponent(slug); return a; };
+
+// ---- en-tête et état du bot
+const SIM = D.book === "sim", COLOR = SIM ? "var(--series-1)" : "var(--series-2)";
+const age = Math.max(0, Math.round(Date.now() / 1000 - D.now));
+const state = D.stopped ? ["En pause (fichier STOP)", "var(--warning)"]
+  : SIM ? ["Simulation · sans argent", "var(--series-1)"]
+  : D.live ? ["Réel activé", "var(--series-2)"] : ["Réel coupé", "var(--text-secondary)"];
+document.title = (SIM ? "Simulation" : "Réel") + " · copie de paris";
+const other = el("a", { href: location.protocol === "http:" ? (SIM ? "/reel" : "/") : (SIM ? D.files.live : D.files.sim) }, SIM ? "Voir le réel →" : "Voir la simulation →");
+app.append(el("header", {},
+  el("h1", {}, SIM ? "Copie de paris · Simulation" : "Copie de paris · Réel"),
+  el("span", { class: "pill" }, el("i", { class: "dot", style: "background:" + state[1] }), state[0]),
+  el("span", { class: "muted" }, "Mis à jour " + (age < 60 ? "il y a " + age + " s" : "le " + when(D.now)) +
+     " · un regard toutes les " + D.settings.poll + " s · page rechargée toutes les 15 s"),
+  el("span", { style: "margin-left:auto" }, other)));
+if (age > 90) app.append(el("div", { class: "banner" },
+  "⚠ Le bot ne s'est pas mis à jour depuis " + Math.round(age / 60) + " min : Mac en veille, éteint, ou service arrêté."));
+if (!SIM && !D.live && !D.stats.closed && !D.stats.open) app.append(el("div", { class: "banner", style: "border-left-color:var(--axis)" },
+  "Le mode réel est coupé : cette page se remplira quand tu l'activeras. En attendant, suis la simulation. " +
+  "Une fois activé : " + D.settings.stake + " $ par mise, " + D.settings.max_day + " $ par jour au maximum."));
+
+// ---- bouton marche / arrêt (page Réel, servie par le bot sur http://127.0.0.1:8790)
+if (!SIM) {
+  const served = location.protocol === "http:" && D.ui_token;
+  const msg = el("div", { class: "muted", style: "font-size:13px" });
+  const btn = el("button", { class: "btn" + (D.live ? "" : " go"), type: "button" }, D.live ? "Couper le réel" : "Lancer le réel");
+  const card = el("div", { class: "card control" },
+    el("div", {}, el("h2", { style: "margin:0 0 4px" }, D.live ? "Le réel est activé" : "Le réel est coupé"),
+      el("div", { class: "muted", style: "font-size:13px" }, D.live
+        ? "Chaque nouvel ordre des 3 comptes est copié avec " + D.settings.stake + " $ (au plus " + D.settings.max_day + " $ par jour). Couper n'annule pas les paris déjà pris."
+        : "Le lancer copie leurs prochains ordres avec de l'argent réel : " + D.settings.stake + " $ par mise, " + D.settings.max_day + " $ par jour au maximum. VPN allumé et Mac réveillé.")),
+    served ? el("div", { class: "control-act" }, btn, msg)
+           : el("div", { class: "muted", style: "font-size:13px" }, "Pour avoir le bouton, ouvre cette page via le bot : ",
+               el("a", { href: "http://127.0.0.1:8790/reel" }, "http://127.0.0.1:8790/reel")));
+  btn.addEventListener("click", async () => {
+    const on = !D.live;
+    if (on && prompt("Copie en RÉEL : " + D.settings.stake + " $ par mise, " + D.settings.max_day + " $ par jour au maximum.\nTape OUI pour lancer.") !== "OUI") {
+      msg.textContent = "Annulé, rien n'a changé."; return; }
+    if (!on && !confirm("Couper le réel ? La simulation continue, les paris déjà pris restent ouverts.")) return;
+    btn.disabled = true; msg.textContent = on ? "Lancement…" : "Arrêt…";
+    try {
+      const r = await fetch("/api/live", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ on, confirm: on ? "OUI" : "", token: D.ui_token }) });
+      const j = await r.json();
+      if (!j.ok) { msg.textContent = "⚠ " + (j.error || "refusé"); btn.disabled = false; return; }
+      msg.textContent = on ? "Réel activé. Le bot redémarre pour lire ta clé (~15 s), la page va se recharger." : "Réel coupé.";
+      setTimeout(() => location.reload(), on ? 20000 : 3000);
+    } catch (e) {
+      msg.textContent = "Le bot redémarre, la page va se recharger."; setTimeout(() => location.reload(), 15000);
+    }
+  });
+  app.append(card);
+}
+
+// ---- indicateurs
+const S = D.stats;
+const kpi = (label, value, sub, cls = "", extra = null) =>
+  el("div", { class: "card kpi" }, el("div", { class: "label" }, label), el("div", { class: "value " + cls }, value),
+     sub ? el("div", { class: "sub" }, sub) : null, extra);
+const roi = S.staked ? (S.pnl >= 0 ? "+" : "−") + Math.abs(Math.round(S.pnl / S.staked * 100)) + " % des mises · " : "";
+const kpis = el("div", { class: "kpis" },
+  kpi("Résultat", usd(S.pnl, true), S.closed ? roi + S.closed + " paris terminés" : "aucun pari terminé", tone(S.pnl)),
+  kpi("Taux de réussite", S.closed ? pct(S.wins / S.closed) : "—", S.closed ? S.wins + " gagnants sur " + S.closed : "en attente des premiers résultats"),
+  kpi("En cours", String(S.open), usd(S.open_cost) + " engagés" + (S.open_value == null ? "" : " · valeur de revente " + usd(S.open_value)) +
+      (S.pending ? " · " + S.pending + " ventes en attente" : "")),
+  kpi("Délai de copie", D.lag == null ? "—" : Math.round(D.lag) + " s", D.copies ? "médiane sur " + D.copies + " copies, après leur ordre" : "pas encore de copie"));
+if (!SIM) {
+  const share = Math.min(1, D.spent_today / D.settings.max_day);
+  kpis.append(kpi("Mises du jour", usd(D.spent_today), "sur " + D.settings.max_day + " $ max · " + D.settings.stake + " $ par mise", "",
+    el("div", { class: "meter", title: "Mises du jour" }, el("i", { style: "width:" + (share * 100) + "%" }))));
+}
+app.append(kpis);
+
+// ---- courbe du résultat cumulé (marches : il ne change qu'à la fin d'un pari)
+function chart(pts) {
+  const card = el("div", { class: "card" }, el("h2", {}, "Résultat cumulé des paris terminés"));
+  if (!pts.length) { card.append(el("div", { class: "empty" }, "Pas encore de pari terminé : la courbe apparaîtra au premier résultat.")); return card; }
+  const W = 760, H = 260, m = { l: 56, r: 96, t: 12, b: 28 };
+  let x0 = pts[0][0], x1 = Math.max(D.now, pts[pts.length - 1][0]);
+  if (x1 - x0 < 3600) x0 = x1 - 3600;
+  const vals = pts.map(p => p[1]).concat([0]);
+  let y0 = Math.min(...vals), y1 = Math.max(...vals);
+  const span = Math.max(1, y1 - y0), stepY = [0.5, 1, 2, 5, 10, 20, 50, 100].find(s => span / s <= 5) || 200;
+  y0 = Math.floor(y0 / stepY) * stepY; y1 = Math.ceil(y1 / stepY) * stepY; if (y1 === y0) y1 = y0 + stepY;
+  const X = t => m.l + (t - x0) / (x1 - x0) * (W - m.l - m.r), Y = v => m.t + (y1 - v) / (y1 - y0) * (H - m.t - m.b);
+  const NS = "http://www.w3.org/2000/svg", s = (tag, a) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); return n; };
+  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Résultat cumulé en dollars au fil du temps" });
+  for (let v = y0; v <= y1 + 1e-9; v += stepY) {
+    svg.append(s("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: Math.abs(v) < 1e-9 ? "var(--axis)" : "var(--grid)", "stroke-width": 1 }));
+    const t = s("text", { x: m.l - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 11, fill: "var(--text-secondary)" });
+    t.textContent = (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toLocaleString("fr-FR") + " $"; svg.append(t);
+  }
+  const short = x1 - x0 < 3 * 86400;
+  for (let i = 0; i <= 4; i++) {
+    const t0 = x0 + (x1 - x0) * i / 4, t = s("text", { x: X(t0), y: H - 8, "text-anchor": i === 0 ? "start" : i === 4 ? "end" : "middle", "font-size": 11, fill: "var(--text-secondary)" });
+    t.textContent = new Date(t0 * 1000).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: short ? "2-digit" : undefined, minute: short ? "2-digit" : undefined });
+    svg.append(t);
+  }
+  const at = t => { let v = 0; for (const p of pts) if (p[0] <= t) v = p[1]; return v; };
+  let d = `M${X(x0)},${Y(0)}`;
+  for (const [t, v] of pts) d += `H${X(t)}V${Y(v)}`;
+  d += `H${X(x1)}`;
+  svg.append(s("path", { d, fill: "none", stroke: COLOR, "stroke-width": 2, "stroke-linejoin": "round" }));
+  const last = pts[pts.length - 1][1];
+  const lb = s("text", { x: X(x1) + 6, y: Y(last) + 4, "font-size": 12, fill: "var(--text-primary)" });
+  lb.textContent = usd(last, true); svg.append(lb);
+  const cross = s("line", { y1: m.t, y2: H - m.b, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" }); svg.append(cross);
+  const hit = s("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent" }); svg.append(hit);
+  const box = el("div", { class: "chart" }, svg), tip = el("div", { class: "tip" }); box.append(tip);
+  const times = pts.map(p => p[0]);
+  hit.addEventListener("pointermove", e => {
+    const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * W;
+    const t = times.reduce((b, c) => Math.abs(X(c) - px) < Math.abs(X(b) - px) ? c : b, times[0]);
+    cross.setAttribute("x1", X(t)); cross.setAttribute("x2", X(t)); cross.setAttribute("visibility", "visible");
+    tip.replaceChildren(el("div", { class: "muted" }, when(t)), el("div", {}, "Résultat cumulé : " + usd(at(t), true)));
+    tip.style.display = "block";
+    const left = X(t) / W * r.width; tip.style.left = Math.min(left + 12, r.width - tip.offsetWidth) + "px"; tip.style.top = "8px";
+  });
+  hit.addEventListener("pointerleave", () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); });
+  card.append(box);
+  card.append(el("details", {}, el("summary", {}, "Voir les valeurs"),
+    el("div", { class: "scroll" }, el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Date"), el("th", { class: "num" }, "Résultat cumulé"))),
+      el("tbody", {}, ...pts.map(([t, v]) => el("tr", {}, el("td", {}, when(t)), el("td", { class: "num" }, usd(v, true)))))))));
+  return card;
+}
+
+// ---- par compte copié + raisons de non-copie
+const leaders = el("div", { class: "card" }, el("h2", {}, "Par compte copié"),
+  el("div", { class: "scroll" }, el("table", {},
+    el("thead", {}, el("tr", {}, ...["Compte", "Copies", "Terminés", "Gagnants", "Résultat", "En cours", "Délai médian"].map((h, i) => el("th", { class: i ? "num" : "" }, h)))),
+    el("tbody", {}, ...D.leaders.map(r => { const a = el("a", { target: "_blank", rel: "noopener" }, r.name); a.href = "https://polymarket.com/profile/" + encodeURIComponent(r.wallet);
+      return el("tr", {}, el("td", {}, a), el("td", { class: "num" }, r.copies), el("td", { class: "num" }, r.closed),
+        el("td", { class: "num" }, r.closed ? r.wins + " (" + pct(r.wins / r.closed) + ")" : "—"),
+        el("td", { class: "num " + tone(r.pnl) }, usd(r.pnl, true)), el("td", { class: "num" }, r.open),
+        el("td", { class: "num" }, r.lag == null ? "—" : Math.round(r.lag) + " s")); })))));
+const skips = Object.entries(D.skips).sort((a, b) => b[1] - a[1]);
+const skipCard = el("div", { class: "card" }, el("h2", {}, "Ordres non copiés"),
+  skips.length ? el("table", {}, el("tbody", {}, ...skips.map(([k, v]) => el("tr", {}, el("td", {}, k), el("td", { class: "num" }, v)))))
+               : el("div", { class: "empty" }, "Aucun pour l'instant."),
+  el("div", { class: "muted", style: "margin-top:10px;font-size:12px" },
+     "Règles : ordre ≥ " + D.settings.min_cash + " $, entre " + Math.round(D.settings.min_price * 100) + " et " + Math.round(D.settings.max_price * 100) +
+     "¢, vu moins de " + D.settings.max_lag + " s après lui, match pas commencé ; écart de prix max " + Math.round(D.settings.slippage * 100) + "¢ à l'achat comme à la vente." +
+     (SIM ? "" : " Réel : " + D.settings.stake + " $ par mise, " + D.settings.max_day + " $ par jour au maximum.")));
+app.append(chart(D.curve), el("div", { class: "grid2" }, leaders, skipCard));
+
+// ---- positions en cours
+const openCard = el("div", { class: "card" }, el("h2", {}, "Paris en cours (" + D.open.length + ")"));
+if (!D.open.length) openCard.append(el("div", { class: "empty" }, "Aucun pari en cours."));
+else openCard.append(el("div", { class: "scroll" }, el("table", {},
+  el("thead", {}, el("tr", {}, ...["Compte", "Marché", "Issue", "Misé", "Prix payé", "Son prix", "Revente", "Latent", "Depuis"].map((h, i) => el("th", { class: i > 2 ? "num" : "" }, h)))),
+  el("tbody", {}, ...D.open.map(p => { const lat = p.bid == null ? null : p.shares * p.bid - p.cost;
+    return el("tr", {}, el("td", {}, p.leader), el("td", {}, link(p.slug, p.title),
+        p.sell_floor ? el("div", { class: "muted", style: "font-size:12px" }, "⏳ vente en attente (≥ " + cents(p.sell_floor) + ")") : null),
+      el("td", {}, p.outcome), el("td", { class: "num" }, usd(p.cost) + (p.buys > 1 ? " (" + p.buys + "×)" : "")),
+      el("td", { class: "num" }, cents(p.paid)), el("td", { class: "num" }, cents(p.leader_price)),
+      el("td", { class: "num" }, cents(p.bid)), el("td", { class: "num " + (lat == null ? "" : tone(lat)) }, lat == null ? "—" : usd(lat, true)),
+      el("td", { class: "num" }, when(p.ts))); })))));
+app.append(openCard);
+
+// ---- terminés + journal
+const doneCard = el("div", { class: "card" }, el("h2", {}, "Derniers paris terminés"));
+if (!D.closed.length) doneCard.append(el("div", { class: "empty" }, "Aucun pour l'instant."));
+else doneCard.append(el("div", { class: "scroll" }, el("table", {},
+  el("thead", {}, el("tr", {}, ...["Compte", "Marché", "Issue", "Issue du pari", "Misé", "Récupéré", "Résultat", "Le"].map((h, i) => el("th", { class: i > 3 ? "num" : "" }, h)))),
+  el("tbody", {}, ...D.closed.map(c => el("tr", {}, el("td", {}, c.leader), el("td", {}, link(c.slug, c.title)),
+    el("td", {}, c.outcome), el("td", {}, c.how === "gagné" ? "✓ gagné" : c.how === "perdu" ? "✗ perdu" : "↗ vendu"),
+    el("td", { class: "num" }, usd(c.cost)), el("td", { class: "num" }, usd(c.proceeds)),
+    el("td", { class: "num " + tone(c.pnl) }, usd(c.pnl, true)), el("td", { class: "num" }, when(c.ts))))))));
+const logCard = el("div", { class: "card" }, el("h2", {}, "Journal"),
+  D.log.length ? el("div", { class: "log" }, ...D.log.map(l => el("div", {}, l))) : el("div", { class: "empty" }, "Rien pour l'instant."));
+app.append(doneCard, logCard);
+</script>
+</body>
+</html>
+"""

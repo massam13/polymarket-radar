@@ -1,0 +1,161 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from radar import copytrade as ct
+
+P = "0xe8ca3f758c93f44f3ec210542ab78afb7c0bcccb"  # Parkan312
+NOW = 1797600000
+
+
+def act(ts, cash, price, side="BUY", token="T1", cid="C1", tx=None):
+    return {"type": "TRADE", "timestamp": ts, "usdc_size": cash, "size": cash / price, "price": price, "side": side,
+            "token_id": token, "condition_id": cid, "outcome": "Namibia", "title": "Nepal vs Namibia",
+            "event_slug": "crint", "transaction_hash": tx or f"0x{ts}{token}{side}"}
+
+
+BOOK = {"asks": [{"price": "0.47", "size": "1"}, {"price": "0.49", "size": "100"}, {"price": "0.60", "size": "100"}],
+        "bids": [{"price": "0.55", "size": "100"}, {"price": "0.40", "size": "100"}]}
+LOW_BIDS = {"asks": BOOK["asks"], "bids": [{"price": "0.40", "size": "100"}]}
+OPEN = {"closed": False, "acceptingOrders": True, "gameStartTime": "2026-12-25 03:15:00+00"}
+
+
+class FakeTrader:
+    def __init__(self, bid=0.55):
+        self.orders, self.bid = [], bid
+
+    def order(self, token, side, amount, price):
+        self.orders.append((token, side, amount, price))
+        if side == "BUY":
+            return {"success": True, "makingAmount": str(amount), "takingAmount": str(amount / 0.49)}
+        if self.bid < price:
+            return {"success": True, "makingAmount": "0", "takingAmount": "0"}
+        return {"success": True, "makingAmount": str(amount), "takingAmount": str(amount * self.bid)}
+
+
+def run(st, acts, now=NOW, market=OPEN, trader=None, book=BOOK):
+    return ct.check(now, st, fetch=lambda w: acts if w == P else [], get_market=lambda c: market,
+                    get_book=lambda t: book, trader=trader)
+
+
+class TestCopie(unittest.TestCase):
+    def setUp(self):
+        self.st = ct.load_state(Path("/nonexistent/x.json"))
+        self.hist = [act(NOW - 3000, 50, 0.48, token="OLD")]
+        run(self.st, self.hist, now=NOW - 60)  # premier passage : l'historique n'est pas copié
+        self.assertEqual(self.st["books"]["sim"]["open"], {})
+
+    def test_chaque_achat_copie_renforts_compris_sans_doublon(self):
+        a1 = act(NOW - 4, 50, 0.48)
+        run(self.st, [a1] + self.hist)
+        [pos] = self.st["books"]["sim"]["open"].values()
+        self.assertAlmostEqual(pos["cost"], 1.0)
+        self.assertLess(pos["cost"] / pos["shares"], 0.49 + 1e-9)  # vrai prix du carnet, ≤ son prix + 3 pts
+        run(self.st, [a1] + self.hist, now=NOW + 5)  # même ordre revu : pas recopié
+        self.assertEqual(pos["buys"], 1)
+        a2 = act(NOW + 6, 80, 0.50)
+        run(self.st, [a2, a1] + self.hist, now=NOW + 10)  # il renforce : on suit
+        self.assertEqual(pos["buys"], 2)
+        self.assertAlmostEqual(pos["cost"], 2.0)
+        self.assertEqual(self.st["books"]["live"]["open"], {})  # pas de réel sans trader
+
+    def test_filtres(self):
+        cases = [act(NOW - 4, 5, 0.48), act(NOW - 4, 50, 0.85, token="T2"), act(NOW - 4, 50, 0.10, token="T3"),
+                 act(NOW - 100, 50, 0.48, token="T4")]  # petite mise, prix hors 20–70¢ (×2), vu 100 s après
+        run(self.st, cases)
+        self.assertEqual(self.st["books"]["sim"]["open"], {})
+        self.assertTrue(any("vu 100 s après" in line for line in self.st["log"]))
+        run(self.st, [act(NOW + 1, 50, 0.48, token="T5")], now=NOW + 5,
+            market=dict(OPEN, gameStartTime="2026-12-18 03:15:00+00"))
+        self.assertEqual(self.st["books"]["sim"]["open"], {})
+        self.assertTrue(any("commencé" in line for line in self.st["log"]))
+
+    def test_trop_cher_dans_le_carnet(self):
+        run(self.st, [act(NOW - 4, 50, 0.40)])  # plafond 43 % : rien dans le carnet en dessous
+        self.assertEqual(self.st["books"]["sim"]["open"], {})
+
+    def test_reel_un_dollar_et_plafond_du_jour(self):
+        tr = FakeTrader()
+        acts = [act(NOW - 4, 50, 0.48, token=f"T{i}", cid=f"C{i}") for i in range(22)]
+        msgs = run(self.st, acts, trader=tr)
+        self.assertEqual(len(tr.orders), 20)  # 20 $ par jour au plus
+        self.assertTrue(all(o[1] == "BUY" and o[2] == 1.0 and o[3] == 0.51 for o in tr.orders))
+        self.assertEqual(len(self.st["books"]["live"]["open"]), 20)
+        self.assertEqual(len(self.st["books"]["sim"]["open"]), 22)
+        self.assertTrue(msgs[0].startswith("🤖 <b>Copie de Parkan312</b>"))
+
+    def test_plafond_absolu_avant_envoi(self):
+        with self.assertRaises(RuntimeError):
+            ct.LiveTrader.order(object(), "T1", "BUY", 2.0, 0.5)
+
+    def test_il_vend_on_vend_a_3_points_pres(self):
+        tr = FakeTrader(bid=0.55)
+        run(self.st, [act(NOW - 4, 50, 0.48)], trader=tr)
+        msgs = run(self.st, [act(NOW + 20, 60, 0.56, side="SELL")], now=NOW + 25, trader=tr)
+        self.assertEqual(self.st["books"]["sim"]["open"], {})
+        self.assertEqual(self.st["books"]["live"]["open"], {})
+        self.assertEqual(tr.orders[-1][1:], ("SELL", tr.orders[-1][2], 0.53))  # plancher = son prix − 3 points
+        self.assertGreater(self.st["books"]["sim"]["closed"][0]["pnl"], 0)
+        self.assertIn("Vente", msgs[-1])
+
+    def test_vente_en_attente_puis_reessai(self):
+        tr = FakeTrader(bid=0.40)
+        run(self.st, [act(NOW - 4, 50, 0.48)], trader=tr)
+        sell = act(NOW + 20, 60, 0.50, side="SELL")
+        run(self.st, [sell], now=NOW + 25, trader=tr, book=LOW_BIDS)  # acheteurs à 40 % < plancher 47 %
+        for b in ("sim", "live"):
+            [pos] = self.st["books"][b]["open"].values()
+            self.assertEqual(pos["sell_floor"], 0.47)
+        run(self.st, [sell], now=NOW + 30, trader=tr, book=BOOK)  # trop tôt pour réessayer
+        self.assertEqual(len(self.st["books"]["sim"]["open"]), 1)
+        tr.bid = 0.55
+        run(self.st, [sell], now=NOW + 50, trader=tr, book=BOOK)  # 20 s plus tard : le carnet est remonté
+        self.assertEqual(self.st["books"]["sim"]["open"], {})
+        self.assertEqual(self.st["books"]["live"]["open"], {})
+
+    def test_resolution(self):
+        run(self.st, [act(NOW - 4, 50, 0.48)])
+        ct.settle(NOW, self.st, get_markets=lambda ids: [{"closed": True, "outcomePrices": '["0", "1"]',
+                                                          "clobTokenIds": '["T0", "T1"]'}])
+        [c] = self.st["books"]["sim"]["closed"]
+        self.assertEqual(c["how"], "gagné")
+        self.assertAlmostEqual(c["pnl"], c["shares"] - 1.0)
+        self.assertIn("1 paris terminés, 1 gagnants", ct.summary(self.st, False))
+
+    def test_tableaux_de_bord(self):
+        from radar import dashboard
+        tr = FakeTrader()
+        run(self.st, [act(NOW - 4, 50, 0.48), act(NOW - 4, 50, 0.48, token="T9", cid="C9")], trader=tr)
+        ct.settle(NOW + 60, self.st, get_markets=lambda ids: [{"closed": True, "outcomePrices": '["0", "1"]',
+                                                               "clobTokenIds": '["T0", "T1"]'}])
+        self.st["books"]["sim"]["open"][f"{P}|T9"]["title"] = "</script><b>piège</b>"
+        settings = {"leaders": ct.LEADERS, "poll": 5, "max_day": 20, "stake": 1, "min_cash": 10, "min_price": .2,
+                    "max_price": .7, "slippage": .03, "max_lag": 90}
+        page = dashboard.render(self.st, NOW + 60, book="sim", prices={"T9": 0.5}, settings=settings)
+        self.assertNotIn("</script><b>", page)  # le titre ne peut pas sortir du bloc de données
+        sim = dashboard.build(self.st, NOW + 60, "sim", True, False, {"T9": 0.5}, settings, 2)
+        live = dashboard.build(self.st, NOW + 60, "live", True, False, {"T9": 0.5}, settings, 2)
+        self.assertEqual((sim["stats"]["closed"], sim["stats"]["open"]), (1, 1))
+        self.assertEqual((live["stats"]["closed"], live["stats"]["open"]), (1, 1))
+        self.assertEqual(sim["leaders"][0]["copies"], 2)
+        self.assertEqual(live["lag"], 4)
+        self.assertTrue(all(not l.split(" ", 2)[2].startswith("réel") for l in sim["log"]))
+        self.assertTrue(all(not l.split(" ", 2)[2].startswith("sim") for l in live["log"]))
+        with tempfile.TemporaryDirectory() as d:
+            ct.write_dashboard(self.st, NOW, False, {}, Path(d))
+            self.assertEqual(sorted(p.name for p in Path(d).iterdir()), ["tableau-reel.html", "tableau-simulation.html", "ui_token"])
+
+    def test_arret_d_urgence(self):
+        with tempfile.TemporaryDirectory() as d:
+            old = ct.STOP_FLAG, ct.STATE
+            ct.STOP_FLAG, ct.STATE = Path(d) / "STOP", Path(d) / "s.json"
+            try:
+                ct.STOP_FLAG.touch()
+                self.assertEqual(ct.run(NOW), [])
+                self.assertFalse(ct.STATE.exists())
+            finally:
+                ct.STOP_FLAG, ct.STATE = old
+
+
+if __name__ == "__main__":
+    unittest.main()
