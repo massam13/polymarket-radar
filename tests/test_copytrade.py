@@ -163,8 +163,10 @@ if __name__ == "__main__":
 
 class TestCote(unittest.TestCase):
     def test_cote_comme_polymarket(self):
+        """La cote est celle de NOTRE issue, pas le dernier prix payé du marché (qui peut porter sur l'autre issue)."""
         from radar import copytrade as ct
-        lvl = lambda *ps: [{"price": str(p), "size": "10"} for p in ps]
-        self.assertEqual(ct.odds_of({"bids": lvl(0.40, 0.42), "asks": lvl(0.46, 0.5)}), 0.44)  # milieu
-        self.assertEqual(ct.odds_of({"bids": lvl(0.77), "asks": lvl(0.99), "last_trade_price": "0.99"}), 0.99)  # écart > 10¢
-        self.assertIsNone(ct.odds_of({"bids": [], "asks": []}))
+        m = {"clobTokenIds": '["over", "under"]', "outcomePrices": '["0.9995", "0.0005"]'}
+        self.assertEqual(ct.odds_of(m, "under"), 0.0005)
+        self.assertEqual(ct.odds_of(m, "over"), 0.9995)
+        self.assertIsNone(ct.odds_of(m, "autre"))
+        self.assertIsNone(ct.odds_of({}, "under"))

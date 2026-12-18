@@ -494,28 +494,30 @@ def run(now: int | None = None) -> list[str]:
 ODDS: dict[str, float] = {}  # cote affichée par Polymarket de chaque issue détenue (remplie par marks)
 
 
-def odds_of(bk: dict) -> float | None:
-    """Cote comme Polymarket l'affiche : milieu entre acheteur et vendeur, ou dernier prix payé si l'écart dépasse 10¢."""
-    bids = [float(x["price"]) for x in bk.get("bids", [])]
-    asks = [float(x["price"]) for x in bk.get("asks", [])]
-    if bids and asks and min(asks) - max(bids) <= 0.10 + 1e-9:
-        return round((max(bids) + min(asks)) / 2, 4)
-    last = bk.get("last_trade_price")
-    return float(last) if last not in (None, "") else None
+def odds_of(m: dict, token: str) -> float | None:
+    """Cote de l'issue `token` telle que Polymarket l'affiche (outcomePrices du marché)."""
+    try:
+        tokens = [str(t) for t in json.loads(m.get("clobTokenIds") or "[]")]
+        prices = [float(x) for x in json.loads(m.get("outcomePrices") or "[]")]
+        return prices[tokens.index(str(token))]
+    except (ValueError, IndexError, TypeError):
+        return None
 
 
-def marks(st: dict, cache: dict, now: int, get_book=None) -> dict:
+def marks(st: dict, cache: dict, now: int, get_book=None, get_rows=None) -> dict:
     """Meilleur prix acheteur de chaque issue détenue (valeur de revente), rafraîchi toutes les 60 s.
     Met aussi à jour ODDS, la cote affichée de chacune."""
     get_book = get_book or book
-    tokens = {p["token"] for b in ("sim", "live") for p in st["books"][b]["open"].values()}
+    get_rows = get_rows or (lambda cid: pm.get(pm.GAMMA, "/markets", {"condition_ids": cid}) or [])
+    cids = {p["token"]: p.get("cid") for b in ("sim", "live") for p in st["books"][b]["open"].values()}
+    tokens = set(cids)
     for t in tokens:
         if now - cache.get(t, (0, None))[0] >= 60:
             try:
-                bk = get_book(t)
-                bids = [float(x["price"]) for x in bk.get("bids", [])]
+                bids = [float(x["price"]) for x in get_book(t).get("bids", [])]
                 cache[t] = (now, max(bids) if bids else 0.0)
-                ODDS[t] = odds_of(bk)
+                rows = get_rows(cids[t]) if cids[t] else []
+                ODDS[t] = odds_of(rows[0], t) if rows else None
             except Exception:
                 pass
     return {t: v for t, (_, v) in cache.items() if t in tokens}
