@@ -522,6 +522,11 @@ def loop() -> int:
     st, trader, written, cache, drawn, polled = load_state(), None, "", {}, 0, 0
     control.serve(STATE_DIR, LIVE_FLAG, STOP_FLAG)  # tableaux + bouton sur http://127.0.0.1:8790
     print(f"{time.strftime('%d/%m %H:%M:%S')} [copie] démarrage, un regard toutes les {POLL} s", flush=True)
+    if not control.remote(STATE_DIR) and os.environ.get("TELEGRAM_BOT_TOKEN"):
+        try:
+            tgcontrol.declare(os.environ["TELEGRAM_BOT_TOKEN"])
+        except Exception as e:
+            print(f"::warning title=Menu Telegram KO::{type(e).__name__}: {e}"[:300], flush=True)
     while True:
         t0 = time.time()
         now = int(t0)

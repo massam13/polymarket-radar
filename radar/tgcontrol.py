@@ -5,6 +5,7 @@ Commandes, prises en compte SEULEMENT dans la conversation TELEGRAM_CHAT_ID (tou
   /etat       réel allumé ou coupé, mises du jour, bilan
   /reel_on    demande de répondre OUI dans les 2 minutes, puis lance
   /reel_off   coupe tout de suite
+  /aide       récapitulatif des commandes (aussi dans le menu « / » de Telegram, déclaré au démarrage)
 Les messages de plus de 5 minutes sont ignorés (Mac éteint puis rallumé : pas de vieille commande rejouée).
 """
 from __future__ import annotations
@@ -16,7 +17,27 @@ import urllib.request
 
 CONFIRM_WINDOW = 120
 MAX_AGE = 300
-HELP = ("🤖 Commandes : /etat · /reel_on (puis OUI) · /reel_off")
+HELP = ("🤖 Commandes : /etat · /reel_on (puis OUI) · /reel_off · /aide")
+COMMANDS = [("etat", "Réel allumé ou coupé, mises du jour, bilan"),
+            ("reel_on", "Lancer la copie en réel (confirmation OUI)"),
+            ("reel_off", "Couper la copie en réel tout de suite"),
+            ("aide", "Récapitulatif des commandes")]
+AIDE = ("🤖 <b>Commandes du bot de copie</b>\n"
+        "/etat : réel allumé ou coupé, mises du jour, bilan simulation et réel\n"
+        "/reel_on : lancer le réel, puis répondre <b>OUI</b> dans les 2 minutes\n"
+        "/reel_off : couper le réel tout de suite (les paris déjà pris restent ouverts)\n"
+        "/aide : ce récapitulatif\n\n"
+        "Règles du réel : 1 $ par mise, 20 $ par jour au maximum, copie de Parkan312, 0xA2770432 et 0x77266604 "
+        "(ordres de 10 $ et plus, cote entre 20 et 70 %, moins de 90 s de retard), achat au plus 3¢ au-dessus de leur prix, revente au plus 3¢ en dessous.\n"
+        "Le serveur doit être allumé, avec le VPN.")
+
+
+def declare(token: str) -> None:
+    """Liste des commandes dans le menu « / » de Telegram."""
+    url = f"https://api.telegram.org/bot{urllib.parse.quote(token, safe=':')}/setMyCommands"
+    body = json.dumps({"commands": [{"command": c, "description": d} for c, d in COMMANDS]}).encode()
+    urllib.request.urlopen(urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}),
+                           timeout=15).read()
 
 
 def fetch(token: str, offset: int) -> list[dict]:
@@ -42,6 +63,8 @@ def handle(text: str, now: int, tg: dict, status, switch) -> str | None:
     cmd = text.split()[0].split("@")[0].lower()
     if cmd in ("/etat", "/état", "/status"):
         return status()
+    if cmd in ("/aide", "/help", "/start"):
+        return AIDE
     if cmd == "/reel_on":
         tg["confirm_until"] = now + CONFIRM_WINDOW
         return ("⚠ Copie en <b>RÉEL</b> : 1 $ par mise, 20 $ par jour au maximum, sur Parkan312, 0xA2770432 et 0x77266604.\n"

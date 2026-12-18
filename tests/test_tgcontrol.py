@@ -47,6 +47,12 @@ class TestCommandesTelegram(unittest.TestCase):
         self.assertEqual((self.calls, self.sent), ([], []))
         self.assertEqual(self.st["tg"]["offset"], 4)  # lus quand même, jamais rejoués
 
+    def test_aide(self):
+        self.run_poll([self.msg("/aide"), self.msg("/inconnue")])
+        self.assertIn("/reel_on", self.sent[0])
+        self.assertIn("20 $", self.sent[0])
+        self.assertIn("/aide", self.sent[1])
+
     def test_rien_de_neuf(self):
         self.assertFalse(self.run_poll([]))
 
