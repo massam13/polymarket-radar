@@ -542,7 +542,8 @@ def loop() -> int:
         if now - scouted >= 600:  # repérage des comptes au même profil, en tâche de fond (toutes les 12 h)
             scouted = now
             sc, lead = scout.load(SCOUT_FILE), current_leaders()
-            if now - sc.get("ts", 0) >= scout.REFRESH or set(lead) - set(sc.get("followed", {})):
+            if (now - sc.get("ts", 0) >= scout.REFRESH or sc.get("v") != scout.VERSION
+                    or set(lead) - set(sc.get("followed", {}))):
                 scout.refresh_in_background(SCOUT_FILE, lead)
         if now - drawn >= 15:
             try:

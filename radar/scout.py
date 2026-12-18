@@ -1,7 +1,8 @@
 """Repérage de comptes à copier, au même profil que ceux déjà suivis, et fiche de chaque compte.
 
-Fiche d'un compte (30 derniers jours, données publiques Polymarket) : nombre de paris, paris réglés, taux de
-réussite, mise moyenne et médiane, gains, dernier pari, sujets favoris.
+Fiche d'un compte (30 derniers jours, données publiques Polymarket) : nombre d'ordres, marchés joués (positions
+différentes achetées), positions terminées et part de gagnantes, rentabilité (gains ÷ sommes misées sur ces
+positions terminées), mise moyenne et médiane, gains, dernier pari, sujets favoris.
 
 Profil recherché (celui de Parkan312, 0xA2770432 et 0x77266604) : rentable sur 30 jours, au moins 65 % de paris
 gagnants sur au moins 20 paris réglés, actif presque tous les jours, mise médiane de particulier (5 à 500 $, pas
@@ -24,6 +25,7 @@ from pathlib import Path
 from . import polymarket as pm
 
 DAYS = 30
+VERSION = 3  # change quand la fiche change : le bot refait alors le repérage sans attendre 12 h
 REFRESH = 12 * 3600
 MAX_SHOWN = 25
 RULES = {"min_resolved": 20, "min_win": 0.65, "min_days": 15, "min_pnl": 0.0, "med_min": 5.0, "med_max": 500.0,
@@ -49,21 +51,27 @@ def card(wallet: str, now: int, get=pm.get) -> dict:
     sizes = [float(a.get("usdc_size") or 0) for a in buys]
     prices = [float(a.get("price") or 0) for a in buys]
     settled: dict[str, float] = {}
+    cost: dict[str, float] = {}  # mise totale de chaque position terminée (parts achetées × prix moyen)
     for status in ("CLOSED", "REDEEMABLE", "REDEEMABLE_LOST"):
         for p in _pages("/v2/positions", 2000, get, user=wallet, status=status, start=since):
-            settled[str(p.get("token_id"))] = float(p.get("realized_pnl") or 0) if status != "REDEEMABLE" \
+            tok = str(p.get("token_id"))
+            settled[tok] = float(p.get("realized_pnl") or 0) if status == "CLOSED" \
                 else float(p.get("total_pnl") or p.get("realized_pnl") or 0)
+            cost[tok] = float(p.get("total_size") or 0) * float(p.get("avg_price") or 0)
     topics = collections.Counter(_topic(a) for a in buys)
     return {
         "wallet": wallet.lower(),
         "name": next((a.get("name") or a.get("pseudonym") for a in acts if a.get("name") or a.get("pseudonym")), None),
         "trades": len(acts), "buys": len(buys),
+        "markets": len({str(a.get("token_id") or a.get("asset") or a.get("condition_id")) for a in buys}),
         "days": len({time.strftime("%Y-%m-%d", time.gmtime(pm._ts(a.get("timestamp")))) for a in acts}),
         "avg": round(statistics.mean(sizes), 2) if sizes else 0.0,
         "med": round(statistics.median(sizes), 2) if sizes else 0.0,
         "mid": round(sum(1 for x in prices if 0.2 <= x <= 0.7) / len(prices), 3) if prices else 0.0,
         "resolved": len(settled), "wins": sum(1 for v in settled.values() if v > 0),
         "pnl": round(sum(settled.values()), 2),
+        "staked": round(sum(cost.values()), 2),
+        "roi": round(sum(settled.values()) / sum(cost.values()), 4) if sum(cost.values()) > 0 else None,
         "last": max((pm._ts(a.get("timestamp")) for a in acts), default=0),
         "topics": [t for t, _ in topics.most_common(3) if t],
     }
@@ -113,7 +121,7 @@ def scan(followed: dict[str, str], now: int, get=pm.get, workers: int = 6) -> di
         c["name"] = followed.get(c["wallet"]) or names.get(c["wallet"]) or c["name"] or c["wallet"][:10]
     mine = {c["wallet"]: c for c in cards if c["wallet"] in followed}
     cands = sorted((c for c in cards if c["wallet"] not in followed and fits(c, now)), key=lambda c: -c["pnl"])
-    return {"ts": now, "days": DAYS, "rules": RULES, "followed": mine, "candidates": cands[:MAX_SHOWN],
+    return {"v": VERSION, "ts": now, "days": DAYS, "rules": RULES, "followed": mine, "candidates": cands[:MAX_SHOWN],
             "scanned": len(cards)}
 
 

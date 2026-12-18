@@ -327,13 +327,18 @@ const toggle = (wallet, on) => {
   return box;
 };
 const cardCells = c => c ? [
-  el("td", { class: "num" }, c.trades), el("td", { class: "num" }, c.resolved ? pct(c.wins / c.resolved) + " sur " + c.resolved : "—"),
+  el("td", { class: "num" }, c.trades), el("td", { class: "num" }, c.markets == null ? "—" : c.markets),
+  el("td", { class: "num" }, c.resolved ? c.resolved + " · " + pct(c.wins / c.resolved) : "—"),
+  el("td", { class: "num " + (c.roi == null ? "" : tone(c.roi)) }, c.roi == null ? "—" : (c.roi > 0 ? "+" : c.roi < 0 ? "−" : "") + Math.abs(Math.round(c.roi * 100)) + " %"),
   el("td", { class: "num" }, money(c.avg) + " · méd. " + money(c.med)), el("td", { class: "num " + tone(c.pnl) }, (c.pnl > 0 ? "+" : "") + money(c.pnl)),
-  el("td", { class: "num" }, ago(c.last))] : [el("td", { class: "num muted", colspan: 5 }, "fiche en cours de calcul")];
-const head30 = ["Paris (" + D.scout.days + " j)", "Réussite", "Mise moyenne", "Gains (" + D.scout.days + " j)", "Dernier pari"];
+  el("td", { class: "num" }, ago(c.last))] : [el("td", { class: "num muted", colspan: 7 }, "fiche en cours de calcul")];
+const head30 = ["Ordres (" + D.scout.days + " j)", "Marchés joués", "Terminés · réussite", "Rentabilité", "Mise moyenne", "Gains (" + D.scout.days + " j)", "Dernier pari"];
 const leaders = el("div", { class: "card" }, el("h2", {}, "Par compte copié"),
   el("div", { class: "muted", style: "font-size:13px;margin-bottom:10px" },
-    "Case cochée = compte copié. Leur activité sur Polymarket (" + D.scout.days + " derniers jours), puis ce que donnent nos copies."),
+    "Case cochée = compte copié. Leur activité sur Polymarket (" + D.scout.days + " derniers jours), puis ce que donnent nos copies. " +
+    "Ordres : achats et ventes, un pari en compte souvent plusieurs. Marchés joués : positions différentes achetées. " +
+    "Terminés : positions réglées ou revendues, avec la part de gagnantes. " +
+    "Rentabilité : gains de ces positions terminées ÷ sommes qu'il y avait misées (+10 % = 10 $ gagnés pour 100 $ misés)."),
   el("div", { class: "scroll" }, el("table", {},
     el("thead", {}, el("tr", {}, el("th", {}, ""), el("th", {}, "Compte"), ...head30.map(h => el("th", { class: "num" }, h)),
       ...["Nos copies", "Notre résultat", "En cours", "Délai"].map(h => el("th", { class: "num" }, h)))),

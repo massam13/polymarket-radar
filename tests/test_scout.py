@@ -24,12 +24,13 @@ class TestRepérage(unittest.TestCase):
                  "title": "Will X win - Game 1?"} for i in range(n)]
 
     def test_fiche(self):
-        pos = {"CLOSED": [{"token_id": str(i), "realized_pnl": 5} for i in range(15)],
-               "REDEEMABLE_LOST": [{"token_id": f"l{i}", "realized_pnl": -10} for i in range(5)]}
+        pos = {"CLOSED": [{"token_id": str(i), "realized_pnl": 5, "total_size": 20, "avg_price": 0.5} for i in range(15)],
+               "REDEEMABLE_LOST": [{"token_id": f"l{i}", "realized_pnl": -10, "total_size": 20, "avg_price": 0.5} for i in range(5)]}
         c = scout.card("0xAB", NOW, fake_get(self.acts(), pos))
-        self.assertEqual((c["trades"], c["resolved"], c["wins"], c["days"]), (40, 20, 15, 20))
+        self.assertEqual((c["trades"], c["resolved"], c["wins"], c["days"], c["markets"]), (40, 20, 15, 20, 1))
         self.assertEqual((c["avg"], c["med"], c["pnl"], c["mid"]), (50.0, 50.0, 25.0, 1.0))
         self.assertEqual(c["topics"], ["Will X win"])
+        self.assertEqual((c["staked"], c["roi"]), (200.0, 0.125))  # 25 $ gagnés pour 200 $ misés
         self.assertTrue(scout.fits(c, NOW))
 
     def test_profil_ecarte(self):
