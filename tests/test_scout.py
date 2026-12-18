@@ -31,7 +31,19 @@ class TestRepérage(unittest.TestCase):
         self.assertEqual((c["avg"], c["med"], c["pnl"], c["mid"]), (50.0, 50.0, 25.0, 1.0))
         self.assertEqual(c["topics"], ["Will X win"])
         self.assertEqual((c["staked"], c["roi"]), (200.0, 0.125))  # 25 $ gagnés pour 200 $ misés
+        self.assertEqual((c["copy_n"], c["copy_wins"], c["copy_roi"]), (20, 15, 0.125))
         self.assertTrue(scout.fits(c, NOW))
+
+    def test_rentabilite_copiable(self):
+        """Seules les positions achetées entre 20 et 70 % comptent : le gros gain à 10 % n'est pas copiable."""
+        pos = {"CLOSED": [{"token_id": "a", "realized_pnl": 900, "total_size": 1000, "avg_price": 0.1},
+                          {"token_id": "b", "realized_pnl": 10, "total_size": 100, "avg_price": 0.5},
+                          {"token_id": "c", "realized_pnl": -20, "total_size": 100, "avg_price": 0.4}]}
+        c = scout.card("0xAB", NOW, fake_get(self.acts(), pos))
+        self.assertEqual((c["copy_n"], c["copy_wins"], c["copy_roi"]), (2, 1, round(-10 / 90, 4)))
+        self.assertGreater(c["roi"], 4)
+        ordre = sorted([{"copy_roi": None, "pnl": 9}, {"copy_roi": 0.1, "pnl": 1}, {"copy_roi": 0.3, "pnl": 1}], key=scout.rank)
+        self.assertEqual([o["copy_roi"] for o in ordre], [0.3, 0.1, None])
 
     def test_profil_ecarte(self):
         base = {"resolved": 30, "wins": 24, "days": 20, "pnl": 100, "med": 50, "mid": 0.6, "last": NOW - 3600}

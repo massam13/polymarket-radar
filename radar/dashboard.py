@@ -330,15 +330,19 @@ const cardCells = c => c ? [
   el("td", { class: "num" }, c.trades), el("td", { class: "num" }, c.markets == null ? "—" : c.markets),
   el("td", { class: "num" }, c.resolved ? c.resolved + " · " + pct(c.wins / c.resolved) : "—"),
   el("td", { class: "num " + (c.roi == null ? "" : tone(c.roi)) }, c.roi == null ? "—" : (c.roi > 0 ? "+" : c.roi < 0 ? "−" : "") + Math.abs(Math.round(c.roi * 100)) + " %"),
+  el("td", { class: "num " + (c.copy_roi == null ? "" : tone(c.copy_roi)) }, c.copy_roi == null ? "—" :
+    (c.copy_roi > 0 ? "+" : c.copy_roi < 0 ? "−" : "") + Math.abs(Math.round(c.copy_roi * 100)) + " % · " + c.copy_n + " paris"),
   el("td", { class: "num" }, money(c.avg) + " · méd. " + money(c.med)), el("td", { class: "num " + tone(c.pnl) }, (c.pnl > 0 ? "+" : "") + money(c.pnl)),
-  el("td", { class: "num" }, ago(c.last))] : [el("td", { class: "num muted", colspan: 7 }, "fiche en cours de calcul")];
-const head30 = ["Ordres (" + D.scout.days + " j)", "Marchés joués", "Terminés · réussite", "Rentabilité", "Mise moyenne", "Gains (" + D.scout.days + " j)", "Dernier pari"];
+  el("td", { class: "num" }, ago(c.last))] : [el("td", { class: "num muted", colspan: 8 }, "fiche en cours de calcul")];
+const head30 = ["Ordres (" + D.scout.days + " j)", "Marchés joués", "Terminés · réussite", "Rentabilité", "Rentabilité copiable", "Mise moyenne", "Gains (" + D.scout.days + " j)", "Dernier pari"];
 const leaders = el("div", { class: "card" }, el("h2", {}, "Par compte copié"),
   el("div", { class: "muted", style: "font-size:13px;margin-bottom:10px" },
     "Case cochée = compte copié. Leur activité sur Polymarket (" + D.scout.days + " derniers jours), puis ce que donnent nos copies. " +
     "Ordres : achats et ventes, un pari en compte souvent plusieurs. Marchés joués : positions différentes achetées. " +
     "Terminés : positions réglées ou revendues, avec la part de gagnantes. " +
-    "Rentabilité : gains de ces positions terminées ÷ sommes qu'il y avait misées (+10 % = 10 $ gagnés pour 100 $ misés)."),
+    "Rentabilité : gains de ces positions terminées ÷ sommes qu'il y avait misées (+10 % = 10 $ gagnés pour 100 $ misés). " +
+    "Rentabilité copiable : la même, sur ses seules positions achetées entre " + Math.round(((D.settings || {}).min_price || .2) * 100) + " et " +
+    Math.round(((D.settings || {}).max_price || .7) * 100) + " % (celles que le bot copie) : c'est le chiffre le plus proche de ce que rapporte sa copie."),
   el("div", { class: "scroll" }, el("table", {},
     el("thead", {}, el("tr", {}, el("th", {}, ""), el("th", {}, "Compte"), ...head30.map(h => el("th", { class: "num" }, h)),
       ...["Nos copies", "Notre résultat", "En cours", "Délai"].map(h => el("th", { class: "num" }, h)))),
@@ -356,7 +360,7 @@ const scoutCard = el("div", { class: "card" }, el("h2", {}, "Comptes au même pr
     D.scout.ts ? "Mis à jour " + ago(D.scout.ts) + " · " + D.scout.scanned + " comptes des classements du mois et de la semaine passés en revue. " +
       "Retenus : rentables sur " + D.scout.days + " jours, au moins " + Math.round((R.min_win || 0) * 100) + " % de réussite sur " + (R.min_resolved || 0) +
       " paris réglés, actifs au moins " + (R.min_days || 0) + " jours, mise médiane de " + (R.med_min || 0) + " à " + (R.med_max || 0) +
-      " $, au moins " + Math.round((R.min_mid || 0) * 100) + " % d'achats entre 20 et 70 %, un pari dans les " + (R.max_idle_h || 0) + " h. " +
+      " $, au moins " + Math.round((R.min_mid || 0) * 100) + " % d'achats entre 20 et 70 %, un pari dans les " + (R.max_idle_h || 0) + " h. Triés par rentabilité copiable. " +
       "Les résultats passés ne garantissent rien."
       : "Premier repérage en cours (quelques minutes), la liste apparaîtra ici."));
 if (D.scout.ts && !D.scout.candidates.length) scoutCard.append(el("div", { class: "empty" }, "Aucun nouveau compte ne colle au profil pour l'instant."));
@@ -369,7 +373,7 @@ const skipCard = el("div", { class: "card" }, el("h2", {}, "Ordres non copiés")
   skips.length ? el("table", {}, el("tbody", {}, ...skips.map(([k, v]) => el("tr", {}, el("td", {}, k), el("td", { class: "num" }, v)))))
                : el("div", { class: "empty" }, "Aucun pour l'instant."),
   el("div", { class: "muted", style: "margin-top:10px;font-size:12px" },
-     "Règles : ordre ≥ " + D.settings.min_cash + " $, entre " + Math.round(D.settings.min_price * 100) + " et " + Math.round(D.settings.max_price * 100) +
+     "Règles : ordre ≥ " + D.settings.min_cash + " $, entre " + Math.round(((D.settings || {}).min_price || .2) * 100) + " et " + Math.round(((D.settings || {}).max_price || .7) * 100) +
      "¢, vu moins de " + D.settings.max_lag + " s après lui, match pas commencé ; écart de prix max " + Math.round(D.settings.slippage * 100) + "¢ à l'achat comme à la vente." +
      (SIM ? "" : " Réel : " + D.settings.stake + " $ par mise, " + D.settings.max_day + " $ par jour au maximum.")));
 app.append(chart(D.curve), leaders, scoutCard, skipCard);
