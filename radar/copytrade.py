@@ -550,6 +550,14 @@ def loop() -> int:
             tgcontrol.declare(os.environ["TELEGRAM_BOT_TOKEN"])
         except Exception as e:
             print(f"::warning title=Menu Telegram KO::{type(e).__name__}: {e}"[:300], flush=True)
+        try:  # résultat d'une mise à jour lancée par /maj (le bot vient de redémarrer)
+            res = control.last_update(STATE_DIR)
+            msg = tgcontrol.report_update(res)
+            if msg:
+                notify.send(msg, as_html=True)
+                (STATE_DIR / "update.json").write_text(json.dumps({**res, "notified": True}, ensure_ascii=False))
+        except Exception as e:
+            print(f"::warning title=Résultat de mise à jour KO::{type(e).__name__}: {e}"[:300], flush=True)
     while True:
         t0 = time.time()
         now = int(t0)
@@ -574,7 +582,8 @@ def loop() -> int:
             try:  # commandes /etat /reel_on /reel_off ; sauvegarde immédiate pour ne jamais rejouer un message
                 if tgcontrol.poll(now, st, os.environ["TELEGRAM_BOT_TOKEN"], os.environ.get("TELEGRAM_CHAT_ID", ""),
                                   status=lambda: tg_status(st, now), send=lambda t: notify.send(t, as_html=True),
-                                  switch=lambda on: control.switch(on, LIVE_FLAG, STOP_FLAG)):
+                                  switch=lambda on: control.switch(on, LIVE_FLAG, STOP_FLAG),
+                                  update=lambda: control.start_update(STATE_DIR, "tg")):
                     save_state(st)
                     live = LIVE_FLAG.exists()
             except Exception as e:

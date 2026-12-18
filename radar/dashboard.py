@@ -225,6 +225,23 @@ if (!SIM) {
     }
   });
   app.append(card);
+  if (served) {  // mise à jour depuis GitHub : le serveur s'il y en a un, sinon ce Mac (tests d'abord)
+    const umsg = el("span", { class: "muted", style: "font-size:13px" });
+    const ubtn = el("button", { class: "btn", type: "button" }, "Mettre le bot à jour");
+    ubtn.addEventListener("click", async () => {
+      if (!confirm("Mettre le bot à jour depuis GitHub ?\nTests d'abord, puis redémarrage (1 à 2 min). Le réel reste allumé ou coupé comme maintenant.")) return;
+      ubtn.disabled = true; umsg.textContent = "Mise à jour en cours (téléchargement, tests, redémarrage)…";
+      try {
+        const r = await fetch("/api/update", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token: D.ui_token }) });
+        const j = await r.json();
+        if (!j.ok) { umsg.textContent = "⚠ " + (j.error || "refusée"); ubtn.disabled = false; return; }
+        umsg.textContent = j.started ? "Lancée : la page se rechargera dans 1 min." : "✅ À jour : " + (j.version || "") + ". Rechargement…";
+        setTimeout(() => location.reload(), j.started ? 60000 : 20000);
+      } catch (e) { umsg.textContent = "Le bot redémarre, la page va se recharger."; setTimeout(() => location.reload(), 30000); }
+    });
+    app.append(el("div", { class: "control-act", style: "justify-content:flex-end" }, umsg, ubtn));
+  }
 }
 
 // ---- indicateurs

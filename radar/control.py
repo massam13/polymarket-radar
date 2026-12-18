@@ -4,6 +4,7 @@ Lancé dans le service de copie (radar.copytrade --loop), seulement sur 127.0.0.
   http://127.0.0.1:8790/          tableau de la simulation
   http://127.0.0.1:8790/reel      tableau du réel (avec le bouton)
 POST /api/live {"on": true|false, "confirm": "OUI", "token": …} crée ou supprime le fichier COPY_LIVE.
+POST /api/update {"token": …} met à jour le bot depuis GitHub (le serveur s'il y en a un, voir scripts/self_update.sh).
 Protections : écoute locale seulement, Host et Origin vérifiés (un autre site ne peut pas appuyer à ta place),
 jeton secret lu dans un fichier que seul ton compte peut lire, et « OUI » exigé pour lancer.
 
@@ -11,6 +12,7 @@ Deux Macs : si le fichier REMOTE (ex. « tim@Mac-serveur.local ») existe dans l
 jamais d'ordre lui-même. Son bouton et sa page Réel sont relayés au serveur par SSH, avec une clé dédiée que le
 serveur limite à quelques commandes (voir scripts/copy_remote_setup.sh) :
   python -m radar.control status|on|off|page|follow 0x…|unfollow 0x…   (côté serveur, via scripts/copy_remote_cmd.sh)
+  update                                                                  (côté serveur : scripts/self_update.sh)
 """
 from __future__ import annotations
 
@@ -93,13 +95,33 @@ def remote(state_dir: Path) -> str | None:
     return host or None
 
 
-def ssh(host: str, cmd: str) -> bytes:
-    """Une commande sur le serveur avec la clé dédiée (le serveur n'accepte que status / on / off / page)."""
+def ssh(host: str, cmd: str, timeout: int = 20) -> bytes:
+    """Une commande sur le serveur avec la clé dédiée (le serveur n'accepte que la liste de remote.sh)."""
     r = subprocess.run(["/usr/bin/ssh", "-i", str(SSH_KEY), "-o", "IdentitiesOnly=yes", "-o", "BatchMode=yes",
-                        "-o", "ConnectTimeout=5", host, cmd], capture_output=True, timeout=20)
+                        "-o", "ConnectTimeout=5", host, cmd], capture_output=True, timeout=timeout)
     if r.returncode != 0 and not r.stdout:
         raise RuntimeError((r.stderr.decode(errors="replace").strip().splitlines() or ["échec SSH"])[-1][:200])
     return r.stdout
+
+
+UPDATE_TIMEOUT = 300
+
+
+def start_update(state_dir: Path, via: str) -> tuple[int, dict]:
+    """Lance la mise à jour de CE Mac (app/update.sh), détachée : elle redémarre le bot qui l'a lancée."""
+    script = state_dir / "app" / "update.sh"
+    if not script.exists():
+        return 409, {"ok": False, "error": "script de mise à jour absent : fais une fois git pull + install_local_watch.sh"}
+    subprocess.Popen(["/bin/sh", str(script), via], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                     stderr=subprocess.DEVNULL, start_new_session=True)
+    return 200, {"ok": True, "started": True}
+
+
+def last_update(state_dir: Path) -> dict:
+    try:
+        return json.loads((state_dir / "update.json").read_text())
+    except (OSError, ValueError):
+        return {}
 
 
 def remote_json(host: str, cmd: str, run=ssh) -> tuple[int, dict]:
@@ -156,7 +178,7 @@ def handler(state_dir: Path, live_flag: Path, stop_flag: Path, secret: str, chec
                 raw = None
             if self.headers.get("Host") not in HOSTS or self.headers.get("Origin") not in {f"http://{h}" for h in HOSTS}:
                 return self._json(403, {"ok": False, "error": "demande refusée (origine)"})
-            if self.path not in ("/api/live", "/api/leaders"):
+            if self.path not in ("/api/live", "/api/leaders", "/api/update"):
                 return self._json(404, {"ok": False, "error": "inconnu"})
             try:
                 req = json.loads(raw or b"{}") if raw is not None else None
@@ -166,6 +188,12 @@ def handler(state_dir: Path, live_flag: Path, stop_flag: Path, secret: str, chec
                 return self._json(400, {"ok": False, "error": "demande illisible"})
             if not hmac.compare_digest(str(req.get("token", "")), secret):
                 return self._json(403, {"ok": False, "error": "jeton invalide : recharge la page"})
+            if self.path == "/api/update":  # le serveur s'il y en a un (attend le résultat), sinon ce Mac (détaché)
+                host = remote(state_dir)
+                if host:
+                    long_run = (lambda h, c: run(h, c, timeout=UPDATE_TIMEOUT)) if run is ssh else run
+                    return self._json(*remote_json(host, "update", long_run))
+                return self._json(*start_update(state_dir, "page"))
             if self.path == "/api/leaders":
                 if not isinstance(req.get("on"), bool) or not follow.WALLET.fullmatch(str(req.get("wallet", "")).lower()):
                     return self._json(400, {"ok": False, "error": "demande incomplète"})

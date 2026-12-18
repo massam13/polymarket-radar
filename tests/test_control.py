@@ -89,6 +89,18 @@ class TestBouton(unittest.TestCase):
         self.assertEqual(code, 502)
         self.assertIn("injoignable", json.loads(body)["error"])
 
+    def test_mise_a_jour(self):
+        """Relié : la mise à jour part sur le serveur par SSH. Sans serveur : script local absent = refus clair."""
+        self.assertEqual(self.req("POST", "/api/update", {"token": "faux"})[0], 403)
+        code, body = self.req("POST", "/api/update", {"token": "s3cret"})
+        self.assertEqual(code, 409)
+        self.assertIn("absent", json.loads(body)["error"])
+        (self.dir / "REMOTE").write_text("tim@serveur.local\n")
+        self.reply = {"update": b'{"ok": true, "version": "abc"}'}
+        code, body = self.req("POST", "/api/update", {"token": "s3cret"})
+        self.assertEqual((code, json.loads(body)["version"]), (200, "abc"))
+        self.assertEqual(self.calls[-1][1], "update")
+
     def test_jeton_prive(self):
         t = control.token(self.dir)
         self.assertEqual(control.token(self.dir), t)

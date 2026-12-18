@@ -59,3 +59,21 @@ class TestCommandesTelegram(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestMiseAJour(unittest.TestCase):
+    def test_maj_lance_la_mise_a_jour(self):
+        from radar import tgcontrol as tg
+        calls = []
+        rep = tg.handle("/maj", 1000, {}, status=lambda: "", switch=lambda on: (200, {"ok": True}),
+                        update=lambda: calls.append(1) or (200, {"ok": True, "started": True}))
+        self.assertEqual(calls, [1])
+        self.assertIn("Mise à jour lancée", rep)
+        self.assertIn("indisponible", tg.handle("/maj", 1000, {}, status=lambda: "", switch=lambda on: (200, {})))
+
+    def test_resultat_envoye_une_fois(self):
+        from radar import tgcontrol as tg
+        self.assertIn("à jour", tg.report_update({"notify": True, "ok": True, "version": "abc · x"}))
+        self.assertIn("ratée", tg.report_update({"notify": True, "ok": False, "error": "tests en échec"}))
+        self.assertIsNone(tg.report_update({"notify": True, "ok": True, "notified": True}))
+        self.assertIsNone(tg.report_update({"notify": False, "ok": True}))

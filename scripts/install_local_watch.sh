@@ -26,6 +26,7 @@ cp -R "$REPO/radar" "$APP/radar"
 find "$APP" -name __pycache__ -prune -exec rm -rf {} +
 cp "$REPO/scripts/local_watch.sh" "$APP/local_watch.sh"
 cp "$REPO/scripts/copy_remote_cmd.sh" "$APP/remote.sh"  # commandes autorisées au portable (si liaison SSH)
+cp "$REPO/scripts/self_update.sh" "$APP/update.sh"      # mise à jour à distance (portable, Telegram /maj)
 
 cat > "$PLIST" <<PL
 <?xml version="1.0" encoding="UTF-8"?>

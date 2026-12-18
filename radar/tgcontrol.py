@@ -5,6 +5,7 @@ Commandes, prises en compte SEULEMENT dans la conversation TELEGRAM_CHAT_ID (tou
   /etat       réel allumé ou coupé, mises du jour, bilan
   /reel_on    demande de répondre OUI dans les 2 minutes, puis lance
   /reel_off   coupe tout de suite
+  /maj        met le bot à jour depuis GitHub (tests d'abord), le résultat arrive après le redémarrage
   /aide       récapitulatif des commandes (aussi dans le menu « / » de Telegram, déclaré au démarrage)
 Les messages de plus de 5 minutes sont ignorés (Mac éteint puis rallumé : pas de vieille commande rejouée).
 """
@@ -17,15 +18,17 @@ import urllib.request
 
 CONFIRM_WINDOW = 120
 MAX_AGE = 300
-HELP = ("🤖 Commandes : /etat · /reel_on (puis OUI) · /reel_off · /aide")
+HELP = ("🤖 Commandes : /etat · /reel_on (puis OUI) · /reel_off · /maj · /aide")
 COMMANDS = [("etat", "Réel allumé ou coupé, mises du jour, bilan"),
             ("reel_on", "Lancer la copie en réel (confirmation OUI)"),
             ("reel_off", "Couper la copie en réel tout de suite"),
+            ("maj", "Mettre le bot à jour depuis GitHub"),
             ("aide", "Récapitulatif des commandes")]
 AIDE = ("🤖 <b>Commandes du bot de copie</b>\n"
         "/etat : réel allumé ou coupé, mises du jour, bilan simulation et réel\n"
         "/reel_on : lancer le réel, puis répondre <b>OUI</b> dans les 2 minutes\n"
         "/reel_off : couper le réel tout de suite (les paris déjà pris restent ouverts)\n"
+        "/maj : mettre le bot à jour depuis GitHub (tests d'abord ; le réel reste comme il est)\n"
         "/aide : ce récapitulatif\n\n"
         "Règles du réel : 1 $ par mise, 20 $ par jour au maximum, copie des comptes cochés dans le tableau (liste dans /etat) "
         "(ordres de 10 $ et plus, cote entre 20 et 70 %, moins de 90 s de retard), achat au plus 3¢ au-dessus de leur prix, revente au plus 3¢ en dessous.\n"
@@ -47,7 +50,7 @@ def fetch(token: str, offset: int) -> list[dict]:
         return json.loads(r.read()).get("result", [])
 
 
-def handle(text: str, now: int, tg: dict, status, switch) -> str | None:
+def handle(text: str, now: int, tg: dict, status, switch, update=None) -> str | None:
     """Réponse (HTML Telegram) à un message de Tim, ou None s'il n'y a rien à répondre."""
     text = (text or "").strip()
     if text == "OUI":
@@ -69,6 +72,14 @@ def handle(text: str, now: int, tg: dict, status, switch) -> str | None:
         tg["confirm_until"] = now + CONFIRM_WINDOW
         return ("⚠ Copie en <b>RÉEL</b> : 1 $ par mise, 20 $ par jour au maximum, sur les comptes cochés dans le tableau.\n"
                 "Réponds <b>OUI</b> (en majuscules) dans les 2 minutes pour lancer.")
+    if cmd in ("/maj", "/update"):
+        if update is None:
+            return "Mise à jour à distance indisponible sur ce Mac."
+        code, out = update()
+        if not out.get("ok"):
+            return "⚠ Mise à jour pas lancée : " + html.escape(str(out.get("error", "refusée")))
+        return ("🔄 Mise à jour lancée : téléchargement, tests, puis redémarrage du bot (1 à 2 min). "
+                "Le résultat arrive ici ensuite. Le réel reste comme il est.")
     if cmd == "/reel_off":
         tg["confirm_until"] = 0
         switch(False)
@@ -76,7 +87,17 @@ def handle(text: str, now: int, tg: dict, status, switch) -> str | None:
     return HELP
 
 
-def poll(now: int, st: dict, token: str, chat: str, status, switch, send, get=fetch) -> bool:
+def report_update(res: dict) -> str | None:
+    """Message du résultat d'une mise à jour lancée par /maj (update.json), une seule fois."""
+    if not res.get("notify") or res.get("notified"):
+        return None
+    if res.get("ok"):
+        return "✅ <b>Bot à jour</b> : " + html.escape(res.get("version") or "?")
+    return "⚠ <b>Mise à jour ratée</b> : " + html.escape(res.get("error") or "?") + \
+        ("\nVersion en place : " + html.escape(res["version"]) if res.get("version") else "")
+
+
+def poll(now: int, st: dict, token: str, chat: str, status, switch, send, get=fetch, update=None) -> bool:
     """Lit les nouveaux messages et y répond. Renvoie True si l'état a changé (à sauvegarder tout de suite)."""
     tg = st.setdefault("tg", {})
     ups = get(token, int(tg.get("offset", 0)))
@@ -85,7 +106,7 @@ def poll(now: int, st: dict, token: str, chat: str, status, switch, send, get=fe
         m = u.get("message") or {}
         if str((m.get("chat") or {}).get("id")) != str(chat).strip() or now - int(m.get("date", 0)) > MAX_AGE:
             continue
-        reply = handle(m.get("text", ""), now, tg, status, switch)
+        reply = handle(m.get("text", ""), now, tg, status, switch, update)
         if reply:
             send(reply)
     return bool(ups)
