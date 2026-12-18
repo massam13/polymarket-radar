@@ -7,6 +7,7 @@ TELEGRAM_BOT_TOKEN="$(/usr/bin/security find-generic-password -s polymarket-rada
 TELEGRAM_CHAT_ID="$(/usr/bin/security find-generic-password -s polymarket-radar -a telegram_chat_id -w 2>/dev/null)"
 export TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID
 cd "$(dirname "$0")" || exit 1
+[ -d radar ] || cd ..  # lancé depuis le dépôt (scripts/) plutôt que depuis la copie installée
 if [ "$1" = "copy" ]; then
   # Mode réel : la clé du portefeuille n'est lue que si Tim a créé le fichier COPY_LIVE.
   if [ -f "$STATE/COPY_LIVE" ]; then
