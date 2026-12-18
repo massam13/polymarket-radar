@@ -1,0 +1,55 @@
+import unittest
+
+from radar import tgcontrol
+
+
+class TestCommandesTelegram(unittest.TestCase):
+    def setUp(self):
+        self.st, self.sent, self.calls = {}, [], []
+
+    def switch(self, on):
+        self.calls.append(on)
+        return (200, {"ok": True, "live": on})
+
+    def run_poll(self, msgs, now=1000, chat="42"):
+        ups = [{"update_id": i, "message": m} for i, m in enumerate(msgs, start=self.st.get("tg", {}).get("offset", 1))]
+        return tgcontrol.poll(now, self.st, "T", chat, status=lambda: "ETAT", switch=self.switch,
+                              send=self.sent.append, get=lambda token, off: [u for u in ups if u["update_id"] >= off])
+
+    def msg(self, text, chat=42, date=1000):
+        return {"chat": {"id": chat}, "date": date, "text": text}
+
+    def test_lancer_avec_oui(self):
+        self.run_poll([self.msg("/reel_on")])
+        self.assertEqual(self.calls, [])
+        self.assertIn("OUI", self.sent[-1])
+        self.run_poll([self.msg("OUI", date=1050)], now=1050)
+        self.assertEqual(self.calls, [True])
+        self.assertIn("ACTIVÉ", self.sent[-1])
+
+    def test_oui_trop_tard_ou_sans_demande(self):
+        self.run_poll([self.msg("OUI")])
+        self.assertEqual(self.calls, [])
+        self.run_poll([self.msg("/reel_on")])
+        self.run_poll([self.msg("OUI", date=1200)], now=1200)  # > 2 min
+        self.assertEqual(self.calls, [])
+        self.run_poll([self.msg("oui", date=1010)], now=1010)  # minuscules : ignoré
+        self.assertEqual(self.calls, [])
+
+    def test_couper_et_etat(self):
+        self.run_poll([self.msg("/reel_off"), self.msg("/etat@MonBot")])
+        self.assertEqual(self.calls, [False])
+        self.assertEqual(self.sent[-1], "ETAT")
+
+    def test_autre_conversation_et_vieux_messages_ignores(self):
+        self.run_poll([self.msg("/reel_on", chat=666), self.msg("OUI", chat=666)])
+        self.run_poll([self.msg("/reel_off", date=100)])  # vieux de 15 min
+        self.assertEqual((self.calls, self.sent), ([], []))
+        self.assertEqual(self.st["tg"]["offset"], 4)  # lus quand même, jamais rejoués
+
+    def test_rien_de_neuf(self):
+        self.assertFalse(self.run_poll([]))
+
+
+if __name__ == "__main__":
+    unittest.main()

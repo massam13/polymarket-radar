@@ -30,7 +30,7 @@ import re
 import time
 from pathlib import Path
 
-from . import control, dashboard, notify
+from . import control, dashboard, notify, tgcontrol
 from . import polymarket as pm
 from .report import local
 
@@ -47,6 +47,7 @@ MIN_PRICE, MAX_PRICE = 0.20, 0.70
 SLIPPAGE = 0.03        # écart de prix toléré avec lui, à l'achat comme à la vente
 MAX_LAG = 90           # s : au-delà, son ordre est trop vieux pour être copié (Mac en veille, coupure…)
 POLL = 5               # s entre deux regards sur ses comptes
+TG_POLL = 5            # s entre deux lectures des commandes Telegram (/etat, /reel_on, /reel_off)
 LOOKBACK = 120         # s : on relit un peu en arrière (l'API publie parfois un ordre avec retard)
 RETRY_SELL = 20        # s entre deux essais d'une vente en attente
 SUMMARY_HOUR = 21      # bilan quotidien sur Telegram, heure de Paris
@@ -450,6 +451,14 @@ def summary(st: dict, live: bool) -> str:
     return "\n".join(lines)
 
 
+def tg_status(st: dict, now: int) -> str:
+    """Réponse à /etat."""
+    live = LIVE_FLAG.exists()
+    head = ("🟢 Réel <b>ACTIVÉ</b>" if live else "⚪ Réel <b>coupé</b>") + (" · ⏸ PAUSE (fichier STOP)" if STOP_FLAG.exists() else "")
+    head += f"\nMises réelles aujourd'hui : {live_spent_today(st, now):.2f} $ sur {MAX_DAY:.0f} $"
+    return head + "\n" + summary(st, live) + "\n" + tgcontrol.HELP
+
+
 def step(now: int, st: dict, trader=None, live: bool = False) -> list[str]:
     """Un tour complet : copie, résolution (toutes les 10 min), bilan du soir."""
     msgs = check(now, st, trader=trader)
@@ -510,7 +519,7 @@ def write_dashboard(st: dict, now: int, live: bool, prices: dict, folder: Path |
 
 def loop() -> int:
     """Tourne en continu (service launchd KeepAlive). Sort pour être relancé quand il faut relire le trousseau."""
-    st, trader, written, cache, drawn = load_state(), None, "", {}, 0
+    st, trader, written, cache, drawn, polled = load_state(), None, "", {}, 0, 0
     control.serve(STATE_DIR, LIVE_FLAG, STOP_FLAG)  # tableaux + bouton sur http://127.0.0.1:8790
     print(f"{time.strftime('%d/%m %H:%M:%S')} [copie] démarrage, un regard toutes les {POLL} s", flush=True)
     while True:
@@ -526,6 +535,16 @@ def loop() -> int:
             except Exception as e:
                 print(f"::warning title=Tableau KO::{type(e).__name__}: {e}"[:300], flush=True)
             drawn = now
+        if not control.remote(STATE_DIR) and os.environ.get("TELEGRAM_BOT_TOKEN") and now - polled >= TG_POLL:
+            polled = now
+            try:  # commandes /etat /reel_on /reel_off ; sauvegarde immédiate pour ne jamais rejouer un message
+                if tgcontrol.poll(now, st, os.environ["TELEGRAM_BOT_TOKEN"], os.environ.get("TELEGRAM_CHAT_ID", ""),
+                                  status=lambda: tg_status(st, now), send=lambda t: notify.send(t, as_html=True),
+                                  switch=lambda on: control.switch(on, LIVE_FLAG, STOP_FLAG)):
+                    save_state(st)
+                    live = LIVE_FLAG.exists()
+            except Exception as e:
+                print(f"::warning title=Commandes Telegram KO::{type(e).__name__}: {e}"[:300], flush=True)
         if STOP_FLAG.exists():
             time.sleep(POLL)
             continue
