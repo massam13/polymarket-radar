@@ -13,9 +13,8 @@ if [ "$1" = "copy" ]; then
   if [ -f "$STATE/COPY_LIVE" ]; then
     POLY_PRIVATE_KEY="$(/usr/bin/security find-generic-password -s polymarket-radar -a poly_private_key -w 2>/dev/null)"
     POLY_FUNDER="$(/usr/bin/security find-generic-password -s polymarket-radar -a poly_funder -w 2>/dev/null)"
-    POLY_SIGNATURE_TYPE="$(/usr/bin/security find-generic-password -s polymarket-radar -a poly_signature_type -w 2>/dev/null)"
     COPY_KEYS_LOADED=1
-    export POLY_PRIVATE_KEY POLY_FUNDER POLY_SIGNATURE_TYPE COPY_KEYS_LOADED
+    export POLY_PRIVATE_KEY POLY_FUNDER COPY_KEYS_LOADED
   fi
   # Python du mode réel (py-clob-client) s'il est installé, sinon celui du système (suffit pour la simulation).
   PY=/usr/bin/python3

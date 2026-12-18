@@ -180,27 +180,30 @@ def fill_sell(bids: list[dict], shares: float, floor: float) -> tuple[float, flo
 # ---------- ordres réels ----------
 
 class LiveTrader:
-    """Passe les ordres via py-clob-client (bibliothèque officielle Polymarket). Clé lue dans l'environnement."""
+    """Passe les ordres via polymarket-client (SDK officiel Polymarket, CLOB V2). Clé lue dans l'environnement."""
 
     def __init__(self):
-        from py_clob_client.client import ClobClient  # absente → ImportError, le réel reste coupé
+        from polymarket import SecureClient  # absente → ImportError, le réel reste coupé
         key, funder = os.environ.get("POLY_PRIVATE_KEY", ""), os.environ.get("POLY_FUNDER", "")
         if not key or not funder:
             raise RuntimeError("clé ou adresse du portefeuille absente du trousseau")
-        self.client = ClobClient(CLOB, key=key, chain_id=137, signature_type=int(os.environ.get("POLY_SIGNATURE_TYPE") or 1),
-                                 funder=funder)
-        self.client.set_api_creds(self.client.create_or_derive_api_creds())
+        self.client = SecureClient.create(private_key=key, wallet=funder)
 
     def order(self, token: str, side: str, amount: float, price: float) -> dict:
-        """Ordre « au marché » avec prix limite : achat de `amount` $ ou vente de `amount` parts, rempli au mieux (FAK)."""
+        """Ordre « au marché » avec prix limite : achat de `amount` $ (frais compris) ou vente de `amount` parts, FAK."""
         if side == "BUY" and amount > HARD_MAX + 1e-9:
             raise RuntimeError(f"mise {amount} $ au-dessus du plafond de {HARD_MAX} $")
-        from py_clob_client.clob_types import MarketOrderArgs, OrderType
-        from py_clob_client.order_builder.constants import BUY, SELL
-        amount = round(amount, 2) if side == "BUY" else math.floor(amount * 100) / 100  # jamais plus de parts qu'on n'en a
-        args = MarketOrderArgs(token_id=token, amount=amount, side=BUY if side == "BUY" else SELL,
-                               price=round(price, 3), order_type=OrderType.FAK)
-        return self.client.post_order(self.client.create_market_order(args), OrderType.FAK) or {}
+        if side == "BUY":
+            amount = round(amount, 2)
+            r = self.client.place_market_order(asset_id=token, side="BUY", amount=str(amount), max_spend=str(amount),
+                                               max_price=str(round(price, 3)), order_type="FAK")
+        else:
+            amount = math.floor(amount * 100) / 100  # jamais plus de parts qu'on n'en a
+            r = self.client.place_market_order(asset_id=token, side="SELL", shares=str(amount),
+                                               min_price=str(round(price, 3)), order_type="FAK")
+        if not getattr(r, "ok", False):
+            return {"success": False, "errorMsg": f"{getattr(r, 'code', '')} {getattr(r, 'message', '')}".strip() or "refusé"}
+        return {"success": True, "status": r.status, "makingAmount": str(r.making_amount), "takingAmount": str(r.taking_amount)}
 
 
 def parse_fill(resp: dict, side: str) -> tuple[float, float]:

@@ -40,7 +40,7 @@ def token(state_dir: Path) -> str:
 
 def ready() -> tuple[bool, str]:
     """Le réel peut-il être lancé ? (bibliothèque présente, clé rangée dans le trousseau)."""
-    if importlib.util.find_spec("py_clob_client") is None:
+    if importlib.util.find_spec("polymarket") is None:
         return False, "bibliothèque Polymarket absente : lance d'abord scripts/copy_live_setup.sh"
     try:
         ok = subprocess.run(["/usr/bin/security", "find-generic-password", "-s", "polymarket-radar", "-a", "poly_private_key"],
@@ -78,14 +78,20 @@ def handler(state_dir: Path, live_flag: Path, stop_flag: Path, secret: str, chec
                 return self._send(503, "Tableau pas encore écrit, réessaie dans 15 s".encode(), "text/plain; charset=utf-8")
 
         def do_POST(self):
+            try:  # corps lu avant toute réponse, sinon la connexion peut être coupée avant que la réponse arrive
+                n = min(int(self.headers.get("Content-Length") or 0), 4096)
+                raw = self.rfile.read(n)
+            except ValueError:
+                raw = None
             if self.headers.get("Host") not in HOSTS or self.headers.get("Origin") not in {f"http://{h}" for h in HOSTS}:
                 return self._json(403, {"ok": False, "error": "demande refusée (origine)"})
             if self.path != "/api/live":
                 return self._json(404, {"ok": False, "error": "inconnu"})
             try:
-                n = min(int(self.headers.get("Content-Length") or 0), 4096)
-                req = json.loads(self.rfile.read(n) or b"{}")
+                req = json.loads(raw or b"{}") if raw is not None else None
             except ValueError:
+                req = None
+            if not isinstance(req, dict):
                 return self._json(400, {"ok": False, "error": "demande illisible"})
             if not hmac.compare_digest(str(req.get("token", "")), secret):
                 return self._json(403, {"ok": False, "error": "jeton invalide : recharge la page"})
