@@ -14,6 +14,7 @@ class TestBouton(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.dir = Path(self.tmp.name)
         (self.dir / "tableau-reel.html").write_text("<p>reel</p>")
+        (self.dir / "tableau-simulation.html").write_text("<p>sim</p>")
         self.live, self.stop = self.dir / "COPY_LIVE", self.dir / "STOP"
         self.ok = (True, "")
         self.calls, self.reply = [], {}
@@ -75,12 +76,21 @@ class TestBouton(unittest.TestCase):
         self.assertEqual(code, 200)
         self.assertIn(b'"ui_token": "s3cret"', body)  # jeton local, pas celui du serveur
         self.assertIn(b"Mac serveur", body)
-        self.assertEqual(self.req("GET", "/")[1].count(b"Mac serveur"), 0)  # simulation : page locale
+        self.reply["simpage"] = b'{"ok": false, "error": "commande refus\xc3\xa9e"}'  # serveur pas encore à jour
+        code, body = self.req("GET", "/")
+        self.assertEqual(code, 200)
+        self.assertIn(b"simulation de CE Mac", body)  # page locale, bandeau rouge
+        self.reply["simpage"] = b'<html><body>sim serveur {"ui_token": "@@JETON@@"}</body></html>'
+        code, body = self.req("GET", "/")
+        self.assertIn(b"sim serveur", body)
+        self.assertIn(b"Simulation du Mac serveur", body)
+        self.assertIn(b'"ui_token": "s3cret"', body)
+        self.calls.clear()
         self.assertEqual(self.req("POST", "/api/live", {"on": True, "token": "s3cret"})[0], 400)  # OUI toujours exigé
         self.assertEqual(self.req("POST", "/api/live", {"on": True, "confirm": "OUI", "token": "s3cret"})[0], 200)
         self.assertFalse(self.live.exists())  # rien en local
         self.assertEqual(self.req("POST", "/api/live", {"on": False, "token": "s3cret"})[0], 200)
-        self.assertEqual([c for _, c in self.calls], ["page", "on", "off"])
+        self.assertEqual([c for _, c in self.calls], ["on", "off"])
         self.reply = {"on": b'{"ok": false, "error": "absente"}', "page": RuntimeError("Connection refused")}
         self.assertEqual(self.req("POST", "/api/live", {"on": True, "confirm": "OUI", "token": "s3cret"})[0], 409)
         self.assertEqual(self.req("GET", "/reel")[0], 502)

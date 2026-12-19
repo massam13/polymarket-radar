@@ -157,14 +157,26 @@ def handler(state_dir: Path, live_flag: Path, stop_flag: Path, secret: str, chec
             host = remote(state_dir)
             if host and name == "tableau-reel.html":  # le réel tourne sur le serveur : on affiche SA page
                 try:
-                    page = run(host, "page")
-                    if not page.lstrip().startswith(b"<"):
-                        raise RuntimeError(page.decode(errors="replace")[:200] or "page vide")
+                    page = fetch_page(run, host, "page")
                 except Exception as e:
                     return self._send(502, html_msg(f"Mac serveur injoignable ({host}) : {e}. Le réel ne se pilote que "
                                                     "sur le serveur ; ce Mac ne passe jamais d'ordre."), "text/html; charset=utf-8")
                 page = page.replace(TOKEN_MARK.encode(), secret.encode())
                 return self._send(200, banner(page, host), "text/html; charset=utf-8")
+            if host:  # simulation : celle du serveur (sous VPN) ; la locale seulement s'il ne répond pas
+                try:
+                    page = fetch_page(run, host, "simpage")
+                    page = page.replace(TOKEN_MARK.encode(), secret.encode())
+                    return self._send(200, banner(page, host, "Simulation du Mac serveur"), "text/html; charset=utf-8")
+                except Exception as e:
+                    why = str(e)
+                try:
+                    page = (state_dir / name).read_bytes()
+                except OSError:
+                    return self._send(503, "Tableau pas encore écrit, réessaie dans 15 s".encode(), "text/plain; charset=utf-8")
+                why = "pas encore à jour, envoie /maj" if "refusée" in why else f"injoignable ({why[:120]})"
+                return self._send(200, banner(page, host, f"Serveur {why} — simulation de CE Mac, "
+                                              "figée s'il n'a pas accès à Polymarket", "#c62f30"), "text/html; charset=utf-8")
             try:
                 return self._send(200, (state_dir / name).read_bytes(), "text/html; charset=utf-8")
             except OSError:
@@ -223,14 +235,24 @@ def html_msg(text: str) -> bytes:
             f'<p><a href="/reel">Réessayer</a> · <a href="/">Simulation de ce Mac</a></p>').encode()
 
 
-def banner(page: bytes, host: str) -> bytes:
-    """Bandeau en haut de la page relayée, pour savoir qu'on regarde le serveur."""
+def fetch_page(run, host: str, cmd: str) -> bytes:
+    """Page HTML du serveur par SSH ; erreur si la réponse n'est pas du HTML (commande refusée, tableau absent…)."""
+    page = run(host, cmd)
+    if not page.lstrip().startswith(b"<"):
+        raise RuntimeError(page.decode(errors="replace").strip()[:200] or "page vide")
+    return page
+
+
+def banner(page: bytes, host: str, what: str = "", color: str = "#257de0") -> bytes:
+    """Bandeau en haut de la page relayée, pour savoir quel Mac on regarde."""
     import html as h
     i = page.find(b"<body")
     j = page.find(b">", i) + 1 if i >= 0 else 0
-    tag = (f'<div style="font:13px system-ui;padding:6px 12px;background:#257de0;color:#fff">Réel du Mac serveur '
-           f'({h.escape(host)}) — le bouton agit sur lui</div>').encode()
-    return page[:j] + tag + page[j:] if j else page
+    text = h.escape(what) if what else f"Réel du Mac serveur ({h.escape(host)}) — le bouton agit sur lui"
+    if what and what.startswith("Simulation"):
+        text += f" ({h.escape(host)})"
+    tag = f'<div style="font:13px system-ui;padding:6px 12px;background:{color};color:#fff">{text}</div>'.encode()
+    return page[:j] + tag + page[j:] if j else tag + page
 
 
 def serve(state_dir: Path, live_flag: Path, stop_flag: Path) -> ThreadingHTTPServer | None:
@@ -245,7 +267,7 @@ def serve(state_dir: Path, live_flag: Path, stop_flag: Path) -> ThreadingHTTPSer
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Côté serveur, appelé par la clé SSH du portable : status | on | off | page. Répond en JSON (page : HTML)."""
+    """Côté serveur, appelé par la clé SSH du portable : status | on | off | page | simpage. Répond en JSON (page : HTML)."""
     import sys
     from radar.copytrade import LIVE_FLAG, STATE_DIR, STOP_FLAG
     args = argv if argv is not None else sys.argv[1:]
@@ -258,9 +280,9 @@ def main(argv: list[str] | None = None) -> int:
         ok, why = set_leader(STATE_DIR, wallet, cmd == "follow")
         print(json.dumps({"ok": ok, "error": why}, ensure_ascii=False))
         return 0 if ok else 1
-    if cmd == "page":
+    if cmd in ("page", "simpage"):
         try:
-            page = (STATE_DIR / "tableau-reel.html").read_text(encoding="utf-8")
+            page = (STATE_DIR / ("tableau-reel.html" if cmd == "page" else "tableau-simulation.html")).read_text(encoding="utf-8")
         except OSError:
             print("tableau pas encore écrit, réessaie dans 15 s")
             return 1
