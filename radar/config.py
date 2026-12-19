@@ -23,6 +23,9 @@ TRAPS_ENABLED = _num("TRAPS_ENABLED", 0) > 0   # coupé le 04/12 à la demande d
 TRAP_HIGH = _num("TRAP_HIGH", 0.85)                # « Oui » au-dessus : le public croit l'événement acquis
 TRAP_ALERT_NEW = _num("TRAP_ALERT_NEW", 0) > 0      # 1 : alerter aussi dès la création (bruyant)
 
+# --- Comptes surveillés (radar/watch.py, watchlist.json) ---
+WATCH_ENABLED = _num("WATCH_ENABLED", 0) > 0  # alertes 👁 « Compte surveillé » coupées le 19/12 à la demande de Tim (1 pour relancer)
+
 # --- Veille de sites (radar/sitewatch.py) ---
 SITEWATCH_ENABLED = _num("SITEWATCH_ENABLED", 1) > 0  # doc et app Variational (ajouté le 07/12, coupé le 15/12, remis le 18/12)
 

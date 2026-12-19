@@ -321,7 +321,7 @@ def run(lookback_min: int, dry_run: bool) -> int:
                        "drivers": drivers, "text": move_message(m, d1h, outcome, drivers, top_profile)})
 
     # 3) Comptes surveillés : tout achat ou vente, quel que soit le score
-    for key, text in watch.check(seen, now):
+    for key, text in (watch.check(seen, now) if config.WATCH_ENABLED else []):
         alerts.append({"kind": "watch", "key": f"{key}:{now}", "text": text, "html": True})
 
     # 3 bis) Pièges de règlement : nouveaux marchés qui ne comptent que les faits postérieurs à leur création
