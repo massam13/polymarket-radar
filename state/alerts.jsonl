@@ -252,3 +252,4 @@
 {"kind": "move", "key": "move:0xe9f21f3752e963d62932423d02def8a1dbb8039304582047258620e11755da34", "delta_1h": 0.235, "title": "Teyonah Parris as Monica Rambeau?", "condition_id": "0xe9f21f3752e963d62932423d02def8a1dbb8039304582047258620e11755da34", "volume24hr": 104847.678717, "drivers": {"wallets": 19, "total": 2204.8188980480745, "top_wallet": "0x9a3fa403a6666eef75f92f181fcf13f9c051914a", "top_name": "0x9a3fa403", "top_cash": 1145.3111990049695, "top_share": 0.5194581741016975}, "sent_to": ["telegram"], "ts": 1797630341}
 {"kind": "watch", "key": "watch:0xe8ca3f758c93f44f3ec210542ab78afb7c0bcccb:1797638469", "html": true, "sent_to": ["telegram"], "ts": 1797638469}
 {"kind": "watch", "key": "watch:0x77266604e63f5caf08d19caebae0c563ce064aee:1797644739", "html": true, "sent_to": ["telegram"], "ts": 1797644739}
+{"kind": "watch", "key": "watch:0x77266604e63f5caf08d19caebae0c563ce064aee:1797645659", "html": true, "sent_to": ["telegram"], "ts": 1797645659}
