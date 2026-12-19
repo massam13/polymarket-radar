@@ -822,7 +822,7 @@
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
   "last": 0.431,
   "ref": 0.431,
-  "ts": 1797642069
+  "ts": 1797642939
  },
  "report:hourly": {
   "ts": 1797631265
@@ -833,7 +833,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1797642069
+  "ts": 1797642939
  },
  "site:variational:app": {
   "snap": {
@@ -862,7 +862,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1797642069
+  "ts": 1797642939
  },
  "site:variational:index": {
   "snap": {
@@ -940,7 +940,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1797642069
+  "ts": 1797642939
  },
  "site:variational:roadmap": {
   "snap": {
@@ -982,7 +982,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1797642069
+  "ts": 1797642939
  },
  "site:variational:telegram": {
   "snap": {
@@ -1007,7 +1007,7 @@
    "489": "iShares Bitcoin Trust ETF`$IBIT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/IBIT",
    "490": "For week 53 of the Omni points program, 150,000 points were distributed across 25,316 accounts."
   },
-  "ts": 1797642069
+  "ts": 1797642939
  },
  "site:variational:token": {
   "snap": [
@@ -1022,27 +1022,27 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1797642069
+  "ts": 1797642939
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
-  "ts": 1797642069
+  "ts": 1797642939
  },
  "watch:0x77266604e63f5caf08d19caebae0c563ce064aee": {
   "last": 1797639178,
-  "ts": 1797642069
+  "ts": 1797642939
  },
  "watch:0xa2770432a5e6bd24c347c976b0d815db1f2c1182": {
   "last": 1797609822,
-  "ts": 1797642069
+  "ts": 1797642939
  },
  "watch:0xbad77c4805acd8e7abdac9ea8365c417ddf82879": {
   "last": 1795642254,
-  "ts": 1797642069
+  "ts": 1797642939
  },
  "watch:0xe8ca3f758c93f44f3ec210542ab78afb7c0bcccb": {
   "last": 1797637606,
-  "ts": 1797642069
+  "ts": 1797642939
  },
  "watch:0xf74b7bfa8653931c7ed405634099d9a019ce9ae1": {
   "last": 1797206403,
