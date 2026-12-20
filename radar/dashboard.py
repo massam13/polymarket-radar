@@ -419,7 +419,8 @@ const skipCard = el("div", { class: "card" }, el("h2", {}, "Ordres non copiés")
                : el("div", { class: "empty" }, "Aucun pour l'instant."),
   el("div", { class: "muted", style: "margin-top:10px;font-size:12px" },
      "Règles : ordre ≥ " + D.settings.min_cash + " $, entre " + Math.round(((D.settings || {}).min_price || .2) * 100) + " et " + Math.round(((D.settings || {}).max_price || .7) * 100) +
-     "¢, vu moins de " + D.settings.max_lag + " s après lui, match pas commencé ; écart de prix max " + Math.round(D.settings.slippage * 100) + "¢ à l'achat comme à la vente." +
+     "¢, vu moins de " + D.settings.max_lag + " s après lui, match pas commencé, " +
+     (D.settings.max_market ? D.settings.max_market + " $ max par marché, pas de crypto 5/15 min" : "") + " ; écart de prix max " + Math.round(D.settings.slippage * 100) + "¢ à l'achat comme à la vente." +
      (SIM ? "" : " Réel : " + D.settings.stake + " $ par mise, " + D.settings.max_day + " $ par jour au maximum.")));
 
 // ---- positions en cours

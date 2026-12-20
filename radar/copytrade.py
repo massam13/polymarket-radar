@@ -14,7 +14,9 @@ Règles (les mêmes pour les deux carnets) :
   Si le carnet ne le permet pas, la vente reste en attente et on réessaie jusqu'à y arriver ou jusqu'à la fin du marché ;
 - quand il vend une issue qu'on détient, on vend tout ;
 - rien si le match a déjà commencé, si le marché n'accepte plus d'ordres, ou si son ordre a plus de MAX_LAG secondes ;
-- au plus MAX_DAY $ engagés par jour (heure de Paris) en réel.
+- au plus MAX_DAY $ engagés par jour (heure de Paris) en réel ;
+- au plus MAX_MARKET $ par marché (tous comptes confondus), pour qu'un pari renforcé 13 fois ne coûte pas 13 $ ;
+- jamais les marchés crypto de 5 ou 15 min (« Bitcoin Up or Down »…) : gagnés à la seconde, perdus en copie.
 
 Mode réel : il faut le fichier COPY_LIVE dans le dossier d'état (créé par Tim, jamais par le programme),
 la clé du portefeuille dans le trousseau (lue par scripts/local_watch.sh) et la bibliothèque py-clob-client.
@@ -41,6 +43,9 @@ HARD_MAX = 1.0         # plafond absolu par ordre réel, vérifié juste avant l
 MAX_DAY = 20.0         # $ engagés au plus par jour en réel
 LEADER_MIN_CASH = 10.0 # on ignore ses ordres plus petits
 MIN_PRICE, MAX_PRICE = 0.20, 0.70
+MAX_MARKET = 3.0       # $ engagés au plus sur un même marché, renforts compris (décidé le 20/12)
+SHORT_CRYPTO = re.compile(r"-updown-(5m|15m)-\d+$")  # slugs des marchés crypto 5 / 15 min
+SHORT_TITLE = re.compile(r"Up or Down - .*\d{1,2}:\d{2}[AP]M-\d{1,2}:\d{2}[AP]M")  # « … 11:20AM-11:25AM ET »
 SLIPPAGE = 0.03        # écart de prix toléré avec lui, à l'achat comme à la vente
 MAX_LAG = 90           # s : au-delà, son ordre est trop vieux pour être copié (Mac en veille, coupure…)
 POLL = 5               # s entre deux regards sur ses comptes
@@ -296,6 +301,17 @@ def check(now: int, st: dict, fetch=None, get_market=None, get_book=None, trader
     return msgs
 
 
+def short_crypto(mv: dict) -> bool:
+    """Marché crypto de 5 ou 15 min (slug btc-updown-5m-…, ou titre avec une plage horaire à la minute)."""
+    return bool(SHORT_CRYPTO.search(mv.get("event_slug") or "") or SHORT_CRYPTO.search(mv.get("slug") or "")
+                or SHORT_TITLE.search(mv.get("title") or ""))
+
+
+def market_spent(book_open: dict, cid: str) -> float:
+    """$ déjà engagés sur ce marché dans un carnet (positions ouvertes, tous comptes confondus)."""
+    return sum(p["cost"] for p in book_open.values() if p.get("cid") == cid)
+
+
 def copy_buy(now, st, wallet, name, mv, get_market, get_book, trader) -> list[str]:
     key = f"{wallet}|{mv['token']}"
     what = f"{name} achète « {mv['outcome']} » {mv['cash']:.0f} $ à {mv['price']:.0%} · {mv['title'][:60]}"
@@ -306,6 +322,10 @@ def copy_buy(now, st, wallet, name, mv, get_market, get_book, trader) -> list[st
         reason = "prix hors 20–70¢"
     elif now - mv["last"] > MAX_LAG:
         reason = f"ordre vu {now - mv['last']} s après"
+    elif short_crypto(mv):
+        reason = "crypto 5/15 min"
+    elif market_spent(st["books"]["sim"]["open"], mv["cid"]) + STAKE > MAX_MARKET + 1e-9:
+        reason = f"déjà {MAX_MARKET:.0f} $ sur ce marché"
     if reason is None:
         m = get_market(mv["cid"])
         if not m or m.get("closed") or m.get("acceptingOrders") is False:
@@ -332,6 +352,10 @@ def copy_buy(now, st, wallet, name, mv, get_market, get_book, trader) -> list[st
     if live_spent_today(st, now) + STAKE > MAX_DAY + 1e-9:
         note(st, now, f"réel : plafond du jour atteint ({MAX_DAY:.0f} $), pas d'ordre")
         live_skip(st, "plafond du jour atteint")
+        return []
+    if market_spent(st["books"]["live"]["open"], mv["cid"]) + STAKE > MAX_MARKET + 1e-9:
+        note(st, now, f"réel : déjà {MAX_MARKET:.0f} $ sur ce marché, pas d'ordre")
+        live_skip(st, f"déjà {MAX_MARKET:.0f} $ sur ce marché")
         return []
     try:
         lshares, lspent = parse_fill(trader.order(mv["token"], "BUY", STAKE, cap), "BUY")
@@ -563,7 +587,7 @@ def write_dashboard(st: dict, now: int, live: bool, prices: dict, folder: Path |
     folder = folder or STATE_DIR
     folder.mkdir(parents=True, exist_ok=True)
     settings = {"stake": STAKE, "max_day": MAX_DAY, "min_cash": LEADER_MIN_CASH, "min_price": MIN_PRICE,
-                "max_price": MAX_PRICE, "slippage": SLIPPAGE, "max_lag": MAX_LAG, "poll": POLL, "leaders": current_leaders()}
+                "max_price": MAX_PRICE, "slippage": SLIPPAGE, "max_lag": MAX_LAG, "max_market": MAX_MARKET, "poll": POLL, "leaders": current_leaders()}
     scouting = scout.load(SCOUT_FILE)
     for b, name in dashboard.FILES.items():
         path = folder / name

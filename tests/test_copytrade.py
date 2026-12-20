@@ -45,6 +45,26 @@ class TestCopie(unittest.TestCase):
         run(self.st, self.hist, now=NOW - 60)  # premier passage : l'historique n'est pas copié
         self.assertEqual(self.st["books"]["sim"]["open"], {})
 
+    def test_plafond_par_marche_et_crypto_courte(self):
+        tr = FakeTrader()
+        seen = list(self.hist)
+        for i in range(5):  # 5 renforts du même pari, chacun vu à son passage
+            seen.insert(0, act(NOW + 10 * i, 50, 0.48, tx=f"0x{i}"))
+            run(self.st, seen, now=NOW + 10 * i + 2, trader=tr)
+        pos = self.st["books"]["sim"]["open"][f"{P}|T1"]
+        self.assertEqual(pos["buys"], 3)  # 3 $ max sur ce marché
+        self.assertEqual(sum(p["cost"] for p in self.st["books"]["live"]["open"].values()) <= ct.MAX_MARKET + 1e-9, True)
+        a = act(NOW + 60, 50, 0.48, token="T7", cid="C7")
+        a.update(event_slug="btc-updown-5m-1797672000", title="Bitcoin Up or Down - December 19, 11:20AM-11:25AM ET")
+        b = act(NOW + 60, 50, 0.48, token="T8", cid="C8")
+        b.update(event_slug="eth-up-or-down", title="Ethereum Up or Down - December 19, 4:15AM-4:30AM ET")
+        run(self.st, [a, b] + seen, now=NOW + 62, trader=tr)
+        self.assertNotIn(f"{P}|T7", self.st["books"]["sim"]["open"])
+        self.assertNotIn(f"{P}|T8", self.st["books"]["sim"]["open"])
+        self.assertEqual(self.st["stats"]["skips"].get("crypto 5/15 min"), 2)
+        self.assertFalse(ct.short_crypto({"event_slug": "bitcoin-up-or-down-december-19-2am-et",
+                                          "title": "Bitcoin Up or Down - December 19, 2AM ET"}))  # l'horaire reste copié
+
     def test_chaque_achat_copie_renforts_compris_sans_doublon(self):
         a1 = act(NOW - 4, 50, 0.48)
         run(self.st, [a1] + self.hist)
