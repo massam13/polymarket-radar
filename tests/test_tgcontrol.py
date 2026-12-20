@@ -77,3 +77,21 @@ class TestMiseAJour(unittest.TestCase):
         self.assertIn("ratée", tg.report_update({"notify": True, "ok": False, "error": "tests en échec"}))
         self.assertIsNone(tg.report_update({"notify": True, "ok": True, "notified": True}))
         self.assertIsNone(tg.report_update({"notify": False, "ok": True}))
+
+
+class TestAchatVariational(unittest.TestCase):
+    def test_interrupteur_separe(self):
+        from radar import tgcontrol as tg
+        copy, snipe, state = [], [], {}
+        kw = dict(status=lambda: "", switch=lambda on: copy.append(on) or (200, {"ok": True}),
+                  snipe_switch=lambda on: snipe.append(on) or (200, {"ok": True}))
+        self.assertIn("Aucune activation", tg.handle("ACHAT", 1000, state, **kw))  # pas de /achat_on avant
+        self.assertIn("ACHAT", tg.handle("/achat_on", 1000, state, **kw))
+        self.assertIn("Aucun lancement", tg.handle("OUI", 1010, state, **kw))  # OUI ne lance pas l'achat
+        self.assertIn("ACTIVÉ", tg.handle("ACHAT", 1010, state, **kw))
+        self.assertEqual((copy, snipe), ([], [True]))  # la copie à 1 $ n'est pas touchée
+        self.assertIn("COUPÉ", tg.handle("/achat_off", 1020, state, **kw))
+        self.assertEqual(snipe, [True, False])
+        tg.handle("/achat_on", 2000, state, **kw)
+        self.assertIn("Aucune activation", tg.handle("ACHAT", 2000 + tg.CONFIRM_WINDOW + 1, state, **kw))  # trop tard
+        self.assertEqual(snipe, [True, False])

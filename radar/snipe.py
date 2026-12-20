@@ -6,7 +6,8 @@ dit que le token est disponible MAINTENANT (« is live », « claim is open »�
 (« soon », « January », « 2027 »…).
 
 Garde-fous :
-- uniquement sur le Mac qui passe les ordres, avec le mode réel activé par Tim (sinon : simple alerte Telegram) ;
+- uniquement sur le Mac qui passe les ordres, avec SON interrupteur à lui (fichier SNIPE_LIVE, /achat_on), séparé
+  du réel de la copie à 1 $ (COPY_LIVE, /reel_on) : sinon, simple alerte Telegram ;
 - avant la fin du marché (31/12 23:59 heure de New York) et tant que le marché accepte des ordres ;
 - au plus MAX_SPEND $ en un seul ordre « au marché », jamais au-dessus de MAX_PRICE ;
 - une seule fois : l'achat fait (ou tenté), le déclencheur se désarme.
@@ -86,7 +87,7 @@ def yes_token(m: dict) -> str:
 
 
 def check(now: int, st: dict, trader=None, fetch=sitewatch.fetch_text, get=pm.get, parse=None) -> list[str]:
-    """Un regard : messages Telegram à envoyer. trader=None (réel coupé) → alerte seulement, sans achat."""
+    """Un regard : messages Telegram à envoyer. trader=None (achat réel coupé) → alerte seulement, sans achat."""
     s = st.setdefault("snipe", {})
     if s.get("done") or now > DEADLINE or now - s.get("last", 0) < EVERY:
         return []
@@ -99,10 +100,10 @@ def check(now: int, st: dict, trader=None, fetch=sitewatch.fetch_text, get=pm.ge
     if not m or m.get("closed") or m.get("acceptingOrders") is False:
         s["done"] = True
         return [head + "\nMarché fermé : pas d'achat."]
-    if trader is None:  # réel coupé : on prévient, et on réessaiera si Tim l'active (le déclencheur reste armé)
+    if trader is None:  # achat réel coupé : on prévient, et on réessaie si Tim l'active (le déclencheur reste armé)
         if not s.get("warned"):
             s["warned"] = True
-            return [head + f"\n⚪ Mode réel coupé : <b>pas d'achat</b>. Active le réel (/reel_on) pour que le bot achète "
+            return [head + f"\n⚪ Achat réel coupé : <b>pas d'achat</b>. Envoie /achat_on pour que le bot achète "
                            f"(au plus {MAX_SPEND:.0f} $, jamais au-dessus de {MAX_PRICE:.0%})."]
         return []
     s["done"] = True  # une seule tentative, même si elle échoue
@@ -119,7 +120,7 @@ def check(now: int, st: dict, trader=None, fetch=sitewatch.fetch_text, get=pm.ge
                    f" gain si Yes : +{shares - spent:.2f} $"]
 
 
-def status(st: dict) -> str:
+def status(st: dict, live: bool = False) -> str:
     """Ligne pour /etat."""
     s = st.get("snipe", {})
     if s.get("bought"):
@@ -127,4 +128,5 @@ def status(st: dict) -> str:
         return f"🎯 Achat Variational : fait ({b['spent']:.2f} $ pour {b['shares']:.2f} parts)"
     if s.get("done"):
         return "🎯 Achat Variational : désarmé (déjà tenté)"
-    return f"🎯 Achat Variational : armé ({MAX_SPEND:.0f} $ max, jusqu'à {MAX_PRICE:.0%}, avant le 31/12)"
+    sw = "🟢 réel ACTIVÉ (/achat_off pour couper)" if live else "⚪ réel coupé : alerte seulement (/achat_on)"
+    return f"🎯 Achat Variational : armé ({MAX_SPEND:.0f} $ max, jusqu'à {MAX_PRICE:.0%}, avant le 31/12) · {sw}"

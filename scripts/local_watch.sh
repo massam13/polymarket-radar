@@ -12,8 +12,8 @@ if [ "$1" = "copy" ]; then
   # Adresse publique de ton portefeuille (pas la clé) : pour te prévenir de tes propres ordres.
   MY_WALLET="$(/usr/bin/security find-generic-password -s polymarket-radar -a poly_funder -w 2>/dev/null)"
   export MY_WALLET
-  # Mode réel : la clé du portefeuille n'est lue que si Tim a créé le fichier COPY_LIVE.
-  if [ -f "$STATE/COPY_LIVE" ]; then
+  # Mode réel : la clé du portefeuille n'est lue que si Tim a activé un réel (copie COPY_LIVE ou achat Variational SNIPE_LIVE).
+  if [ -f "$STATE/COPY_LIVE" ] || [ -f "$STATE/SNIPE_LIVE" ]; then
     POLY_PRIVATE_KEY="$(/usr/bin/security find-generic-password -s polymarket-radar -a poly_private_key -w 2>/dev/null)"
     POLY_FUNDER="$(/usr/bin/security find-generic-password -s polymarket-radar -a poly_funder -w 2>/dev/null)"
     COPY_KEYS_LOADED=1

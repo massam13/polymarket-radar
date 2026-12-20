@@ -59,6 +59,7 @@ STATE_DIR = Path(os.environ.get("RADAR_LOCAL_STATE", "~/Library/Application Supp
 STATE = STATE_DIR / "copy_state.json"
 LIVE_FLAG = STATE_DIR / "COPY_LIVE"
 STOP_FLAG = STATE_DIR / "STOP"
+SNIPE_FLAG = STATE_DIR / "SNIPE_LIVE"  # interrupteur réel de l'achat Variational, séparé de COPY_LIVE
 LEADERS_FILE = STATE_DIR / "leaders.json"
 SCOUT_FILE = STATE_DIR / "scout.json"
 
@@ -522,7 +523,7 @@ def tg_status(st: dict, now: int) -> str:
     head = ("🟢 Réel <b>ACTIVÉ</b>" if live else "⚪ Réel <b>coupé</b>") + (" · ⏸ PAUSE (fichier STOP)" if STOP_FLAG.exists() else "")
     head += f"\nMises réelles aujourd'hui : {live_spent_today(st, now):.2f} $ sur {MAX_DAY:.0f} $"
     head += "\nComptes copiés : " + html.escape(", ".join(current_leaders().values()))
-    head += "\n" + snipe.status(st)
+    head += "\n" + snipe.status(st, SNIPE_FLAG.exists())
     return head + "\n" + summary(st, live) + "\n" + tgcontrol.HELP
 
 
@@ -626,9 +627,11 @@ def loop() -> int:
         t0 = time.time()
         now = int(t0)
         live = LIVE_FLAG.exists()
-        if live and control.remote(STATE_DIR):  # ce Mac pilote le serveur : il ne passe jamais d'ordre lui-même
+        snipe_live = SNIPE_FLAG.exists()
+        if (live or snipe_live) and control.remote(STATE_DIR):  # ce Mac pilote le serveur : jamais d'ordre lui-même
             LIVE_FLAG.unlink(missing_ok=True)
-            live = False
+            SNIPE_FLAG.unlink(missing_ok=True)
+            live = snipe_live = False
         if now - scouted >= 600:  # repérage des comptes au même profil, en tâche de fond (toutes les 12 h)
             scouted = now
             sc, lead = scout.load(SCOUT_FILE), current_leaders()
@@ -647,9 +650,10 @@ def loop() -> int:
                 if tgcontrol.poll(now, st, os.environ["TELEGRAM_BOT_TOKEN"], os.environ.get("TELEGRAM_CHAT_ID", ""),
                                   status=lambda: tg_status(st, now), send=lambda t: notify.send(t, as_html=True),
                                   switch=lambda on: control.switch(on, LIVE_FLAG, STOP_FLAG),
-                                  update=lambda: control.start_update(STATE_DIR, "tg")):
+                                  update=lambda: control.start_update(STATE_DIR, "tg"),
+                                  snipe_switch=lambda on: control.switch(on, SNIPE_FLAG, STOP_FLAG)):
                     save_state(st)
-                    live = LIVE_FLAG.exists()
+                    live, snipe_live = LIVE_FLAG.exists(), SNIPE_FLAG.exists()
             except Exception as e:
                 print(f"::warning title=Commandes Telegram KO::{type(e).__name__}: {e}"[:300], flush=True)
         if my_wallet and not control.remote(STATE_DIR) and now - watched >= MY_EVERY:
@@ -662,7 +666,7 @@ def loop() -> int:
         if STOP_FLAG.exists():
             time.sleep(POLL)
             continue
-        if live and trader is None:
+        if (live or snipe_live) and trader is None:
             if os.environ.get("COPY_KEYS_LOADED") != "1":
                 print("[copie] mode réel demandé : redémarrage pour lire le trousseau", flush=True)
                 return 0
@@ -676,17 +680,17 @@ def loop() -> int:
                     note(st, now, f"réel indisponible : {type(e).__name__}: {e}")
                     notify.send(f"🤖 ⚠️ <b>Copie en réel indisponible</b> : {html.escape(f'{type(e).__name__}: {e}')[:200]}\n"
                                 "La simulation continue.", as_html=True)
-        if not live:
+        if not (live or snipe_live):
             trader = None
         if not control.remote(STATE_DIR):  # achat Variational à l'annonce du token (seul le serveur achète)
             try:
-                for text in snipe.check(now, st, trader=trader):
+                for text in snipe.check(now, st, trader=trader if snipe_live else None):
                     notify.send(text, as_html=True)
                     note(st, now, re.sub(r"<[^>]+>", "", text)[:300])
             except Exception as e:
                 print(f"::warning title=Achat Variational KO::{type(e).__name__}: {e}"[:300], flush=True)
         try:
-            for text in step(now, st, trader=trader, live=live):
+            for text in step(now, st, trader=trader if live else None, live=live):
                 notify.send(text, as_html=True)
         except Exception as e:
             print(f"::warning title=Copie KO::{type(e).__name__}: {e}"[:300], flush=True)
