@@ -33,7 +33,7 @@ import re
 import time
 from pathlib import Path
 
-from . import control, dashboard, follow, notify, scout, tgcontrol
+from . import control, dashboard, follow, notify, scout, snipe, tgcontrol
 from . import polymarket as pm
 from .report import local
 
@@ -198,10 +198,13 @@ class LiveTrader:
             raise RuntimeError("clé ou adresse du portefeuille absente du trousseau")
         self.client = SecureClient.create(private_key=key, wallet=funder)
 
-    def order(self, token: str, side: str, amount: float, price: float) -> dict:
-        """Ordre « au marché » avec prix limite : achat de `amount` $ (frais compris) ou vente de `amount` parts, FAK."""
-        if side == "BUY" and amount > HARD_MAX + 1e-9:
-            raise RuntimeError(f"mise {amount} $ au-dessus du plafond de {HARD_MAX} $")
+    def order(self, token: str, side: str, amount: float, price: float, max_amount: float = HARD_MAX) -> dict:
+        """Ordre « au marché » avec prix limite : achat de `amount` $ (frais compris) ou vente de `amount` parts, FAK.
+        max_amount : plafond de l'achat ; 1 $ pour la copie, relevé seulement par l'achat Variational (snipe.MAX_SPEND)."""
+        from .snipe import MAX_SPEND
+        cap = min(max_amount, max(HARD_MAX, MAX_SPEND))
+        if side == "BUY" and amount > cap + 1e-9:
+            raise RuntimeError(f"mise {amount} $ au-dessus du plafond de {cap} $")
         if side == "BUY":
             amount = round(amount, 2)
             r = self.client.place_market_order(asset_id=token, side="BUY", amount=str(amount), max_spend=str(amount),
@@ -519,6 +522,7 @@ def tg_status(st: dict, now: int) -> str:
     head = ("🟢 Réel <b>ACTIVÉ</b>" if live else "⚪ Réel <b>coupé</b>") + (" · ⏸ PAUSE (fichier STOP)" if STOP_FLAG.exists() else "")
     head += f"\nMises réelles aujourd'hui : {live_spent_today(st, now):.2f} $ sur {MAX_DAY:.0f} $"
     head += "\nComptes copiés : " + html.escape(", ".join(current_leaders().values()))
+    head += "\n" + snipe.status(st)
     return head + "\n" + summary(st, live) + "\n" + tgcontrol.HELP
 
 
@@ -674,6 +678,13 @@ def loop() -> int:
                                 "La simulation continue.", as_html=True)
         if not live:
             trader = None
+        if not control.remote(STATE_DIR):  # achat Variational à l'annonce du token (seul le serveur achète)
+            try:
+                for text in snipe.check(now, st, trader=trader):
+                    notify.send(text, as_html=True)
+                    note(st, now, re.sub(r"<[^>]+>", "", text)[:300])
+            except Exception as e:
+                print(f"::warning title=Achat Variational KO::{type(e).__name__}: {e}"[:300], flush=True)
         try:
             for text in step(now, st, trader=trader, live=live):
                 notify.send(text, as_html=True)

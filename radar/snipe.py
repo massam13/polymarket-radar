@@ -1,0 +1,130 @@
+"""Achat automatique « Variational token d'ici le 31/12 » dès l'annonce officielle du lancement (demandé le 20/12).
+
+Sources (sites officiels, lisibles sans compte) : la feuille de route de la doc (case « Launch of the $VAR token »
+cochée) et le canal Telegram d'annonces (copie automatique des annonces Discord). Une annonce ne compte que si elle
+dit que le token est disponible MAINTENANT (« is live », « claim is open »…) et ne parle d'aucune date future
+(« soon », « January », « 2027 »…).
+
+Garde-fous :
+- uniquement sur le Mac qui passe les ordres, avec le mode réel activé par Tim (sinon : simple alerte Telegram) ;
+- avant la fin du marché (31/12 23:59 heure de New York) et tant que le marché accepte des ordres ;
+- au plus MAX_SPEND $ en un seul ordre « au marché », jamais au-dessus de MAX_PRICE ;
+- une seule fois : l'achat fait (ou tenté), le déclencheur se désarme.
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+
+from . import polymarket as pm
+from . import sitewatch
+
+SLUG = "will-variational-launch-a-token-by-december-31-2026-577-621"
+LINK = "https://polymarket.com/event/will-variational-launch-a-token-in-2025"
+DEADLINE = 1798779540        # 31/12/2026 23:59 heure de New York (UTC−5) = 01/01/2027 04:59 UTC
+MAX_SPEND = 50.0             # $ au plus (choix de Tim, 20/12)
+MAX_PRICE = 0.92             # on n'achète pas au-dessus (choix de Tim, 20/12)
+EVERY = 20                   # s entre deux regards
+ROADMAP = f"{sitewatch.DOCS}/getting-started/roadmap.md"
+TELEGRAM = "https://t.me/s/variational_io"
+
+TOKEN = re.compile(r"\$VAR\b|\bVAR token\b|\bVariational token\b|\btoken\b", re.I)
+LIVE = re.compile(r"\b(is|are)\s+(now\s+)?live\b|\bnow\s+live\b|\blive\s+now\b|\bhas\s+(officially\s+)?launched\b"
+                  r"|\bclaims?\s+(is|are)\s+(now\s+)?(open|live)\b|\bnow\s+(open|claimable|trading)\b"
+                  r"|\btrading\s+(is\s+)?(now\s+)?(open|live)\b|\bTGE\s+(is\s+)?(live|today|now)\b|\bclaim\s+(your|now)\b", re.I)
+FUTURE = re.compile(r"\b(coming\s+soon|soon|upcoming|will\s+(launch|go\s+live|be\s+(live|available|launched|claimable))"
+                    r"|launching|goes\s+live\s+on|scheduled|tomorrow|next\s+week|january|jan\.?\s*\d+|february|q1|2027)\b",
+                    re.I)
+
+
+NOT_IT = re.compile(r"Listing ≠ endorsement|\bperps?\b|\bswap on\b|Terms and Conditions|points program|registration", re.I)
+
+
+def announces_launch(text: str) -> bool:
+    """Annonce d'un token disponible maintenant (et pas d'une date à venir, ni une cotation, ni les CGU de l'airdrop)."""
+    return bool(TOKEN.search(text) and re.search(r"\bVAR\b|Variational", text) and LIVE.search(text)
+                and not FUTURE.search(text) and not NOT_IT.search(text))
+
+
+def roadmap_done(text: str) -> bool:
+    """Case « Launch of the $VAR token » cochée sur la feuille de route."""
+    return any(done and "launch" in item.lower() and ("$var" in item.lower() or "token" in item.lower())
+               for item, done in sitewatch.snap_checklist(text).items())
+
+
+def detect(st: dict, fetch=sitewatch.fetch_text) -> str | None:
+    """Raison du déclenchement, ou None. Le premier passage enregistre les annonces existantes sans déclencher."""
+    s = st.setdefault("snipe", {})
+    why = None
+    try:
+        if roadmap_done(fetch(ROADMAP)):
+            why = "feuille de route : « Launch of the $VAR token » cochée"
+    except Exception as e:
+        print(f"::warning title=Achat Variational KO::feuille de route : {type(e).__name__}: {e}"[:300], flush=True)
+    try:
+        posts = sitewatch.snap_telegram(fetch(TELEGRAM))
+        known = set(s.get("posts", []))
+        if "posts" in s:  # annonces nouvelles seulement
+            for pid in sorted(set(posts) - known, key=int):
+                if why is None and announces_launch(posts[pid]):
+                    why = f"annonce officielle : « {posts[pid][:200]} »"
+        s["posts"] = sorted(known | set(posts), key=int)[-200:]
+    except Exception as e:
+        print(f"::warning title=Achat Variational KO::annonces : {type(e).__name__}: {e}"[:300], flush=True)
+    return why
+
+
+def market(get=pm.get) -> dict | None:
+    rows = get(pm.GAMMA, "/markets", {"slug": SLUG}) or []
+    return rows[0] if rows else None
+
+
+def yes_token(m: dict) -> str:
+    outcomes, tokens = json.loads(m["outcomes"]), json.loads(m["clobTokenIds"])
+    return tokens[[o.lower() for o in outcomes].index("yes")]
+
+
+def check(now: int, st: dict, trader=None, fetch=sitewatch.fetch_text, get=pm.get, parse=None) -> list[str]:
+    """Un regard : messages Telegram à envoyer. trader=None (réel coupé) → alerte seulement, sans achat."""
+    s = st.setdefault("snipe", {})
+    if s.get("done") or now > DEADLINE or now - s.get("last", 0) < EVERY:
+        return []
+    s["last"] = now
+    why = detect(st, fetch)
+    if not why:
+        return []
+    head = f"🎯 <b>Variational : lancement du token détecté</b>\n{html.escape(why)}\n<a href=\"{LINK}\">Marché</a>"
+    m = market(get)
+    if not m or m.get("closed") or m.get("acceptingOrders") is False:
+        s["done"] = True
+        return [head + "\nMarché fermé : pas d'achat."]
+    if trader is None:  # réel coupé : on prévient, et on réessaiera si Tim l'active (le déclencheur reste armé)
+        if not s.get("warned"):
+            s["warned"] = True
+            return [head + f"\n⚪ Mode réel coupé : <b>pas d'achat</b>. Active le réel (/reel_on) pour que le bot achète "
+                           f"(au plus {MAX_SPEND:.0f} $, jamais au-dessus de {MAX_PRICE:.0%})."]
+        return []
+    s["done"] = True  # une seule tentative, même si elle échoue
+    from .copytrade import parse_fill
+    parse = parse or parse_fill
+    try:
+        shares, spent = parse(trader.order(yes_token(m), "BUY", MAX_SPEND, MAX_PRICE, max_amount=MAX_SPEND), "BUY")
+    except Exception as e:
+        return [head + f"\n⚠️ Achat refusé : {html.escape(str(e))[:200]}"]
+    s["bought"] = {"ts": now, "shares": shares, "spent": spent, "why": why}
+    if shares <= 0:
+        return [head + f"\nRien d'acheté : plus rien à vendre sous {MAX_PRICE:.0%}."]
+    return [head + f"\n✅ <b>Acheté « Yes »</b> : {spent:.2f} $ pour {shares:.2f} parts (prix moyen {spent / shares:.1%}),"
+                   f" gain si Yes : +{shares - spent:.2f} $"]
+
+
+def status(st: dict) -> str:
+    """Ligne pour /etat."""
+    s = st.get("snipe", {})
+    if s.get("bought"):
+        b = s["bought"]
+        return f"🎯 Achat Variational : fait ({b['spent']:.2f} $ pour {b['shares']:.2f} parts)"
+    if s.get("done"):
+        return "🎯 Achat Variational : désarmé (déjà tenté)"
+    return f"🎯 Achat Variational : armé ({MAX_SPEND:.0f} $ max, jusqu'à {MAX_PRICE:.0%}, avant le 31/12)"
