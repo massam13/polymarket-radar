@@ -39,6 +39,15 @@ def _log_for(lines: list[str], book: str) -> list[str]:
 def build(st: dict, now: int, book: str, live: bool, stopped: bool, prices: dict, settings: dict,
           spent_today: float, ui_token: str = "", scouting: dict | None = None, odds: dict | None = None) -> dict:
     b = st["books"][book]
+    hidden = {"closed": 0, "open": 0, "pnl": 0.0, "names": []}
+    if book == "sim":  # simulation : seulement les comptes suivis aujourd'hui (le réel montre tout, c'est de l'argent)
+        keep = settings["leaders"]
+        gone = [c for c in b["closed"] if c["wallet"] not in keep]
+        gone_open = [p for p in b["open"].values() if p["wallet"] not in keep]
+        hidden = {"closed": len(gone), "open": len(gone_open), "pnl": sum(c["pnl"] for c in gone),
+                  "names": sorted({c["leader"] for c in gone} | {p["leader"] for p in gone_open})}
+        b = {**b, "closed": [c for c in b["closed"] if c["wallet"] in keep],
+             "open": {k: p for k, p in b["open"].items() if p["wallet"] in keep}}
     stats = st["stats"]
     lags = stats.get("lags", []) if book == "sim" else stats.get("live_lags", [])
     skips = dict(stats.get("skips", {}))
@@ -66,7 +75,7 @@ def build(st: dict, now: int, book: str, live: bool, stopped: bool, prices: dict
     return {"book": book, "files": FILES, "ui_token": ui_token, "now": now, "live": live, "stopped": stopped, "spent_today": spent_today,
             "settings": settings, "stats": _book_stats(b, prices), "curve": _curve(b),
             "lag": statistics.median([lag for *_, lag in lags]) if lags else None, "copies": len(lags),
-            "skips": skips, "leaders": leaders, "open": opened, "closed": closed,
+            "skips": skips, "leaders": leaders, "open": opened, "closed": closed, "hidden": hidden,
             "scout": {"ts": scouting.get("ts"), "days": scouting.get("days", 30), "scanned": scouting.get("scanned", 0),
                       "rules": scouting.get("rules", {}),
                       "candidates": [c for c in scouting.get("candidates", []) if c["wallet"] not in settings["leaders"]]},
@@ -190,6 +199,9 @@ app.append(el("header", {},
   el("span", { style: "margin-left:auto" }, other)));
 if (age > 90) app.append(el("div", { class: "banner" },
   "⚠ Le bot ne s'est pas mis à jour depuis " + Math.round(age / 60) + " min : Mac en veille, éteint, ou service arrêté."));
+if (SIM && D.hidden && (D.hidden.closed || D.hidden.open)) app.append(el("div", { class: "banner", style: "border-left-color:var(--axis)" },
+  "Chiffres limités aux comptes suivis aujourd'hui. Masqués (comptes retirés : " + D.hidden.names.join(", ") + ") : " +
+  D.hidden.closed + " paris terminés (" + usd(D.hidden.pnl, true) + ")" + (D.hidden.open ? ", " + D.hidden.open + " en cours" : "") + "."));
 if (!SIM && !D.live && !D.stats.closed && !D.stats.open) app.append(el("div", { class: "banner", style: "border-left-color:var(--axis)" },
   "Le mode réel est coupé : cette page se remplira quand tu l'activeras. En attendant, suis la simulation. " +
   "Une fois activé : " + D.settings.stake + " $ par mise, " + D.settings.max_day + " $ par jour au maximum."));

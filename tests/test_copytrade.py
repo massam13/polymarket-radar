@@ -155,6 +155,13 @@ class TestCopie(unittest.TestCase):
         self.assertEqual((live["stats"]["closed"], live["stats"]["open"]), (1, 1))
         self.assertEqual(sim["leaders"][0]["copies"], 2)
         self.assertEqual(live["lag"], 4)
+        gone = {**settings, "leaders": {}}  # compte retiré : masqué en simulation, toujours visible en réel
+        sim2 = dashboard.build(self.st, NOW + 60, "sim", True, False, {"T9": 0.5}, gone, 2)
+        live2 = dashboard.build(self.st, NOW + 60, "live", True, False, {"T9": 0.5}, gone, 2)
+        self.assertEqual((sim2["stats"]["closed"], sim2["stats"]["open"], sim2["curve"]), (0, 0, []))
+        self.assertEqual((sim2["hidden"]["closed"], sim2["hidden"]["open"]), (1, 1))
+        self.assertEqual((live2["stats"]["closed"], live2["stats"]["open"]), (1, 1))
+        self.assertEqual(sim["hidden"]["closed"], 0)
         self.assertTrue(all(not l.split(" ", 2)[2].startswith("réel") for l in sim["log"]))
         self.assertTrue(all(not l.split(" ", 2)[2].startswith("sim") for l in live["log"]))
         with tempfile.TemporaryDirectory() as d:
