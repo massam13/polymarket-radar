@@ -604,6 +604,20 @@ def write_dashboard(st: dict, now: int, live: bool, prices: dict, folder: Path |
     (folder / "tableau.html").unlink(missing_ok=True)  # ancienne page unique
 
 
+def send_tableau(folder: Path, send=None) -> int:
+    """/tableau : envoie les deux pages telles qu'elles sont (sans jeton ni bouton) dans le chat Telegram de Tim."""
+    send = send or notify.send_document
+    tok, n = control.token(folder), 0
+    for name in (dashboard.FILES["sim"], dashboard.FILES["live"]):
+        try:
+            page = (folder / name).read_text(encoding="utf-8")
+        except OSError:
+            continue
+        n += bool(send(name, dashboard.offline_copy(page, tok).encode("utf-8"),
+                       "Simulation" if name == dashboard.FILES["sim"] else "Réel"))
+    return n
+
+
 def loop() -> int:
     """Tourne en continu (service launchd KeepAlive). Sort pour être relancé quand il faut relire le trousseau."""
     st, trader, written, cache, drawn, polled, scouted, watched = load_state(), None, "", {}, 0, 0, 0, 0
@@ -651,7 +665,8 @@ def loop() -> int:
                                   status=lambda: tg_status(st, now), send=lambda t: notify.send(t, as_html=True),
                                   switch=lambda on: control.switch(on, LIVE_FLAG, STOP_FLAG),
                                   update=lambda: control.start_update(STATE_DIR, "tg"),
-                                  snipe_switch=lambda on: control.switch(on, SNIPE_FLAG, STOP_FLAG)):
+                                  snipe_switch=lambda on: control.switch(on, SNIPE_FLAG, STOP_FLAG),
+                                  tableau=lambda: send_tableau(STATE_DIR)):
                     save_state(st)
                     live, snipe_live = LIVE_FLAG.exists(), SNIPE_FLAG.exists()
             except Exception as e:

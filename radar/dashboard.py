@@ -194,10 +194,11 @@ const other = el("a", { href: location.protocol === "http:" ? (SIM ? "/reel" : "
 app.append(el("header", {},
   el("h1", {}, SIM ? "Copie de paris · Simulation" : "Copie de paris · Réel"),
   el("span", { class: "pill" }, el("i", { class: "dot", style: "background:" + state[1] }), state[0]),
-  el("span", { class: "muted" }, "Mis à jour " + (age < 60 ? "il y a " + age + " s" : "le " + when(D.now)) +
+  el("span", { class: "muted" }, D.offline ? "Photo du " + when(D.now) + " · retape /tableau sur Telegram pour rafraîchir"
+     : "Mis à jour " + (age < 60 ? "il y a " + age + " s" : "le " + when(D.now)) +
      " · un regard toutes les " + D.settings.poll + " s · page rechargée toutes les 15 s"),
-  el("span", { style: "margin-left:auto" }, other)));
-if (age > 90) app.append(el("div", { class: "banner" },
+  D.offline ? "" : el("span", { style: "margin-left:auto" }, other)));
+if (age > 90 && !D.offline) app.append(el("div", { class: "banner" },
   "⚠ Le bot ne s'est pas mis à jour depuis " + Math.round(age / 60) + " min : Mac en veille, éteint, ou service arrêté."));
 if (SIM && D.hidden && (D.hidden.closed || D.hidden.open)) app.append(el("div", { class: "banner", style: "border-left-color:var(--axis)" },
   "Chiffres limités aux comptes suivis aujourd'hui. Masqués (comptes retirés : " + D.hidden.names.join(", ") + ") : " +
@@ -207,7 +208,7 @@ if (!SIM && !D.live && !D.stats.closed && !D.stats.open) app.append(el("div", { 
   "Une fois activé : " + D.settings.stake + " $ par mise, " + D.settings.max_day + " $ par jour au maximum."));
 
 // ---- bouton marche / arrêt (page Réel, servie par le bot sur http://127.0.0.1:8790)
-if (!SIM) {
+if (!SIM && !D.offline) {  // pas de bouton dans la photo envoyée par /tableau
   const served = location.protocol === "http:" && D.ui_token;
   const msg = el("div", { class: "muted", style: "font-size:13px" });
   const btn = el("button", { class: "btn" + (D.live ? "" : " go"), type: "button" }, D.live ? "Couper le réel" : "Lancer le réel");
@@ -459,3 +460,11 @@ app.append(doneCard, logCard);
 </body>
 </html>
 """
+
+
+def offline_copy(page: str, token: str) -> str:
+    """Photo d'une page pour /tableau : sans le jeton du bouton, sans bouton ni rechargement automatique."""
+    if token:
+        page = page.replace(json.dumps(token), '""')
+    page = page.replace('"ui_token": ""', '"ui_token": "", "offline": true', 1)
+    return page.replace('<meta http-equiv="refresh" content="15">\n', "", 1)

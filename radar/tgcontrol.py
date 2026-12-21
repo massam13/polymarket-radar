@@ -18,8 +18,9 @@ import urllib.request
 
 CONFIRM_WINDOW = 120
 MAX_AGE = 300
-HELP = ("🤖 Commandes : /etat · /reel_on (puis OUI) · /reel_off · /achat_on (puis ACHAT) · /achat_off · /maj · /aide")
+HELP = ("🤖 Commandes : /etat · /tableau · /reel_on (puis OUI) · /reel_off · /achat_on (puis ACHAT) · /achat_off · /maj · /aide")
 COMMANDS = [("etat", "Réel allumé ou coupé, mises du jour, bilan"),
+            ("tableau", "Recevoir le tableau de bord (simulation et réel)"),
             ("reel_on", "Lancer la copie en réel (confirmation OUI)"),
             ("reel_off", "Couper la copie en réel tout de suite"),
             ("achat_on", "Achat Variational en réel (confirmation ACHAT)"),
@@ -28,6 +29,7 @@ COMMANDS = [("etat", "Réel allumé ou coupé, mises du jour, bilan"),
             ("aide", "Récapitulatif des commandes")]
 AIDE = ("🤖 <b>Commandes du bot de copie</b>\n"
         "/etat : réel allumé ou coupé, mises du jour, bilan simulation et réel\n"
+        "/tableau : recevoir le tableau de bord (simulation et réel) en fichiers, photo de l'instant\n"
         "/reel_on : lancer le réel, puis répondre <b>OUI</b> dans les 2 minutes\n"
         "/reel_off : couper le réel tout de suite (les paris déjà pris restent ouverts)\n"
         "/achat_on : achat Variational en réel (50 $ max à l'annonce du token), puis répondre <b>ACHAT</b> dans les 2 minutes\n"
@@ -54,7 +56,7 @@ def fetch(token: str, offset: int) -> list[dict]:
         return json.loads(r.read()).get("result", [])
 
 
-def handle(text: str, now: int, tg: dict, status, switch, update=None, snipe_switch=None) -> str | None:
+def handle(text: str, now: int, tg: dict, status, switch, update=None, snipe_switch=None, tableau=None) -> str | None:
     """Réponse (HTML Telegram) à un message de Tim, ou None s'il n'y a rien à répondre."""
     text = (text or "").strip()
     if text == "OUI":
@@ -81,6 +83,12 @@ def handle(text: str, now: int, tg: dict, status, switch, update=None, snipe_swi
         return status()
     if cmd in ("/aide", "/help", "/start"):
         return AIDE
+    if cmd in ("/tableau", "/tableaux", "/dashboard"):
+        if tableau is None:
+            return "Tableau indisponible sur ce Mac."
+        n = tableau()
+        return (f"📊 Tableau envoyé ({n} fichiers) : ouvre-les, ce sont des photos de maintenant. Retape /tableau pour rafraîchir."
+                if n else "⚠ Tableau pas encore écrit, réessaie dans 15 s.")
     if cmd == "/reel_on":
         tg["confirm_until"] = now + CONFIRM_WINDOW
         return ("⚠ Copie en <b>RÉEL</b> : 1 $ par mise, 20 $ par jour au maximum, sur les comptes cochés dans le tableau.\n"
@@ -122,7 +130,8 @@ def report_update(res: dict) -> str | None:
         ("\nVersion en place : " + html.escape(res["version"]) if res.get("version") else "")
 
 
-def poll(now: int, st: dict, token: str, chat: str, status, switch, send, get=fetch, update=None, snipe_switch=None) -> bool:
+def poll(now: int, st: dict, token: str, chat: str, status, switch, send, get=fetch, update=None, snipe_switch=None,
+         tableau=None) -> bool:
     """Lit les nouveaux messages et y répond. Renvoie True si l'état a changé (à sauvegarder tout de suite)."""
     tg = st.setdefault("tg", {})
     ups = get(token, int(tg.get("offset", 0)))
@@ -131,7 +140,7 @@ def poll(now: int, st: dict, token: str, chat: str, status, switch, send, get=fe
         m = u.get("message") or {}
         if str((m.get("chat") or {}).get("id")) != str(chat).strip() or now - int(m.get("date", 0)) > MAX_AGE:
             continue
-        reply = handle(m.get("text", ""), now, tg, status, switch, update, snipe_switch)
+        reply = handle(m.get("text", ""), now, tg, status, switch, update, snipe_switch, tableau)
         if reply:
             send(reply)
     return bool(ups)

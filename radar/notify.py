@@ -38,6 +38,23 @@ def plain(text: str) -> str:
     return html.unescape(re.sub(r"</?b>", "", text))
 
 
+def send_document(name: str, data: bytes, caption: str = "") -> bool:
+    """Envoie un fichier dans le chat Telegram de Tim (TELEGRAM_CHAT_ID) seulement."""
+    tg_token, tg_chat = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip(), os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not (tg_token and tg_chat):
+        return False
+    boundary = f"----radar{int(time.time() * 1000)}"
+    parts = []
+    for k, v in (("chat_id", tg_chat), ("caption", caption)):
+        parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+    parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="document"; filename="{name}"\r\n'
+                 f"Content-Type: text/html; charset=utf-8\r\n\r\n".encode() + data + b"\r\n")
+    body = b"".join(parts) + f"--{boundary}--\r\n".encode()
+    url = f"https://api.telegram.org/bot{urllib.parse.quote(tg_token, safe=':')}/sendDocument"
+    req = urllib.request.Request(url, data=body, headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
+    return _try("Telegram (fichier)", lambda: urllib.request.urlopen(req, timeout=60).read())
+
+
 def send(text: str, as_html: bool = False) -> list[str]:
     """Envoie sur tous les canaux configurés. Renvoie la liste des canaux qui ont réussi.
     as_html : le texte est en HTML Telegram (<b>, <a href>), converti en texte brut pour les autres canaux."""

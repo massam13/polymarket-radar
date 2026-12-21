@@ -95,3 +95,32 @@ class TestAchatVariational(unittest.TestCase):
         tg.handle("/achat_on", 2000, state, **kw)
         self.assertIn("Aucune activation", tg.handle("ACHAT", 2000 + tg.CONFIRM_WINDOW + 1, state, **kw))  # trop tard
         self.assertEqual(snipe, [True, False])
+
+
+class TestTableau(unittest.TestCase):
+    def test_commande(self):
+        from radar import tgcontrol as tg
+        kw = dict(status=lambda: "", switch=lambda on: (200, {"ok": True}))
+        self.assertIn("2 fichiers", tg.handle("/tableau", 1000, {}, tableau=lambda: 2, **kw))
+        self.assertIn("pas encore", tg.handle("/tableau", 1000, {}, tableau=lambda: 0, **kw))
+        self.assertIn("indisponible", tg.handle("/tableau", 1000, {}, **kw))
+        self.assertIn("tableau", [c for c, _ in tg.COMMANDS])
+        self.assertIn("/tableau", tg.AIDE)
+
+    def test_photo_sans_jeton_ni_bouton(self):
+        import tempfile
+        from pathlib import Path
+        from radar import copytrade as ct, dashboard
+        st = ct.load_state(Path("/nonexistent/x.json"))
+        with tempfile.TemporaryDirectory() as d:
+            ct.write_dashboard(st, 1797760000, False, {}, Path(d))
+            tok = (Path(d) / "ui_token").read_text().strip()
+            self.assertIn(tok, (Path(d) / "tableau-reel.html").read_text())
+            sent = []
+            n = ct.send_tableau(Path(d), send=lambda name, data, cap: sent.append((name, data.decode())) or True)
+        self.assertEqual(n, 2)
+        self.assertEqual([s[0] for s in sent], ["tableau-simulation.html", "tableau-reel.html"])
+        for name, page in sent:
+            self.assertNotIn(tok, page)
+            self.assertIn('"offline": true', page)
+            self.assertNotIn('http-equiv="refresh"', page)
