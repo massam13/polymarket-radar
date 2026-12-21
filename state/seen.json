@@ -259,10 +259,6 @@
   "cash": 2400.0,
   "ts": 1797451258
  },
- "log:bet:0x633ec78e22ad895937e327186065ab173ddd3d9a:0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c:0": {
-  "cash": 2275.3815649999997,
-  "ts": 1797259534
- },
  "log:bet:0x640807f5a8e61c6e76fba29e94c123e87a365807:0x128e8e725fff25f7ab942cbdae8eca9ed287ea8efc6cfa1cc9b1230f2fca2162:0": {
   "cash": 1300.0000001258063,
   "ts": 1797390931
@@ -294,10 +290,6 @@
  "log:bet:0x6f6de33e2d539473fb1d46eabd06224eeb4530bc:0x94f240d042917cabd55f0bcbcac7d4d2accd4436773bf91596f76572cac643cb:0": {
   "cash": 1000.0000006673315,
   "ts": 1797734741
- },
- "log:bet:0x6fbbc363b0c84fd2c12fa0d67bb8ccb18a97a41a:0x50642b28be893e8752649e9ae6d687558fc5dcfeeecd10713cf59ef6ea0edce4:1": {
-  "cash": 24138.42847,
-  "ts": 1797259534
  },
  "log:bet:0x73192b9597c4496f8c338b36239bdf4218ac0299:0x487c395a01745992556f7d4a677e5c7a3c8868532325f847cdf5200240562b2b:0": {
   "cash": 1146.8358988847006,
@@ -435,17 +427,9 @@
   "cash": 3814.732,
   "ts": 1797288333
  },
- "log:bet:0x9421b492b2076065e83843090c0c2d97ec095760:0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c:0": {
-  "cash": 2554.908,
-  "ts": 1797259534
- },
  "log:bet:0x9528e0f14784aa1f7a7883f6e3ef5602f1575b8a:0x2c03c41e5032364cb7166e842bdd22913f28aa2c837d8432704aa89c338875c8:0": {
   "cash": 5555.609997892177,
   "ts": 1797300933
- },
- "log:bet:0x96489abcb9f583d6835c8ef95ffc923d05a86825:0x50642b28be893e8752649e9ae6d687558fc5dcfeeecd10713cf59ef6ea0edce4:1": {
-  "cash": 4641.852778,
-  "ts": 1797259534
  },
  "log:bet:0x96489abcb9f583d6835c8ef95ffc923d05a86825:0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c:0": {
   "cash": 7513.08,
@@ -687,10 +671,6 @@
   "cash": 1627.1775609174254,
   "ts": 1797445873
  },
- "log:bet:0xd218e474776403a330142299f7796e8ba32eb5c9:0x50642b28be893e8752649e9ae6d687558fc5dcfeeecd10713cf59ef6ea0edce4:1": {
-  "cash": 6887.484155000001,
-  "ts": 1797259534
- },
  "log:bet:0xd218e474776403a330142299f7796e8ba32eb5c9:0xc4b07998e8f9bf6b95f079d6dc0529f3c6f59698d4e168817ad5f99304de6c57:1": {
   "cash": 1120.756698992,
   "ts": 1797364858
@@ -840,9 +820,9 @@
   "ts": 1797630341
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.3765,
+  "last": 0.379,
   "ref": 0.353,
-  "ts": 1797863472
+  "ts": 1797864361
  },
  "report:hourly": {
   "ts": 1797861667
@@ -853,7 +833,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1797863472
+  "ts": 1797864361
  },
  "site:variational:app": {
   "snap": {
@@ -882,7 +862,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1797863472
+  "ts": 1797864361
  },
  "site:variational:index": {
   "snap": {
@@ -960,7 +940,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1797863472
+  "ts": 1797864361
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1002,7 +982,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1797863472
+  "ts": 1797864361
  },
  "site:variational:telegram": {
   "snap": {
@@ -1027,7 +1007,7 @@
    "489": "iShares Bitcoin Trust ETF`$IBIT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/IBIT",
    "490": "For week 53 of the Omni points program, 150,000 points were distributed across 25,316 accounts."
   },
-  "ts": 1797863472
+  "ts": 1797864361
  },
  "site:variational:token": {
   "snap": [
@@ -1042,7 +1022,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1797863472
+  "ts": 1797864361
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
