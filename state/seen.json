@@ -427,10 +427,6 @@
   "cash": 9973.077,
   "ts": 1797499854
  },
- "log:bet:0x93fb8127a1b21a112b11af936361225df0563e4a:0xe802435286a79c0086810443a824d596619a6f34f901c112f0b70e4e140d6165:0": {
-  "cash": 3814.732,
-  "ts": 1797288333
- },
  "log:bet:0x9528e0f14784aa1f7a7883f6e3ef5602f1575b8a:0x2c03c41e5032364cb7166e842bdd22913f28aa2c837d8432704aa89c338875c8:0": {
   "cash": 5555.609997892177,
   "ts": 1797300933
@@ -826,7 +822,7 @@
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
   "last": 0.397,
   "ref": 0.397,
-  "ts": 1797892255
+  "ts": 1797893140
  },
  "report:hourly": {
   "ts": 1797890464
@@ -837,7 +833,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1797892255
+  "ts": 1797893140
  },
  "site:variational:app": {
   "snap": {
@@ -866,7 +862,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1797892255
+  "ts": 1797893140
  },
  "site:variational:index": {
   "snap": {
@@ -944,7 +940,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1797892255
+  "ts": 1797893140
  },
  "site:variational:roadmap": {
   "snap": {
@@ -986,7 +982,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1797892255
+  "ts": 1797893140
  },
  "site:variational:telegram": {
   "snap": {
@@ -1011,7 +1007,7 @@
    "489": "iShares Bitcoin Trust ETF`$IBIT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/IBIT",
    "490": "For week 53 of the Omni points program, 150,000 points were distributed across 25,316 accounts."
   },
-  "ts": 1797892255
+  "ts": 1797893140
  },
  "site:variational:token": {
   "snap": [
@@ -1026,7 +1022,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1797892255
+  "ts": 1797893140
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
