@@ -120,7 +120,7 @@ def snap_app(base: str, fetch) -> dict:
     return {"routes": routes, "dates": dates, "schedule_end": max(schedule, default="")}
 
 
-def snap_telegram(text: str) -> dict[str, str]:
+def snap_telegram(text: str, limit: int = 500) -> dict[str, str]:
     """Aperçu web d'un canal Telegram public (t.me/s/<canal>) : {numéro du message: texte}, 20 derniers messages."""
     out: dict[str, str] = {}
     for part in re.split(r'(?=<div class="tgme_widget_message_wrap)', text)[1:]:
@@ -130,7 +130,7 @@ def snap_telegram(text: str) -> dict[str, str]:
             txt = html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<br\s*/?>", "\n", body.group(1)))) if body else ""
             txt = re.sub(r"^\s*New announcement from \S+ in Discord:\s*", "", txt)
             txt = re.sub(r"\s*(X Post|@ ?here|@ ?everyone)\s*", " ", txt)
-            out[post.group(1)] = _cut(" ".join(txt.split()), 500) or "(message sans texte : image, vidéo ou sondage)"
+            out[post.group(1)] = _cut(" ".join(txt.split()), limit) or "(message sans texte : image, vidéo ou sondage)"
     return out
 
 

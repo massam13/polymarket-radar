@@ -32,7 +32,7 @@ AIDE = ("🤖 <b>Commandes du bot de copie</b>\n"
         "/tableau : recevoir le tableau de bord (simulation et réel) en fichiers, photo de l'instant\n"
         "/reel_on : lancer le réel, puis répondre <b>OUI</b> dans les 2 minutes\n"
         "/reel_off : couper le réel tout de suite (les paris déjà pris restent ouverts)\n"
-        "/achat_on : achat Variational en réel (50 $ max à l'annonce du token), puis répondre <b>ACHAT</b> dans les 2 minutes\n"
+        "/achat_on : achat Variational en réel (50 $ max à l'annonce du token ou d'une date avant le 31/12), puis répondre <b>ACHAT</b> dans les 2 minutes\n"
         "/achat_off : couper l'achat Variational en réel (il ne fera plus qu'alerter)\n"
         "/maj : mettre le bot à jour depuis GitHub (tests d'abord ; le réel reste comme il est)\n"
         "/aide : ce récapitulatif\n\n"
@@ -74,7 +74,7 @@ def handle(text: str, now: int, tg: dict, status, switch, update=None, snipe_swi
         code, out = snipe_switch(True)
         if not out.get("ok"):
             return "⚠ Achat réel pas activé : " + html.escape(str(out.get("error", "refusé")))
-        return ("✅ <b>Achat Variational en RÉEL ACTIVÉ</b> : à l'annonce du token, le bot achète « Yes » (50 $ max, "
+        return ("✅ <b>Achat Variational en RÉEL ACTIVÉ</b> : à l'annonce du token ou d'une date avant le 31/12, le bot achète « Yes » (50 $ max, "
                 "jusqu'à 92 %). La copie à 1 $ ne change pas. Le bot redémarre pour lire la clé (~15 s). Pour couper : /achat_off")
     if not text.startswith("/"):
         return None
@@ -105,7 +105,7 @@ def handle(text: str, now: int, tg: dict, status, switch, update=None, snipe_swi
         if snipe_switch is None:
             return "Achat Variational indisponible sur ce Mac."
         tg["snipe_confirm_until"] = now + CONFIRM_WINDOW
-        return ("⚠ Achat Variational en <b>RÉEL</b> : dès l'annonce officielle du token avant le 31/12, le bot achète "
+        return ("⚠ Achat Variational en <b>RÉEL</b> : dès que l'équipe annonce le token, ou une date de lancement avant le 31/12, le bot achète "
                 "« Yes » pour <b>50 $ maximum</b>, jamais au-dessus de 92 %, une seule fois. Indépendant de la copie à 1 $.\n"
                 "Réponds <b>ACHAT</b> (en majuscules) dans les 2 minutes pour activer.")
     if cmd == "/achat_off":

@@ -4,6 +4,7 @@ import unittest
 from radar import snipe
 
 NOW = 1797760000  # 20/12/2026
+DEC22 = 1797937200  # 22/12/2026 12:00 à Paris
 ROAD_TODO = "* [x] Launch Omni\n* [ ] Launch of the $VAR token\n"
 ROAD_DONE = "* [x] Launch Omni\n* [x] Launch of the $VAR token\n"
 
@@ -61,7 +62,8 @@ class TestAchatVariational(unittest.TestCase):
         st, tr = {}, Trader()
         old = (1, "$VAR is now live!")  # déjà là au premier passage : ignorée
         self.assertEqual(self.run_once(st, ROAD_TODO, [old], NOW, tr), [])
-        self.assertEqual(self.run_once(st, ROAD_TODO, [old, (2, "The $VAR token will launch on January 15")], NOW + 30, tr), [])
+        [msg] = self.run_once(st, ROAD_TODO, [old, (2, "The $VAR token will launch on January 15")], NOW + 30, tr)
+        self.assertIn("après le 31/12", msg)  # date trop tardive : alerte, pas d'achat
         self.assertEqual(tr.calls, [])
         [msg] = self.run_once(st, ROAD_TODO, [old, (3, "$VAR is now live! Claim now")], NOW + 60, tr)
         self.assertEqual(tr.calls, [("TYES", "BUY", 50.0, 0.92, 50.0)])
@@ -114,6 +116,83 @@ class TestAchatVariational(unittest.TestCase):
         self.run_once(st, ROAD_TODO, [], NOW)
         self.assertIn("/achat_on", self.run_once(st, ROAD_TODO, [post], NOW + 30)[0])
         self.assertIn("Acheté", self.run_once(st, ROAD_TODO, [post], NOW + 60, tr)[0])
+
+    def test_dates(self):
+        import datetime as dt
+        from radar import launchdate
+        d = lambda m, j, y=2026: dt.date(y, m, j)
+        ferme = {"$VAR launches on December 29": d(12, 29), "The $VAR token will launch on Dec. 29th, 2026.": d(12, 29),
+                 "The VAR TGE is scheduled for Tuesday, December 29 at 14:00 UTC": d(12, 29), "TGE: December 28": d(12, 28),
+                 "$VAR goes live tomorrow!": d(12, 23), "$VAR TGE is this Thursday.": d(12, 24), "$VAR launches today": d(12, 22),
+                 "On December 30, $VAR goes live. Registration stays open until February 27, 2027.": d(12, 30),
+                 "$VAR claims open 12/29": d(12, 29), "The Variational token will be live on 29 December": d(12, 29),
+                 "$VAR will launch on January 15": d(1, 15, 2027), "$VAR TGE date: 2026-12-31": d(12, 31),
+                 "The wait is over. $VAR is coming December 29.": d(12, 29), "Tomorrow, $VAR goes live.": d(12, 23)}
+        for t, day in ferme.items():
+            self.assertEqual([(x[0], x[1]) for x in launchdate.find(t, DEC22)], [(day, True)], t)
+        flou = ["$VAR launches next week", "$VAR is expected... $VAR launches December 29 if audits pass", "$VAR will launch in January",
+                "We hope $VAR launches December 29"]
+        for t in flou:
+            self.assertEqual([x[1] for x in launchdate.find(t, DEC22)], [False], t)
+        rien = ["Register before December 27 to receive $VAR at TGE.", "Sign the terms by December 27 to receive VAR at TGE",
+                "To receive $VAR at launch, register by December 27.", "$VAR airdrop registration closes December 28",
+                "$VAR will not launch on December 29", "Does $VAR launch on December 29?", "$ABC TGE is December 29",
+                "Today, we're announcing that Omni is moving to Arc. More on $VAR soon.", "Final points distribution is on December 25.",
+                "$VAR perps launch December 29", "The Variational token ($VAR) will be launched in Q4 2026.",
+                "Points continue until $VAR TGE. A trading competition starts December 24.",
+                "Variational is entering a long-term strategic partnership with @circle, backed by a $300M commitment.",
+                "A $10,000 EURUSD round trip on 14 Dec 2026 cost $1.12 on Omni", "TGE moved from December 29 to January 12"]
+        for t in rien:
+            self.assertEqual(launchdate.find(t, DEC22), [], t)
+
+    def test_date_avant_le_31_achete(self):
+        for t, buys in (("$VAR launches on December 29", 1), ("$VAR launches on December 31", 0), ("$VAR launches on January 12", 0),
+                        ("$VAR launches next week", 0)):
+            st, tr = {}, Trader()
+            self.run_once(st, ROAD_TODO, [], DEC22, tr)
+            [msg] = self.run_once(st, ROAD_TODO, [(3, t)], DEC22 + 30, tr)
+            self.assertEqual(len(tr.calls), buys, t)
+            self.assertIn("29/12" if buys else "Pas d'achat automatique", msg)
+            self.assertEqual(self.run_once(st, ROAD_TODO, [(3, t), (4, t)], DEC22 + 60, tr), [])  # pas de doublon
+            self.assertEqual(len(tr.calls), buys)
+
+    def test_lecture_de_x(self):
+        import urllib.error
+        from unittest import mock
+        asked = []
+        tl = [{"id": "100", "text": "$VAR is now live!", "created_at": "2026-12-20T10:00:00.000Z"}]
+
+        def xget(path, params=None):
+            asked.append((path, dict(params or {})))
+            if "username" in path:
+                return {"data": {"id": "7"}}
+            if self.boom:
+                raise urllib.error.HTTPError("u", self.boom, "x", {}, None)
+            return {"data": [r for r in tl if int(r["id"]) > int(params.get("since_id", 0))]} 
+
+        def go(now):
+            return snipe.check(now, st, trader=tr, fetch=lambda u: ROAD_TODO if u == snipe.ROADMAP else "", get=lambda *a, **k: MARKET, xget=xget)
+        self.boom = 0
+        with mock.patch.dict("os.environ", {"X_BEARER_TOKEN": "test"}):
+            st, tr = {}, Trader()
+            self.assertEqual(go(DEC22), [])  # post déjà là : ignoré
+            tl.append({"id": "101", "text": "@bob $VAR is now live", "created_at": "2026-12-22T11:00:00.000Z", "in_reply_to_user_id": "9"})
+            self.assertEqual(go(DEC22 + 30), [])  # réponse à quelqu'un
+            self.assertEqual(asked[-1][1]["since_id"], "100")
+            self.boom = 402
+            self.assertIn("plus de crédit", go(DEC22 + 60)[0])
+            n = len(asked)
+            self.assertEqual(go(DEC22 + 90), [])  # attend 15 min avant de réessayer
+            self.assertEqual(len(asked), n)
+            self.boom = 0
+            tl.append({"id": "102", "text": "A thread", "created_at": "2026-12-22T11:05:00.000Z", "in_reply_to_user_id": "7",
+                       "note_tweet": {"text": "Thread 2/2\n\n$VAR TGE is tomorrow."}})
+            [msg] = go(DEC22 + 1000)
+            self.assertIn("23/12", msg)
+            self.assertIn("compte X", msg)
+            self.assertEqual(len(tr.calls), 1)
+            self.assertIn("X lu", snipe.status({"snipe": {"x": {"ok": True}}}))
+        self.assertIn("X pas configuré", snipe.status({}))
 
     def test_apres_le_31(self):
         st, tr = {}, Trader()

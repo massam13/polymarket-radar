@@ -1,9 +1,10 @@
 """Achat automatique « Variational token d'ici le 31/12 » dès l'annonce officielle du lancement (demandé le 20/12).
 
 Sources (sites officiels, lisibles sans compte) : la feuille de route de la doc (case « Launch of the $VAR token »
-cochée) et le canal Telegram d'annonces (copie automatique des annonces Discord). Une annonce ne compte que si elle
-dit que le token est disponible MAINTENANT (« is live », « claim is open »…) et ne parle d'aucune date future
-(« soon », « January », « 2027 »…).
+cochée), le canal Telegram d'annonces (copie automatique des annonces Discord) et, si Tim a rangé une clé, le compte X
+officiel (xfeed.py). Une annonce compte si elle dit que le token est disponible MAINTENANT (« is live »…) ou si elle
+donne une date de lancement ferme AVANT le 31/12 (launchdate.py, demandé le 22/12). Le 31 même, une date incertaine ou
+une date plus tardive : simple alerte.
 
 Garde-fous :
 - uniquement sur le Mac qui passe les ordres, avec SON interrupteur à lui (fichier SNIPE_LIVE, /achat_on), séparé
@@ -16,16 +17,19 @@ Garde-fous :
 """
 from __future__ import annotations
 
+import datetime as dt
 import html
 import json
 import math
 import re
+import time
 
 from . import polymarket as pm
-from . import sitewatch
+from . import launchdate, sitewatch, xfeed
 
 SLUG = "will-variational-launch-a-token-by-december-31-2026-577-621"
 LINK = "https://polymarket.com/event/will-variational-launch-a-token-in-2025"
+LAST_DAY = dt.date(2026, 12, 30)  # dernière date annoncée qui déclenche l'achat (« avant le 31/12 »)
 DEADLINE = 1798779540        # 31/12/2026 23:59 heure de New York (UTC−5) = 01/01/2027 04:59 UTC
 MAX_SPEND = 50.0             # $ au plus (choix de Tim, 20/12)
 MAX_PRICE = 0.92             # on n'achète pas au-dessus (choix de Tim, 20/12)
@@ -84,22 +88,54 @@ def roadmap_done(text: str) -> bool:
                for item, done in sitewatch.snap_checklist(text).items())
 
 
-def detect(st: dict, fetch=sitewatch.fetch_text) -> str | None:
+def read_post(s: dict, text: str, ts: int, src: str) -> str | None:
+    """Raison d'acheter donnée par ce message, ou None. Une date qui ne suffit pas part en simple alerte (s["notes"])."""
+    quote = f"{src} : « {text[:300]} »"
+    if announces_launch(text):
+        return quote
+    late = None
+    for day, sure, phrase in launchdate.find(text, ts):
+        if day < dt.datetime.fromtimestamp(ts, dt.timezone.utc).date() - dt.timedelta(days=1):
+            continue
+        if sure and day <= LAST_DAY:
+            return f"lancement annoncé pour le {day:%d/%m} · {src} : « {phrase[:300]} »"
+        why = ("date pas ferme" if not sure else "le 31/12 même : trop juste, au moindre retard c'est perdu" if day.year == 2026
+               else "après le 31/12")
+        late = f"{day:%d/%m/%Y} environ ({why})" if not sure else f"{day:%d/%m/%Y} ({why})"
+    if late and late not in s.setdefault("dates", []):
+        s["dates"].append(late)
+        s.setdefault("notes", []).append(f"🗓 <b>Variational : date de lancement évoquée</b> : {html.escape(late)}. <b>Pas d'achat automatique.</b>\n"
+                                         f"{html.escape(quote)}\n<a href=\"{LINK}\">Marché</a>")
+    return None
+
+
+def detect(st: dict, fetch=sitewatch.fetch_text, now: int | None = None, xget=None) -> str | None:
     """Raison du déclenchement, ou None. Le premier passage enregistre les annonces existantes sans déclencher."""
     s = st.setdefault("snipe", {})
+    now = int(time.time()) if now is None else now
     why = None
+    if xfeed.configured():  # la plus rapide, donc en premier
+        try:
+            posts, note = xfeed.new_posts(s.setdefault("x", {}), now, **({"get": xget} if xget else {}))
+            if note:
+                s.setdefault("notes", []).append(note)
+            for ts, text in posts:
+                why = why or read_post(s, text, ts, "compte X officiel")
+        except Exception as e:
+            print(f"::warning title=Achat Variational KO::X : {type(e).__name__}: {e}"[:300], flush=True)
+        if why:
+            return why
     try:
         if roadmap_done(fetch(ROADMAP)):
             why = "feuille de route : « Launch of the $VAR token » cochée"
     except Exception as e:
         print(f"::warning title=Achat Variational KO::feuille de route : {type(e).__name__}: {e}"[:300], flush=True)
     try:
-        posts = sitewatch.snap_telegram(fetch(TELEGRAM))
+        posts = sitewatch.snap_telegram(fetch(TELEGRAM), limit=4000)
         known = set(s.get("posts", []))
         if "posts" in s:  # annonces nouvelles seulement
             for pid in sorted(set(posts) - known, key=int):
-                if why is None and announces_launch(posts[pid]):
-                    why = f"annonce officielle : « {posts[pid][:200]} »"
+                why = why or read_post(s, posts[pid], now, "annonce officielle")
         s["posts"] = sorted(known | set(posts), key=int)[-200:]
     except Exception as e:
         print(f"::warning title=Achat Variational KO::annonces : {type(e).__name__}: {e}"[:300], flush=True)
@@ -133,17 +169,19 @@ def low_cash(s: dict, head: str, detail: str) -> list[str]:
                    "Le bot reste armé : recharge le compte et il réessaie tout seul."]
 
 
-def check(now: int, st: dict, trader=None, fetch=sitewatch.fetch_text, get=pm.get, parse=None) -> list[str]:
+def check(now: int, st: dict, trader=None, fetch=sitewatch.fetch_text, get=pm.get, parse=None,
+          xget=None) -> list[str]:
     """Un regard : messages Telegram à envoyer. trader=None (achat réel coupé) → alerte seulement, sans achat."""
     s = st.setdefault("snipe", {})
     if s.get("done") or now > DEADLINE or now - s.get("last", 0) < EVERY:
         return []
     s["last"] = now
-    why = s.get("why") or detect(st, fetch)  # retenu : une annonce Telegram n'est « nouvelle » qu'une fois
+    why = s.get("why") or detect(st, fetch, now, xget)  # retenu : une annonce n'est « nouvelle » qu'une fois
+    notes = s.pop("notes", [])
     if not why:
-        return []
+        return notes
     s["why"] = why
-    head = f"🎯 <b>Variational : lancement du token détecté</b>\n{html.escape(why)}\n<a href=\"{LINK}\">Marché</a>"
+    head = f"🎯 <b>Variational : annonce du lancement détectée</b>\n{html.escape(why)}\n<a href=\"{LINK}\">Marché</a>"
     m = market(get)
     if not m or m.get("closed") or m.get("acceptingOrders") is False:
         s["done"] = True
@@ -187,4 +225,7 @@ def status(st: dict, live: bool = False) -> str:
     if s.get("done"):
         return "🎯 Achat Variational : désarmé (déjà tenté)"
     sw = "🟢 réel ACTIVÉ (/achat_off pour couper)" if live else "⚪ réel coupé : alerte seulement (/achat_on)"
-    return f"🎯 Achat Variational : armé ({MAX_SPEND:.0f} $ max ou le solde, jusqu'à {MAX_PRICE:.0%}, avant le 31/12) · {sw}"
+    xs = s.get("x", {})
+    x = ("\n   Sources : Telegram, feuille de route, " + ("X en panne ⚠️" if xs.get("down") else "X lu ✅" if xs.get("ok") else "X pas encore lu")
+         if xfeed.configured() else "\n   Sources : Telegram, feuille de route (X pas configuré)")
+    return f"🎯 Achat Variational : armé ({MAX_SPEND:.0f} $ max ou le solde, jusqu'à {MAX_PRICE:.0%}, avant le 31/12) · {sw}{x}"

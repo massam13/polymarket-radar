@@ -12,6 +12,9 @@ if [ "$1" = "copy" ]; then
   # Adresse publique de ton portefeuille (pas la clé) : pour te prévenir de tes propres ordres.
   MY_WALLET="$(/usr/bin/security find-generic-password -s polymarket-radar -a poly_funder -w 2>/dev/null)"
   export MY_WALLET
+  # Lecture du compte X de Variational (scripts/x_setup.sh) ; vide si pas configurée.
+  X_BEARER_TOKEN="$(/usr/bin/security find-generic-password -s polymarket-radar -a x_bearer_token -w 2>/dev/null)"
+  export X_BEARER_TOKEN
   # Mode réel : la clé du portefeuille n'est lue que si Tim a activé un réel (copie COPY_LIVE ou achat Variational SNIPE_LIVE).
   if [ -f "$STATE/COPY_LIVE" ] || [ -f "$STATE/SNIPE_LIVE" ]; then
     POLY_PRIVATE_KEY="$(/usr/bin/security find-generic-password -s polymarket-radar -a poly_private_key -w 2>/dev/null)"
