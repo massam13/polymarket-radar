@@ -55,6 +55,10 @@
   "cash": 1306.62,
   "ts": 1797817538
  },
+ "bet:0x96537ec480e72827a00e930cdde44a6bd33855d0:0x019a749fd90e2b5e3426375f82ab63928f000000000000000000000000000000:0": {
+  "cash": 8395.48,
+  "ts": 1797921955
+ },
  "bet:0x96537ec480e72827a00e930cdde44a6bd33855d0:0x01bb6acd178044e68d28d0babfbb85a9cf000000000000000000000000000000:0": {
   "cash": 2325.3,
   "ts": 1797685268
@@ -347,6 +351,10 @@
   "cash": 4448.1236868210935,
   "ts": 1797791471
  },
+ "log:bet:0x775502247367bb323592b4693726ee9c86a5bf66:0x90ba5eeb935da5a2e7d16ee635ae441f95b5b62fd0db9336eb9f8a59645bf714:0": {
+  "cash": 1423.2800000000002,
+  "ts": 1797921955
+ },
  "log:bet:0x7b221ded4c376d3c0d0fb283447c95474ac7a918:0x01aaf5f68c7d1793e7cdf45ce315851d49000000000000000000000000000000:1": {
   "cash": 1900.0000003934435,
   "ts": 1797705938
@@ -488,8 +496,8 @@
   "ts": 1797654648
  },
  "log:bet:0x96537ec480e72827a00e930cdde44a6bd33855d0:0x019a749fd90e2b5e3426375f82ab63928f000000000000000000000000000000:0": {
-  "cash": 2450.0,
-  "ts": 1797605138
+  "cash": 8395.48360026653,
+  "ts": 1797921955
  },
  "log:bet:0x96537ec480e72827a00e930cdde44a6bd33855d0:0x01b29cb19aa5fb3584ff61c4ffbcd87d27000000000000000000000000000000:0": {
   "cash": 2922.88,
@@ -832,9 +840,9 @@
   "ts": 1797630341
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.3615,
+  "last": 0.3385,
   "ref": 0.3325,
-  "ts": 1797921063
+  "ts": 1797921955
  },
  "report:hourly": {
   "ts": 1797890464
@@ -845,7 +853,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1797921063
+  "ts": 1797921955
  },
  "site:variational:app": {
   "snap": {
@@ -874,7 +882,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1797921063
+  "ts": 1797921955
  },
  "site:variational:index": {
   "snap": {
@@ -952,7 +960,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1797921063
+  "ts": 1797921955
  },
  "site:variational:roadmap": {
   "snap": {
@@ -994,7 +1002,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1797921063
+  "ts": 1797921955
  },
  "site:variational:telegram": {
   "snap": {
@@ -1019,7 +1027,7 @@
    "489": "iShares Bitcoin Trust ETF`$IBIT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/IBIT",
    "490": "For week 53 of the Omni points program, 150,000 points were distributed across 25,316 accounts."
   },
-  "ts": 1797921063
+  "ts": 1797921955
  },
  "site:variational:token": {
   "snap": [
@@ -1034,7 +1042,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1797921063
+  "ts": 1797921955
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
