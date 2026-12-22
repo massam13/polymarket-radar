@@ -10,12 +10,15 @@ Garde-fous :
   du réel de la copie à 1 $ (COPY_LIVE, /reel_on) : sinon, simple alerte Telegram ;
 - avant la fin du marché (31/12 23:59 heure de New York) et tant que le marché accepte des ordres ;
 - au plus MAX_SPEND $ en un seul ordre « au marché », jamais au-dessus de MAX_PRICE ;
-- une seule fois : l'achat fait (ou tenté), le déclencheur se désarme.
+- mise ramenée au solde du compte s'il y a moins de MAX_SPEND $ (moins FEE_MARGIN pour les frais) ;
+- une seule fois : l'achat fait (ou tenté), le déclencheur se désarme. Seule exception, le solde insuffisant :
+  rien n'a été acheté, donc il reste armé et réessaie (utile si Tim recharge le compte).
 """
 from __future__ import annotations
 
 import html
 import json
+import math
 import re
 
 from . import polymarket as pm
@@ -26,6 +29,8 @@ LINK = "https://polymarket.com/event/will-variational-launch-a-token-in-2025"
 DEADLINE = 1798779540        # 31/12/2026 23:59 heure de New York (UTC−5) = 01/01/2027 04:59 UTC
 MAX_SPEND = 50.0             # $ au plus (choix de Tim, 20/12)
 MAX_PRICE = 0.92             # on n'achète pas au-dessus (choix de Tim, 20/12)
+MIN_SPEND = 1.0              # $ : ordre minimum de Polymarket
+FEE_MARGIN = 0.01            # part du solde gardée pour les frais quand on mise tout le solde
 EVERY = 20                   # s entre deux regards
 ROADMAP = f"{sitewatch.DOCS}/getting-started/roadmap.md"
 TELEGRAM = "https://t.me/s/variational_io"
@@ -86,15 +91,33 @@ def yes_token(m: dict) -> str:
     return tokens[[o.lower() for o in outcomes].index("yes")]
 
 
+def stake(cash: float | None) -> float:
+    """Mise en $ : MAX_SPEND, ou le solde moins les frais s'il est plus petit. Solde illisible (None) → MAX_SPEND."""
+    if cash is None:
+        return MAX_SPEND
+    return min(MAX_SPEND, math.floor(cash * (1 - FEE_MARGIN) * 100) / 100)
+
+
+def low_cash(s: dict, head: str, detail: str) -> list[str]:
+    """Solde insuffisant : reste armé, un seul message."""
+    s.pop("done", None)
+    if s.get("low_cash"):
+        return []
+    s["low_cash"] = True
+    return [head + f"\n⚠️ <b>Pas acheté : solde insuffisant</b> ({html.escape(detail)[:150]}). "
+                   "Le bot reste armé : recharge le compte et il réessaie tout seul."]
+
+
 def check(now: int, st: dict, trader=None, fetch=sitewatch.fetch_text, get=pm.get, parse=None) -> list[str]:
     """Un regard : messages Telegram à envoyer. trader=None (achat réel coupé) → alerte seulement, sans achat."""
     s = st.setdefault("snipe", {})
     if s.get("done") or now > DEADLINE or now - s.get("last", 0) < EVERY:
         return []
     s["last"] = now
-    why = detect(st, fetch)
+    why = s.get("why") or detect(st, fetch)  # retenu : une annonce Telegram n'est « nouvelle » qu'une fois
     if not why:
         return []
+    s["why"] = why
     head = f"🎯 <b>Variational : lancement du token détecté</b>\n{html.escape(why)}\n<a href=\"{LINK}\">Marché</a>"
     m = market(get)
     if not m or m.get("closed") or m.get("acceptingOrders") is False:
@@ -106,12 +129,22 @@ def check(now: int, st: dict, trader=None, fetch=sitewatch.fetch_text, get=pm.ge
             return [head + f"\n⚪ Achat réel coupé : <b>pas d'achat</b>. Envoie /achat_on pour que le bot achète "
                            f"(au plus {MAX_SPEND:.0f} $, jamais au-dessus de {MAX_PRICE:.0%})."]
         return []
+    try:
+        cash = trader.cash()
+    except Exception as e:  # solde illisible : on tente la mise pleine plutôt que de rater l'annonce
+        print(f"::warning title=Achat Variational::solde illisible : {type(e).__name__}: {e}"[:300], flush=True)
+        cash = None
+    amount = stake(cash)
+    if amount < MIN_SPEND:
+        return low_cash(s, head, f"{cash:.2f} $ sur le compte")
     s["done"] = True  # une seule tentative, même si elle échoue
     from .copytrade import parse_fill
     parse = parse or parse_fill
     try:
-        shares, spent = parse(trader.order(yes_token(m), "BUY", MAX_SPEND, MAX_PRICE, max_amount=MAX_SPEND), "BUY")
+        shares, spent = parse(trader.order(yes_token(m), "BUY", amount, MAX_PRICE, max_amount=MAX_SPEND), "BUY")
     except Exception as e:
+        if "not enough balance" in str(e).lower():  # refus net du CLOB : rien n'est parti
+            return low_cash(s, head, f"mise de {amount:.2f} $ refusée")
         return [head + f"\n⚠️ Achat refusé : {html.escape(str(e))[:200]}"]
     s["bought"] = {"ts": now, "shares": shares, "spent": spent, "why": why}
     if shares <= 0:
@@ -129,4 +162,4 @@ def status(st: dict, live: bool = False) -> str:
     if s.get("done"):
         return "🎯 Achat Variational : désarmé (déjà tenté)"
     sw = "🟢 réel ACTIVÉ (/achat_off pour couper)" if live else "⚪ réel coupé : alerte seulement (/achat_on)"
-    return f"🎯 Achat Variational : armé ({MAX_SPEND:.0f} $ max, jusqu'à {MAX_PRICE:.0%}, avant le 31/12) · {sw}"
+    return f"🎯 Achat Variational : armé ({MAX_SPEND:.0f} $ max ou le solde, jusqu'à {MAX_PRICE:.0%}, avant le 31/12) · {sw}"

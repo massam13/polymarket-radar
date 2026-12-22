@@ -17,11 +17,18 @@ MARKET = [{"outcomes": '["Yes", "No"]', "clobTokenIds": '["TYES", "TNO"]', "clos
 
 
 class Trader:
-    def __init__(self):
-        self.calls = []
+    def __init__(self, cash=200.0, error=""):
+        self.calls, self.money, self.error = [], cash, error
+
+    def cash(self):
+        if self.money is None:
+            raise OSError("illisible")
+        return self.money
 
     def order(self, token, side, amount, price, max_amount=1.0):
         self.calls.append((token, side, amount, price, max_amount))
+        if self.error:
+            return {"success": False, "errorMsg": self.error}
         return {"success": True, "makingAmount": "50", "takingAmount": "62.5"}
 
 
@@ -64,6 +71,41 @@ class TestAchatVariational(unittest.TestCase):
         tr = Trader()
         [msg] = self.run_once(st, ROAD_DONE, [], NOW + 90, tr)  # Tim active le réel : le bot achète
         self.assertEqual(len(tr.calls), 1)
+
+    def test_mise_ramenee_au_solde(self):
+        self.assertEqual([snipe.stake(c) for c in (200, 30, 50.2, None)], [50.0, 29.7, 49.69, 50.0])
+        for cash, amount in ((30.0, 29.7), (None, 50.0)):
+            st, tr = {}, Trader(cash)
+            self.run_once(st, ROAD_TODO, [], NOW, tr)
+            self.run_once(st, ROAD_DONE, [], NOW + 30, tr)
+            self.assertEqual(tr.calls, [("TYES", "BUY", amount, 0.92, 50.0)])
+
+    def test_solde_insuffisant_reste_arme(self):
+        post = (3, "$VAR is now live! Claim now")
+        for broke in (Trader(0.4), Trader(30.0, "x not enough balance / allowance")):
+            st = {}
+            self.run_once(st, ROAD_TODO, [], NOW, broke)
+            [msg] = self.run_once(st, ROAD_TODO, [post], NOW + 30, broke)
+            self.assertIn("solde insuffisant", msg)
+            self.assertEqual(self.run_once(st, ROAD_TODO, [post], NOW + 60, broke), [])  # un seul message
+            tr = Trader(80.0)  # compte rechargé : l'annonce déjà vue déclenche quand même
+            [msg] = self.run_once(st, ROAD_TODO, [post], NOW + 90, tr)
+            self.assertIn("Acheté", msg)
+            self.assertEqual(self.run_once(st, ROAD_TODO, [post], NOW + 120, tr), [])
+            self.assertEqual(len(tr.calls), 1)
+
+    def test_autre_refus_une_seule_tentative(self):
+        st, tr = {}, Trader(80.0, "timeout")
+        self.run_once(st, ROAD_TODO, [], NOW, tr)
+        self.assertIn("refusé", self.run_once(st, ROAD_DONE, [], NOW + 30, tr)[0])
+        self.assertEqual(self.run_once(st, ROAD_DONE, [], NOW + 60, tr), [])
+        self.assertEqual(len(tr.calls), 1)
+
+    def test_annonce_telegram_reel_active_apres(self):
+        st, tr, post = {}, Trader(), (3, "$VAR is now live! Claim now")
+        self.run_once(st, ROAD_TODO, [], NOW)
+        self.assertIn("/achat_on", self.run_once(st, ROAD_TODO, [post], NOW + 30)[0])
+        self.assertIn("Acheté", self.run_once(st, ROAD_TODO, [post], NOW + 60, tr)[0])
 
     def test_apres_le_31(self):
         st, tr = {}, Trader()

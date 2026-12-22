@@ -199,6 +199,10 @@ class LiveTrader:
             raise RuntimeError("clé ou adresse du portefeuille absente du trousseau")
         self.client = SecureClient.create(private_key=key, wallet=funder)
 
+    def cash(self) -> float:
+        """Espèces disponibles sur le compte, en $."""
+        return self.client.get_balance_allowance(asset_type="COLLATERAL").balance / 1e6
+
     def order(self, token: str, side: str, amount: float, price: float, max_amount: float = HARD_MAX) -> dict:
         """Ordre « au marché » avec prix limite : achat de `amount` $ (frais compris) ou vente de `amount` parts, FAK.
         max_amount : plafond de l'achat ; 1 $ pour la copie, relevé seulement par l'achat Variational (snipe.MAX_SPEND)."""
