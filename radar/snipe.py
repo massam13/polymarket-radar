@@ -44,11 +44,36 @@ FUTURE = re.compile(r"\b(coming\s+soon|soon|upcoming|will\s+(launch|go\s+live|be
                     re.I)
 
 
-NOT_IT = re.compile(r"Listing ≠ endorsement|\bperps?\b|\bswap on\b|Terms and Conditions|points program|registration", re.I)
+NOT_IT = re.compile(r"Listing ≠ endorsement|\bperps?\b|\bswap on\b|Terms and Conditions|points program|registration"
+                    r"|\bchecker\b|\beligibility\b|\btokenomics\b|\btestnet\b|\bscam|\bphishing\b|\bfake\b", re.I)
+
+# Phrase nette : le token (ou son TGE, ses claims) est le sujet, collé au verbe. « VAR » en majuscules, avec ou sans $.
+_WHAT = (r"(?:\$?\bVAR\b(?:\s+[Tt]oken)?|\b[Vv]ariational(?:['’]s)?\s+[Tt]oken)(?:\s+(?:TGE|[Cc]laims?))?"
+         r"|\b(?:[Vv]ariational(?:['’]s)?\s+)?TGE")
+CLEAR = re.compile(rf"(?:{_WHAT})\s+(?:(?:is|are)\s+(?:now\s+|officially\s+|finally\s+)*(?:live|open|claimable|tradable|tradeable|trading|here)"
+                   r"|now\s+(?:live|open|claimable|trading)|has\s+(?:now\s+|officially\s+|finally\s+)*(?:launched|started|begun))\b")
+UNSURE_BEFORE = re.compile(r"\b(?:once|when|whenever|if|until|till|before|after|as\s+soon\s+as|whether|by\s+the\s+time)\s+(?:the\s+|our\s+)?$", re.I)
+UNSURE_AFTER = re.compile(r"^\W*(?:(?:on|in|from|starting|by|as\s+of)\s+)?(?:the\s+)?(?:soon|tomorrow|next|testnet|q[1-4]\b|20\d\d|\d{1,2}(?:st|nd|rd|th)?\s"
+                          r"|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d|january|february)", re.I)
+
+
+def clear_sentence(sentence: str) -> bool:
+    """« $VAR is now live », « VAR TGE has started »… sans condition (« once… ») ni date juste après."""
+    if sentence.rstrip().endswith("?") or re.search(r"\bscam|\bphishing\b|\bfake\b|\bbeware\b", sentence, re.I):
+        return False
+    return any(not UNSURE_BEFORE.search(sentence[:m.start()]) and not UNSURE_AFTER.search(sentence[m.end():])
+               for m in CLEAR.finditer(sentence))
 
 
 def announces_launch(text: str) -> bool:
     """Annonce d'un token disponible maintenant (et pas d'une date à venir, ni une cotation, ni les CGU de l'airdrop)."""
+    # 1. une phrase nette suffit, même si le reste du message parle de février 2027 ou d'une suite « soon »
+    if re.search(r"\bVAR\b|Variational", text) and any(clear_sentence(p) for p in re.split(r"(?<=[.!?])\s+|\n+", text)):
+        return True
+    # 2. sinon, faisceau d'indices sur tout le message (questions écartées), sans condition ni date à venir
+    text = " ".join(p for p in re.split(r"(?<=[.!?])\s+|\n+", text) if not p.rstrip().endswith("?"))
+    if any(UNSURE_BEFORE.search(text[:m.start()]) for m in CLEAR.finditer(text)):
+        return False
     return bool(TOKEN.search(text) and re.search(r"\bVAR\b|Variational", text) and LIVE.search(text)
                 and not FUTURE.search(text) and not NOT_IT.search(text))
 

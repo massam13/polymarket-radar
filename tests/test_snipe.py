@@ -39,11 +39,19 @@ class TestAchatVariational(unittest.TestCase):
 
     def test_phrases(self):
         yes = ["$VAR is now live! Claim your tokens on omni.variational.io", "The Variational token has launched.",
-               "VAR token claims are now open"]
+               "VAR token claims are now open", "VAR is now live on Omni. Claim now", "The Variational TGE is live",
+               "$VAR is live. Claim your tokens now. Registration remains open until February 27, 2027.",
+               "$VAR is now live! More details coming soon.", "The $VAR TGE has officially started.",
+               "The wait is over. Claim your $VAR now. Trading is now open.", "$VAR is now live and VAR perps are now live"]
         no = ["$VAR is coming soon", "The $VAR token will launch on January 15", "TGE scheduled for 2027",
               "New market listed: BTC-PERP is now live", "Airdrop registration for $VAR closes on Feb 27",
               "The VAR Airdrop Program Terms and Conditions are now live in the Omni app.",
-              "Synopsys`$SNPS` perps are now live with zero fees. Listing ≠ endorsement.", "Our new token dashboard is live"]
+              "Synopsys`$SNPS` perps are now live with zero fees. Listing ≠ endorsement.", "Our new token dashboard is live",
+              "Points will be distributed until $VAR is live.", "Once the VAR token is live, claims are open to everyone.",
+              "$VAR is live on January 15.", "The $VAR TGE is live next week", "Is VAR live? Not yet.", "$VAR is live?",
+              "VAR points checker is now live. Token coming soon.", "VAR airdrop registration is now open.",
+              "Beware: any post saying $VAR is live is a scam.", "$VAR perps are now live with up to 5x leverage.",
+              "$VAR is now live on testnet", "The VAR eligibility page is now live"]
         for t in yes:
             self.assertTrue(snipe.announces_launch(t), t)
         for t in no:
