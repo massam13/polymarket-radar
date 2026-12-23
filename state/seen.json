@@ -851,10 +851,6 @@
   "cash": 2526.5,
   "ts": 1797706863
  },
- "log:bet:0xf67f72df65797a85dc9fd44d57adfe5b7b4a31cf:0x67f3f8d0a0ecdfc008c99650284a4674388a8c3029b0eb7ca0abd65dde8d996f:1": {
-  "cash": 9969.22250531812,
-  "ts": 1797453932
- },
  "log:bet:0xf7aa193b1d7c880db7f8e2bde9177c4559a8ddd6:0x3e724f2473652dee8cfaa828e0509c12cca2e98c12ba1321b0ea0ec99ee906e6:0": {
   "cash": 1162.9199989428,
   "ts": 1797855339
@@ -908,9 +904,9 @@
   "ts": 1797630341
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.2885,
+  "last": 0.28800000000000003,
   "ref": 0.26949999999999996,
-  "ts": 1798057875
+  "ts": 1798058748
  },
  "report:hourly": {
   "ts": 1798056064
@@ -921,7 +917,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1798057875
+  "ts": 1798058748
  },
  "site:variational:app": {
   "snap": {
@@ -950,7 +946,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1798057875
+  "ts": 1798058748
  },
  "site:variational:index": {
   "snap": {
@@ -1028,7 +1024,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1798057875
+  "ts": 1798058748
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1070,7 +1066,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1798057875
+  "ts": 1798058748
  },
  "site:variational:telegram": {
   "snap": {
@@ -1095,7 +1091,7 @@
    "490": "For week 53 of the Omni points program, 150,000 points were distributed across 25,316 accounts.",
    "491": "The SOXL trading competition has come to an end. Thank you to all who participated! Winners can open a support ticket in Omni to claim their share of the $10k prize pool."
   },
-  "ts": 1798057875
+  "ts": 1798058748
  },
  "site:variational:token": {
   "snap": [
@@ -1110,7 +1106,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1798057875
+  "ts": 1798058748
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
