@@ -399,10 +399,6 @@
   "cash": 1861.2306350242031,
   "ts": 1797607851
  },
- "log:bet:0x73e53833cfc37cfb96bd4666ce9691bcad311f5c:0x7e8f5719d8bfe17efd4b94cee2d8da3dc9f9486918b2a709c015821b5d2ddc75:0": {
-  "cash": 1583.28,
-  "ts": 1797462933
- },
  "log:bet:0x73e53833cfc37cfb96bd4666ce9691bcad311f5c:0x8c1ab168dbf87db731e56db2cb7346ea38f326379f4e626452c1376f3b2cc965:0": {
   "cash": 1733.1200000000001,
   "ts": 1797504332
@@ -896,9 +892,9 @@
   "ts": 1797630341
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.6655,
-  "ref": 0.6545,
-  "ts": 1798066864
+  "last": 0.5265,
+  "ref": 0.5265,
+  "ts": 1798067738
  },
  "report:hourly": {
   "ts": 1798063263
@@ -909,7 +905,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1798066864
+  "ts": 1798067738
  },
  "site:variational:app": {
   "snap": {
@@ -938,7 +934,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1798066864
+  "ts": 1798067738
  },
  "site:variational:index": {
   "snap": {
@@ -1016,7 +1012,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1798066864
+  "ts": 1798067738
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1058,11 +1054,10 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1798066864
+  "ts": 1798067738
  },
  "site:variational:telegram": {
   "snap": {
-   "472": "The VAR Airdrop Program Terms and Conditions are now live in the Omni app. The VAR Airdrop Program Terms and Conditions and registration process are available from December 1, 2026 to 00:00 UTC on February 27, 2027. VAR will be distributed in two waves: \u27a1\ufe0f At TGE: complete the registration process and sign before the initial cutoff to receive your tokens at TGE. We'll share the first cutoff date alongside other TGE and tokenomics info in the coming weeks. \u27a1\ufe0f After TGE: addresses that complete t\u2026",
    "473": "BYD Company`$BYD` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/BYD",
    "474": "Oklo Inc.`$OKLO` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/OKLO",
    "475": "STMicroelectronics`$STM` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/STM",
@@ -1081,9 +1076,10 @@
    "488": "A swap on Great British Pounds `$GBPUSD` is now live with zero fees, up to 50x leverage, and direct TradFi liquidity. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/swap/GBPUSDS",
    "489": "iShares Bitcoin Trust ETF`$IBIT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/IBIT",
    "490": "For week 53 of the Omni points program, 150,000 points were distributed across 25,316 accounts.",
-   "491": "The SOXL trading competition has come to an end. Thank you to all who participated! Winners can open a support ticket in Omni to claim their share of the $10k prize pool."
+   "491": "The SOXL trading competition has come to an end. Thank you to all who participated! Winners can open a support ticket in Omni to claim their share of the $10k prize pool.",
+   "492": "Some FAQs on yesterday\u2019s partnership announcement with Circle / Arc: 1. Will Omni be exclusive to Arc, or remain multi-chain? Omni will progress towards being exclusive on Arc in three phases. In the first phase, new accounts created on Omni will be created on Arc. In phase 2, existing users will be shown a one-click option to migrate their deposits and positions to Arc. Finally, phase 3 will focus on migrating all remaining Arbitrum accounts and positions to Arc. Users will not need to close a\u2026"
   },
-  "ts": 1798066864
+  "ts": 1798067738
  },
  "site:variational:token": {
   "snap": [
@@ -1098,7 +1094,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1798066864
+  "ts": 1798067738
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
