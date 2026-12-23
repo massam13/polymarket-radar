@@ -55,10 +55,6 @@
   "cash": 1055.43,
   "ts": 1797959746
  },
- "bet:0x8bc9d3b149df02244dde2582022303b64fd9d18f:0xa203cc908da0d417590e01f89fb651a335650d6b797da76ac28726d5f8c7610b:0": {
-  "cash": 2900.0,
-  "ts": 1797454859
- },
  "bet:0x96537ec480e72827a00e930cdde44a6bd33855d0:0x010ba93214ea18a2adbfe5e585f8e0cb43000000000000000000000000000000:0": {
   "cash": 2920.2,
   "ts": 1797739260
@@ -474,10 +470,6 @@
  "log:bet:0x8a4c788f043023b8b28a762216d037e9f148532b:0x9858a10c1e101d12aa68cb2e7952e6151bb4ea7e0652aec5187a723811561bd4:0": {
   "cash": 3551.74194053508,
   "ts": 1797534057
- },
- "log:bet:0x8bc9d3b149df02244dde2582022303b64fd9d18f:0xa203cc908da0d417590e01f89fb651a335650d6b797da76ac28726d5f8c7610b:0": {
-  "cash": 2900.0000005016577,
-  "ts": 1797454859
  },
  "log:bet:0x90bf2dbb1ab3b3c1bdd76d73848afcb19b5799eb:0x50642b28be893e8752649e9ae6d687558fc5dcfeeecd10713cf59ef6ea0edce4:1": {
   "cash": 2000.44,
@@ -904,12 +896,12 @@
   "ts": 1797630341
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.28800000000000003,
-  "ref": 0.26949999999999996,
-  "ts": 1798058748
+  "last": 0.303,
+  "ref": 0.303,
+  "ts": 1798059664
  },
  "report:hourly": {
-  "ts": 1798056064
+  "ts": 1798059664
  },
  "site:variational:api": {
   "snap": {
@@ -917,7 +909,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1798058748
+  "ts": 1798059664
  },
  "site:variational:app": {
   "snap": {
@@ -946,7 +938,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1798058748
+  "ts": 1798059664
  },
  "site:variational:index": {
   "snap": {
@@ -1024,7 +1016,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1798058748
+  "ts": 1798059664
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1066,7 +1058,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1798058748
+  "ts": 1798059664
  },
  "site:variational:telegram": {
   "snap": {
@@ -1091,7 +1083,7 @@
    "490": "For week 53 of the Omni points program, 150,000 points were distributed across 25,316 accounts.",
    "491": "The SOXL trading competition has come to an end. Thank you to all who participated! Winners can open a support ticket in Omni to claim their share of the $10k prize pool."
   },
-  "ts": 1798058748
+  "ts": 1798059664
  },
  "site:variational:token": {
   "snap": [
@@ -1106,7 +1098,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1798058748
+  "ts": 1798059664
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
