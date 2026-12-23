@@ -890,7 +890,7 @@
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
   "last": 0.3095,
   "ref": 0.3005,
-  "ts": 1798064141
+  "ts": 1798064229
  },
  "report:hourly": {
   "ts": 1798063263
@@ -901,7 +901,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1798064141
+  "ts": 1798064229
  },
  "site:variational:app": {
   "snap": {
@@ -930,7 +930,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1798064141
+  "ts": 1798064229
  },
  "site:variational:index": {
   "snap": {
@@ -1008,7 +1008,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1798064141
+  "ts": 1798064229
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1050,7 +1050,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1798064141
+  "ts": 1798064229
  },
  "site:variational:telegram": {
   "snap": {
@@ -1075,7 +1075,7 @@
    "490": "For week 53 of the Omni points program, 150,000 points were distributed across 25,316 accounts.",
    "491": "The SOXL trading competition has come to an end. Thank you to all who participated! Winners can open a support ticket in Omni to claim their share of the $10k prize pool."
   },
-  "ts": 1798064141
+  "ts": 1798064229
  },
  "site:variational:token": {
   "snap": [
@@ -1090,7 +1090,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1798064141
+  "ts": 1798064229
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
