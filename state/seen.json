@@ -127,6 +127,10 @@
   "cash": 1340.0,
   "ts": 1797759939
  },
+ "log:bet:0x0549c5c6ad5ebba1db559617f957336ab577f2da:0xafefe6fc14ffb9bd92f2ad0578696345ed3484a566d393c16e717ccdc67c68ec:0": {
+  "cash": 1607.0,
+  "ts": 1798151453
+ },
  "log:bet:0x05f6cb63d4ffdfaecd7ad8acd0765b6f6a5a25a1:0x50642b28be893e8752649e9ae6d687558fc5dcfeeecd10713cf59ef6ea0edce4:1": {
   "cash": 6045.89263,
   "ts": 1798119056
@@ -643,10 +647,6 @@
   "cash": 1193.4542999959272,
   "ts": 1797755454
  },
- "log:bet:0xbf652ca9cd11cfe4e9797464e4076a8059726737:0xf71e9381e229b61904e3d9c502b7c88a886a614976739bb7d53c0cad66b6a04f:0": {
-  "cash": 1286.923839995383,
-  "ts": 1797545749
- },
  "log:bet:0xbfeaefc348aefa3c69763db2b0c86c2e1f722a2d:0x64d31a2af85518c6718a5757a35b840f08eca20c1e22c0eb1e96ec01cc55b8b6:0": {
   "cash": 1260.0,
   "ts": 1798092086
@@ -723,13 +723,13 @@
   "cash": 1045.3341194375948,
   "ts": 1797877856
  },
- "log:bet:0xdf705b69112c3f0a20842904edb0bbb8c6441656:0x2053d8515f1b8cbeea4ccdb56e60e89c2617e43a8660d95166b8e71d27865277:0": {
-  "cash": 4251.3500014960255,
-  "ts": 1797546646
- },
  "log:bet:0xe0dbdb7f005f233f4510e4ef7e53a2f76a8df44e:0xf8446923a5100797caa47c0d0502d2403568d45ccddc995f2aa56a8611dcb024:0": {
   "cash": 1562.176,
   "ts": 1797964254
+ },
+ "log:bet:0xe154165732b79548f7533fc45168b102dd7a0b7f:0xafefe6fc14ffb9bd92f2ad0578696345ed3484a566d393c16e717ccdc67c68ec:0": {
+  "cash": 1012.184462,
+  "ts": 1798151453
  },
  "log:bet:0xe202829fa15863f364ada6ec128fc98e6d0bffae:0xcfc6e088b78e695e831e094f7aa1197c16b2436e5984b12fb9286361804b8e1b:0": {
   "cash": 1157.7406498561397,
@@ -848,9 +848,9 @@
   "ts": 1797630341
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.5725,
-  "ref": 0.5725,
-  "ts": 1798150541
+  "last": 0.006,
+  "ref": 0.006,
+  "ts": 1798151453
  },
  "report:hourly": {
   "ts": 1798149662
@@ -861,7 +861,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1798150541
+  "ts": 1798151453
  },
  "site:variational:app": {
   "snap": {
@@ -890,7 +890,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1798150541
+  "ts": 1798151453
  },
  "site:variational:index": {
   "snap": {
@@ -968,7 +968,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1798150541
+  "ts": 1798151453
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1010,11 +1010,10 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1798150541
+  "ts": 1798151453
  },
  "site:variational:telegram": {
   "snap": {
-   "473": "BYD Company`$BYD` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/BYD",
    "474": "Oklo Inc.`$OKLO` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/OKLO",
    "475": "STMicroelectronics`$STM` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/STM",
    "476": "For week 51 of the Omni points program, 150,000 points were distributed across 29,079 accounts.",
@@ -1033,9 +1032,10 @@
    "489": "iShares Bitcoin Trust ETF`$IBIT` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/IBIT",
    "490": "For week 53 of the Omni points program, 150,000 points were distributed across 25,316 accounts.",
    "491": "The SOXL trading competition has come to an end. Thank you to all who participated! Winners can open a support ticket in Omni to claim their share of the $10k prize pool.",
-   "492": "Some FAQs on yesterday\u2019s partnership announcement with Circle / Arc: 1. Will Omni be exclusive to Arc, or remain multi-chain? Omni will progress towards being exclusive on Arc in three phases. In the first phase, new accounts created on Omni will be created on Arc. In phase 2, existing users will be shown a one-click option to migrate their deposits and positions to Arc. Finally, phase 3 will focus on migrating all remaining Arbitrum accounts and positions to Arc. Users will not need to close a\u2026"
+   "492": "Some FAQs on yesterday\u2019s partnership announcement with Circle / Arc: 1. Will Omni be exclusive to Arc, or remain multi-chain? Omni will progress towards being exclusive on Arc in three phases. In the first phase, new accounts created on Omni will be created on Arc. In phase 2, existing users will be shown a one-click option to migrate their deposits and positions to Arc. Finally, phase 3 will focus on migrating all remaining Arbitrum accounts and positions to Arc. Users will not need to close a\u2026",
+   "493": "VAR will be distributed on Arc on January 20th, 2027. VAR will be the ecosystem token for all applications built on the Variational Protocol. Read more on X"
   },
-  "ts": 1798150541
+  "ts": 1798151453
  },
  "site:variational:token": {
   "snap": [
@@ -1043,14 +1043,17 @@
    "{% hint style=\"info\" %}",
    "The information on this page about the VAR token is provided by and published on behalf of the Variational Foundation or Variational Token Holding Limited, as applicable. The applicable entity is responsible for that information, and MCMC Research Corporation, S.A. is not responsible for the VAR token information on this page.",
    "{% endhint %}",
-   "**The Variational token ($VAR) will be launched in Q4 2026.**",
-   "At TGE, $VAR tokens will be split across the following buckets:",
-   "* Genesis Distribution \\[32%]: Tokens airdropped proportionally to points holdings. 100% of these tokens will be unlocked at TGE.",
-   "* Ecosystem Reserve \\[18%]: Tokens reserved by the Variational Foundation for ecosystem growth, allocated at the Foundation's discretion.",
-   "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
-   "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
+   "**VAR will be distributed on Arc on January 20th, 2027.**",
+   "**VAR will be the ecosystem token for all applications built on the Variational Protocol.**",
+   "VAR will have a total supply of 1,000,000,000 tokens split into the following buckets:&#x20;",
+   "* Genesis Distribution \\[32%]: Tokens airdropped proportionally to points holdings. Users with one or more points will be eligible to receive a portion of the Genesis Distribution. Points holders are required to complete the registration process and sign the VAR Airdrop Program Terms and Conditions (the \u201cAirdrop Terms\u201d) to receive tokens. 100% of these tokens will be unlocked at TGE, and any undistributed tokens (due to users failing to register and sign the Airdrop Terms by the deadline or otherwise violating the Airdrop Terms) will be burned.&#x20;",
+   "* Ecosystem \\[18%]: Tokens reserved by the Variational Foundation or allocated to partners for ecosystem growth and other developmental initiatives. Other than tokens loaned for initial token liquidity, any grant made in the first year will not unlock until at least 12 months after TGE.",
+   "* Team \\[20%]: Tokens reserved for current and future team members building Variational. Locked for 12 months after TGE. Unlocks begin at month 13 and complete at month 36, with tokens unlocking in equal tranches (1/24th) each month.&#x20;",
+   "* Investors \\[30%]: Tokens reserved for investors who backed Variational. Locked for 12 months after TGE. Unlocks begin at month 13 and complete at month 36, with two-thirds unlocking daily over year 2, and one-third daily over year 3.",
+   "The initial circulating float of the VAR token is expected to consist of the Genesis Distribution tokens delivered to eligible users at TGE, together with a small portion of Ecosystem tokens used for initial token liquidity.",
+   "Read more on X.<br>"
   ],
-  "ts": 1798150541
+  "ts": 1798151453
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
