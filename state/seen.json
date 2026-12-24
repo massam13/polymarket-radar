@@ -199,10 +199,6 @@
   "cash": 1999.9999999558192,
   "ts": 1797516934
  },
- "log:bet:0x2b670a311561dcaf741d8155451774d3fa7fb814:0x94f240d042917cabd55f0bcbcac7d4d2accd4436773bf91596f76572cac643cb:0": {
-  "cash": 1522.423571819769,
-  "ts": 1797507049
- },
  "log:bet:0x2bd34f45d42c58bcb8fc6aefcc6a9839705be52f:0xafefe6fc14ffb9bd92f2ad0578696345ed3484a566d393c16e717ccdc67c68ec:0": {
   "cash": 6191.126591011682,
   "ts": 1797849055
@@ -868,9 +864,9 @@
   "ts": 1797630341
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.4665,
+  "last": 0.476,
   "ref": 0.4665,
-  "ts": 1798110941
+  "ts": 1798111854
  },
  "report:hourly": {
   "ts": 1798110069
@@ -881,7 +877,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1798110941
+  "ts": 1798111854
  },
  "site:variational:app": {
   "snap": {
@@ -910,7 +906,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1798110941
+  "ts": 1798111854
  },
  "site:variational:index": {
   "snap": {
@@ -988,7 +984,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1798110941
+  "ts": 1798111854
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1030,7 +1026,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1798110941
+  "ts": 1798111854
  },
  "site:variational:telegram": {
   "snap": {
@@ -1055,7 +1051,7 @@
    "491": "The SOXL trading competition has come to an end. Thank you to all who participated! Winners can open a support ticket in Omni to claim their share of the $10k prize pool.",
    "492": "Some FAQs on yesterday\u2019s partnership announcement with Circle / Arc: 1. Will Omni be exclusive to Arc, or remain multi-chain? Omni will progress towards being exclusive on Arc in three phases. In the first phase, new accounts created on Omni will be created on Arc. In phase 2, existing users will be shown a one-click option to migrate their deposits and positions to Arc. Finally, phase 3 will focus on migrating all remaining Arbitrum accounts and positions to Arc. Users will not need to close a\u2026"
   },
-  "ts": 1798110941
+  "ts": 1798111854
  },
  "site:variational:token": {
   "snap": [
@@ -1070,7 +1066,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1798110941
+  "ts": 1798111854
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
