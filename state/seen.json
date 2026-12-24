@@ -151,10 +151,6 @@
   "cash": 5529.814206,
   "ts": 1798118154
  },
- "log:bet:0x12d6cccfc7470a3f4bafc53599a4779cbf2cf2a8:0xeb52ebb2cab7ea7e27c4baa2a924566a8fe2cba8c69486b103f0fba4c2073e76:0": {
-  "cash": 1989.8888899999997,
-  "ts": 1797522332
- },
  "log:bet:0x17559efac103ac7f361be37ec0b93888d4c55aac:0x9e23b3f07afed0d32f3a0fe4efbb92701f90b4e75f9c4fe800883d1b7b993311:1": {
   "cash": 1027.673334,
   "ts": 1797953455
@@ -234,10 +230,6 @@
  "log:bet:0x3c593aeb73ebdadbc9ce76d4264a6a2af4011766:0x67f3f8d0a0ecdfc008c99650284a4674388a8c3029b0eb7ca0abd65dde8d996f:1": {
   "cash": 1112.783901,
   "ts": 1797916541
- },
- "log:bet:0x3f02a8b650d4b30449e83616f2165460209ca51c:0x50642b28be893e8752649e9ae6d687558fc5dcfeeecd10713cf59ef6ea0edce4:1": {
-  "cash": 1608.398899,
-  "ts": 1797522332
  },
  "log:bet:0x3f1239ea3d7afb6630713600487b1ce5e3268bbe:0xd5e34ba5a21008bf44b58f9de2f5a5ae151ebada9f2e5725f71c1fb9123a5242:0": {
   "cash": 1999.9999985378695,
@@ -603,10 +595,6 @@
   "cash": 4632.32516739995,
   "ts": 1797621339
  },
- "log:bet:0xa8c63f775ddbbe66b56614191747def3021444e8:0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c:0": {
-  "cash": 5742.619299130771,
-  "ts": 1797522332
- },
  "log:bet:0xa8caf30a6a9c6e670f5602827f4e435d1d4cd535:0xd5e34ba5a21008bf44b58f9de2f5a5ae151ebada9f2e5725f71c1fb9123a5242:0": {
   "cash": 2000.000001635248,
   "ts": 1797813056
@@ -860,9 +848,9 @@
   "ts": 1797630341
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.4205,
-  "ref": 0.4205,
-  "ts": 1798126258
+  "last": 0.4185,
+  "ref": 0.4185,
+  "ts": 1798127155
  },
  "report:hourly": {
   "ts": 1798124467
@@ -873,7 +861,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1798126258
+  "ts": 1798127155
  },
  "site:variational:app": {
   "snap": {
@@ -902,7 +890,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1798126258
+  "ts": 1798127155
  },
  "site:variational:index": {
   "snap": {
@@ -980,7 +968,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1798126258
+  "ts": 1798127155
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1022,7 +1010,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1798126258
+  "ts": 1798127155
  },
  "site:variational:telegram": {
   "snap": {
@@ -1047,7 +1035,7 @@
    "491": "The SOXL trading competition has come to an end. Thank you to all who participated! Winners can open a support ticket in Omni to claim their share of the $10k prize pool.",
    "492": "Some FAQs on yesterday\u2019s partnership announcement with Circle / Arc: 1. Will Omni be exclusive to Arc, or remain multi-chain? Omni will progress towards being exclusive on Arc in three phases. In the first phase, new accounts created on Omni will be created on Arc. In phase 2, existing users will be shown a one-click option to migrate their deposits and positions to Arc. Finally, phase 3 will focus on migrating all remaining Arbitrum accounts and positions to Arc. Users will not need to close a\u2026"
   },
-  "ts": 1798126258
+  "ts": 1798127155
  },
  "site:variational:token": {
   "snap": [
@@ -1062,7 +1050,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1798126258
+  "ts": 1798127155
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
