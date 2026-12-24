@@ -119,6 +119,14 @@
   "cash": 2800.0,
   "ts": 1798057875
  },
+ "bet:0xf45c7e03482858fd17397707fca3ae3ba855d865:0x18b1c135d0a40c5894da9412e77311827d9caf16cf4cd6591b247a34730af919:0": {
+  "cash": 4601.3992886717715,
+  "ts": 1798116345
+ },
+ "bet:0xf45c7e03482858fd17397707fca3ae3ba855d865:0x21ad31a46bfaa51650766eff6dc69c866959e32d965ffb116020e37694b6317d:0": {
+  "cash": 5000.0,
+  "ts": 1798116345
+ },
  "log:bet:0x01e849957ad1a2c775ccd67abe4ee1c89599221b:0x90ba5eeb935da5a2e7d16ee635ae441f95b5b62fd0db9336eb9f8a59645bf714:0": {
   "cash": 4248.3800014298595,
   "ts": 1797874256
@@ -811,6 +819,14 @@
   "cash": 2799.999998224687,
   "ts": 1798057875
  },
+ "log:bet:0xf45c7e03482858fd17397707fca3ae3ba855d865:0x18b1c135d0a40c5894da9412e77311827d9caf16cf4cd6591b247a34730af919:0": {
+  "cash": 4601.3992886717715,
+  "ts": 1798116345
+ },
+ "log:bet:0xf45c7e03482858fd17397707fca3ae3ba855d865:0x21ad31a46bfaa51650766eff6dc69c866959e32d965ffb116020e37694b6317d:0": {
+  "cash": 5000.0000001,
+  "ts": 1798116345
+ },
  "log:bet:0xf5198df69e13937a40d1c76d6f72d9aa067d906b:0xf8bfad34f437f48cf5c69c4daa12337b4572cd785504b6daf9c3ba2ee94d12ec:1": {
   "cash": 1244.444366,
   "ts": 1798095665
@@ -868,9 +884,9 @@
   "ts": 1797630341
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.4185,
-  "ref": 0.4185,
-  "ts": 1798115456
+  "last": 0.394,
+  "ref": 0.394,
+  "ts": 1798116345
  },
  "report:hourly": {
   "ts": 1798113666
@@ -881,7 +897,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1798115456
+  "ts": 1798116345
  },
  "site:variational:app": {
   "snap": {
@@ -910,7 +926,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1798115456
+  "ts": 1798116345
  },
  "site:variational:index": {
   "snap": {
@@ -988,7 +1004,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1798115456
+  "ts": 1798116345
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1030,7 +1046,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1798115456
+  "ts": 1798116345
  },
  "site:variational:telegram": {
   "snap": {
@@ -1055,7 +1071,7 @@
    "491": "The SOXL trading competition has come to an end. Thank you to all who participated! Winners can open a support ticket in Omni to claim their share of the $10k prize pool.",
    "492": "Some FAQs on yesterday\u2019s partnership announcement with Circle / Arc: 1. Will Omni be exclusive to Arc, or remain multi-chain? Omni will progress towards being exclusive on Arc in three phases. In the first phase, new accounts created on Omni will be created on Arc. In phase 2, existing users will be shown a one-click option to migrate their deposits and positions to Arc. Finally, phase 3 will focus on migrating all remaining Arbitrum accounts and positions to Arc. Users will not need to close a\u2026"
   },
-  "ts": 1798115456
+  "ts": 1798116345
  },
  "site:variational:token": {
   "snap": [
@@ -1070,7 +1086,7 @@
    "* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.",
    "We intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token."
   ],
-  "ts": 1798115456
+  "ts": 1798116345
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
