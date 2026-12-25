@@ -187,6 +187,10 @@
   "cash": 1100.0,
   "ts": 1798035342
  },
+ "log:bet:0x1bede7f78ec054d6a6e533e4c54641adbf316afa:0x21ad31a46bfaa51650766eff6dc69c866959e32d965ffb116020e37694b6317d:0": {
+  "cash": 1000.000000164,
+  "ts": 1798209939
+ },
  "log:bet:0x1bede7f78ec054d6a6e533e4c54641adbf316afa:0xf8446923a5100797caa47c0d0502d2403568d45ccddc995f2aa56a8611dcb024:0": {
   "cash": 1999.9999981272892,
   "ts": 1798205453
@@ -427,10 +431,6 @@
   "cash": 2294.5780000000004,
   "ts": 1797705938
  },
- "log:bet:0x7e5972bfc25819775ee5a9d4f191919375487b8b:0xd6696b1f8f76b02c28b1ad2288da9080cdb5f12a90fc6330cd1f4bd06a2ddd35:1": {
-  "cash": 1364.516837997844,
-  "ts": 1797604252
- },
  "log:bet:0x80a4552cdcde3b861b8adc146ab1fbd4711022cc:0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c:0": {
   "cash": 3563.6999982412,
   "ts": 1798007455
@@ -570,6 +570,10 @@
  "log:bet:0x96af1956922862a744a9fd89776244e5cb561b56:0xce610556ec78cfd7894f4169d91fe70e31c2fb49f927fffd7fe7d06530f88d56:0": {
   "cash": 3159.999999,
   "ts": 1797750062
+ },
+ "log:bet:0x980cdb85dc80bb6d8af5094d9998376ca6bf84c3:0xa203cc908da0d417590e01f89fb651a335650d6b797da76ac28726d5f8c7610b:0": {
+  "cash": 1166.3628995054773,
+  "ts": 1798209939
  },
  "log:bet:0x982a77e75498fa134607f598c861b8de9d0c6851:0x0163b4f6901cc31ff4e612b24e85ff349d000000000000000000000000000000:1": {
   "cash": 1064.2981980003601,
@@ -874,7 +878,7 @@
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
   "last": 0.0035,
   "ref": 0.0015,
-  "ts": 1798209051
+  "ts": 1798209939
  },
  "report:hourly": {
   "ts": 1798207267
@@ -885,7 +889,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1798209051
+  "ts": 1798209939
  },
  "site:variational:app": {
   "snap": {
@@ -914,7 +918,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1798209051
+  "ts": 1798209939
  },
  "site:variational:index": {
   "snap": {
@@ -992,7 +996,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1798209051
+  "ts": 1798209939
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1034,7 +1038,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1798209051
+  "ts": 1798209939
  },
  "site:variational:telegram": {
   "snap": {
@@ -1059,7 +1063,7 @@
    "493": "VAR will be distributed on Arc on January 20th, 2027. VAR will be the ecosystem token for all applications built on the Variational Protocol. Read more on X",
    "494": "For week 54 of the Omni points program, 150,000 points were distributed across 24,872 accounts."
   },
-  "ts": 1798209051
+  "ts": 1798209939
  },
  "site:variational:token": {
   "snap": [
@@ -1077,7 +1081,7 @@
    "The initial circulating float of the VAR token is expected to consist of the Genesis Distribution tokens delivered to eligible users at TGE, together with a small portion of Ecosystem tokens used for initial token liquidity.",
    "Read more on X.<br>"
   ],
-  "ts": 1798209051
+  "ts": 1798209939
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
