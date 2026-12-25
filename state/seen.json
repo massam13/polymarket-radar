@@ -299,10 +299,6 @@
   "cash": 1160.2035649499999,
   "ts": 1797618650
  },
- "log:bet:0x537967b45d7f5f0e4a310e5a0a737a4bbd8f7301:0x0264dd29fe87719f86390ef31c2346ca69008000000000000000000000000500:0": {
-  "cash": 1605.582499825416,
-  "ts": 1797573666
- },
  "log:bet:0x54eea9a7a53f42858f6b23c29899fe5e07f11795:0xf36edb44b661bacc57be95ed6a7062809e91a0aec6802f16aac62398dbbce69e:0": {
   "cash": 1196.0700000859986,
   "ts": 1797819341
@@ -872,9 +868,9 @@
   "ts": 1797630341
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.0015,
+  "last": 0.0025,
   "ref": 0.0015,
-  "ts": 1798177545
+  "ts": 1798178468
  },
  "report:hourly": {
   "ts": 1798149662
@@ -885,7 +881,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1798177545
+  "ts": 1798178468
  },
  "site:variational:app": {
   "snap": {
@@ -914,7 +910,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1798177545
+  "ts": 1798178468
  },
  "site:variational:index": {
   "snap": {
@@ -992,7 +988,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1798177545
+  "ts": 1798178468
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1034,7 +1030,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1798177545
+  "ts": 1798178468
  },
  "site:variational:telegram": {
   "snap": {
@@ -1059,7 +1055,7 @@
    "493": "VAR will be distributed on Arc on January 20th, 2027. VAR will be the ecosystem token for all applications built on the Variational Protocol. Read more on X",
    "494": "For week 54 of the Omni points program, 150,000 points were distributed across 24,872 accounts."
   },
-  "ts": 1798177545
+  "ts": 1798178468
  },
  "site:variational:token": {
   "snap": [
@@ -1077,7 +1073,7 @@
    "The initial circulating float of the VAR token is expected to consist of the Genesis Distribution tokens delivered to eligible users at TGE, together with a small portion of Ecosystem tokens used for initial token liquidity.",
    "Read more on X.<br>"
   ],
-  "ts": 1798177545
+  "ts": 1798178468
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
