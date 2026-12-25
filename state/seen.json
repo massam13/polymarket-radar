@@ -199,10 +199,6 @@
   "cash": 9850.0,
   "ts": 1797963340
  },
- "log:bet:0x24207017ddb84ea72779f98f27eca522d0a67ed8:0xa842be939d78bc260a5d4bfcad651d451dacea176edb11bec49497d42d3b3c48:0": {
-  "cash": 3308.6097,
-  "ts": 1797566473
- },
  "log:bet:0x277989790d4a8c782d7a4992e13c2dcaa031239a:0x01ce58c49042e8161f74bd8bf8ba4b60fb000000000000000000000000000000:1": {
   "cash": 1267.3151449640302,
   "ts": 1798118154
@@ -878,7 +874,7 @@
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
   "last": 0.0015,
   "ref": 0.0015,
-  "ts": 1798171259
+  "ts": 1798172142
  },
  "report:hourly": {
   "ts": 1798149662
@@ -889,7 +885,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1798171259
+  "ts": 1798172142
  },
  "site:variational:app": {
   "snap": {
@@ -918,7 +914,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1798171259
+  "ts": 1798172142
  },
  "site:variational:index": {
   "snap": {
@@ -996,7 +992,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1798171259
+  "ts": 1798172142
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1038,7 +1034,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1798171259
+  "ts": 1798172142
  },
  "site:variational:telegram": {
   "snap": {
@@ -1063,7 +1059,7 @@
    "493": "VAR will be distributed on Arc on January 20th, 2027. VAR will be the ecosystem token for all applications built on the Variational Protocol. Read more on X",
    "494": "For week 54 of the Omni points program, 150,000 points were distributed across 24,872 accounts."
   },
-  "ts": 1798171259
+  "ts": 1798172142
  },
  "site:variational:token": {
   "snap": [
@@ -1081,7 +1077,7 @@
    "The initial circulating float of the VAR token is expected to consist of the Genesis Distribution tokens delivered to eligible users at TGE, together with a small portion of Ecosystem tokens used for initial token liquidity.",
    "Read more on X.<br>"
   ],
-  "ts": 1798171259
+  "ts": 1798172142
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
