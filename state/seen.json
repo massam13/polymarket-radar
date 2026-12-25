@@ -876,9 +876,9 @@
   "ts": 1797630341
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.006999999999999999,
+  "last": 0.006,
   "ref": 0.0025,
-  "ts": 1798157738
+  "ts": 1798158676
  },
  "report:hourly": {
   "ts": 1798149662
@@ -889,7 +889,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1798157738
+  "ts": 1798158676
  },
  "site:variational:app": {
   "snap": {
@@ -918,7 +918,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1798157738
+  "ts": 1798158676
  },
  "site:variational:index": {
   "snap": {
@@ -996,7 +996,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1798157738
+  "ts": 1798158676
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1038,11 +1038,10 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1798157738
+  "ts": 1798158676
  },
  "site:variational:telegram": {
   "snap": {
-   "474": "Oklo Inc.`$OKLO` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/OKLO",
    "475": "STMicroelectronics`$STM` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/STM",
    "476": "For week 51 of the Omni points program, 150,000 points were distributed across 29,079 accounts.",
    "477": "Lam Research`$LRCX` perps are now live with zero fees and up to 20x leverage. Listing \u2260 endorsement. Always do your own research and trade with caution. https://omni.variational.io/perpetual/LRCX",
@@ -1061,9 +1060,10 @@
    "490": "For week 53 of the Omni points program, 150,000 points were distributed across 25,316 accounts.",
    "491": "The SOXL trading competition has come to an end. Thank you to all who participated! Winners can open a support ticket in Omni to claim their share of the $10k prize pool.",
    "492": "Some FAQs on yesterday\u2019s partnership announcement with Circle / Arc: 1. Will Omni be exclusive to Arc, or remain multi-chain? Omni will progress towards being exclusive on Arc in three phases. In the first phase, new accounts created on Omni will be created on Arc. In phase 2, existing users will be shown a one-click option to migrate their deposits and positions to Arc. Finally, phase 3 will focus on migrating all remaining Arbitrum accounts and positions to Arc. Users will not need to close a\u2026",
-   "493": "VAR will be distributed on Arc on January 20th, 2027. VAR will be the ecosystem token for all applications built on the Variational Protocol. Read more on X"
+   "493": "VAR will be distributed on Arc on January 20th, 2027. VAR will be the ecosystem token for all applications built on the Variational Protocol. Read more on X",
+   "494": "For week 54 of the Omni points program, 150,000 points were distributed across 24,872 accounts."
   },
-  "ts": 1798157738
+  "ts": 1798158676
  },
  "site:variational:token": {
   "snap": [
@@ -1081,7 +1081,7 @@
    "The initial circulating float of the VAR token is expected to consist of the Genesis Distribution tokens delivered to eligible users at TGE, together with a small portion of Ecosystem tokens used for initial token liquidity.",
    "Read more on X.<br>"
   ],
-  "ts": 1798157738
+  "ts": 1798158676
  },
  "watch:0x7470e20288184d0027b37545809c415816c89b5d": {
   "last": 1796247060,
