@@ -147,6 +147,10 @@
   "cash": 5000.0,
   "ts": 1798116345
  },
+ "bet:0xf8746455c58e45e9356a33331ded5d50df5196c0:0x80ebf0a88a44bf737d4047b3accd7108285c69b84257e5c684bdc4c715c81139:0": {
+  "cash": 10980.0,
+  "ts": 1798278339
+ },
  "log:bet:0x01e849957ad1a2c775ccd67abe4ee1c89599221b:0x90ba5eeb935da5a2e7d16ee635ae441f95b5b62fd0db9336eb9f8a59645bf714:0": {
   "cash": 4248.3800014298595,
   "ts": 1797874256
@@ -828,8 +832,8 @@
   "ts": 1798033540
  },
  "log:bet:0xf8746455c58e45e9356a33331ded5d50df5196c0:0x80ebf0a88a44bf737d4047b3accd7108285c69b84257e5c684bdc4c715c81139:0": {
-  "cash": 5490.0000001880535,
-  "ts": 1798277452
+  "cash": 10979.999999696909,
+  "ts": 1798278339
  },
  "log:bet:0xf8b9f7aa9586aaf86d2a71265d31c0a1677e5411:0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c:0": {
   "cash": 4600.0,
@@ -874,7 +878,7 @@
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
   "last": 0.0015,
   "ref": 0.0015,
-  "ts": 1798277452
+  "ts": 1798278339
  },
  "report:hourly": {
   "ts": 1798275662
@@ -885,7 +889,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1798277452
+  "ts": 1798278339
  },
  "site:variational:app": {
   "snap": {
@@ -914,7 +918,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1798277452
+  "ts": 1798278339
  },
  "site:variational:index": {
   "snap": {
@@ -992,7 +996,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1798277452
+  "ts": 1798278339
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1034,7 +1038,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1798277452
+  "ts": 1798278339
  },
  "site:variational:telegram": {
   "snap": {
@@ -1059,7 +1063,7 @@
    "493": "VAR will be distributed on Arc on January 20th, 2027. VAR will be the ecosystem token for all applications built on the Variational Protocol. Read more on X",
    "494": "For week 54 of the Omni points program, 150,000 points were distributed across 24,872 accounts."
   },
-  "ts": 1798277452
+  "ts": 1798278339
  },
  "site:variational:token": {
   "snap": [
@@ -1077,6 +1081,6 @@
    "The initial circulating float of the VAR token is expected to consist of the Genesis Distribution tokens delivered to eligible users at TGE, together with a small portion of Ecosystem tokens used for initial token liquidity.",
    "Read more on X.<br>"
   ],
-  "ts": 1798277452
+  "ts": 1798278339
  }
 }
