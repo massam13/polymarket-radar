@@ -435,6 +435,10 @@
   "cash": 1361.800000120748,
   "ts": 1798443052
  },
+ "log:bet:0x5cdc7f0ad3795d6b3ff6f71f0c6e43f1e6bcf34a:0x50642b28be893e8752649e9ae6d687558fc5dcfeeecd10713cf59ef6ea0edce4:1": {
+  "cash": 1979.1199993958041,
+  "ts": 1798479951
+ },
  "log:bet:0x5e0dcf92cefc41bce3494fc3d0b5c0f4ebb8dda7:0x80ebf0a88a44bf737d4047b3accd7108285c69b84257e5c684bdc4c715c81139:0": {
   "cash": 3799.870000094934,
   "ts": 1798443052
@@ -1066,7 +1070,7 @@
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
   "last": 0.0015,
   "ref": 0.0015,
-  "ts": 1798479058
+  "ts": 1798479951
  },
  "report:hourly": {
   "ts": 1798477269
@@ -1077,7 +1081,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1798479058
+  "ts": 1798479951
  },
  "site:variational:app": {
   "snap": {
@@ -1106,7 +1110,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1798479058
+  "ts": 1798479951
  },
  "site:variational:index": {
   "snap": {
@@ -1184,7 +1188,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1798479058
+  "ts": 1798479951
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1226,7 +1230,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1798479058
+  "ts": 1798479951
  },
  "site:variational:telegram": {
   "snap": {
@@ -1251,7 +1255,7 @@
    "494": "For week 54 of the Omni points program, 150,000 points were distributed across 24,872 accounts.",
    "495": "Welcome back to the Variational biweekly update! The metrics included in this update are from 12/25/26. Product \u2022 The most recent mainnet release was 0.43.2 \u25e6 Mobile/tablet design enhancements \u25e6 Improved error messaging: close all, min quantity tick \u25e6 Optimized market 24h price change display, including 24h change for swaps \u25e6 Various trading API improvements Community \u2022 Variational is entering a long-term strategic partnership with Circle, backed by a $300M commitment. Omni will become Arc\u2019s fl\u2026"
   },
-  "ts": 1798479058
+  "ts": 1798479951
  },
  "site:variational:token": {
   "snap": [
@@ -1269,6 +1273,6 @@
    "The initial circulating float of the VAR token is expected to consist of the Genesis Distribution tokens delivered to eligible users at TGE, together with a small portion of Ecosystem tokens used for initial token liquidity.",
    "Read more on X.<br>"
   ],
-  "ts": 1798479058
+  "ts": 1798479951
  }
 }
