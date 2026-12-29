@@ -91,10 +91,6 @@
   "cash": 3758.5,
   "ts": 1797922867
  },
- "bet:0x96537ec480e72827a00e930cdde44a6bd33855d0:0x019a749fd90e2b5e3426375f82ab63928f000000000000000000000000000000:0": {
-  "cash": 8395.48,
-  "ts": 1797921955
- },
  "bet:0x96537ec480e72827a00e930cdde44a6bd33855d0:0x01be81523f9a459746e3e09ecbdfdbf5c2000000000000000000000000000000:0": {
   "cash": 5375.02,
   "ts": 1797924674
@@ -527,10 +523,6 @@
   "cash": 1123.0000006511707,
   "ts": 1797969665
  },
- "log:bet:0x775502247367bb323592b4693726ee9c86a5bf66:0x90ba5eeb935da5a2e7d16ee635ae441f95b5b62fd0db9336eb9f8a59645bf714:0": {
-  "cash": 1423.2800000000002,
-  "ts": 1797921955
- },
  "log:bet:0x776f7fb93be970d678068e00674b54af0ff10478:0xf3b7f542408aee7b835daaaa3a5354d2ef7a6b591233d16f1876b8ef16499224:1": {
   "cash": 2464.86,
   "ts": 1798300867
@@ -668,16 +660,12 @@
   "ts": 1798009266
  },
  "log:bet:0x96537ec480e72827a00e930cdde44a6bd33855d0:0x01591dacf62e8adbab014f3cc5d36ef4ca000000000000000000000000000000:0": {
-  "cash": 1318.9400998095,
-  "ts": 1798338652
+  "cash": 2156.360484979667,
+  "ts": 1798527663
  },
  "log:bet:0x96537ec480e72827a00e930cdde44a6bd33855d0:0x017fe3c2760dfd8d50c218b950275a9d14000000000000000000000000000000:0": {
   "cash": 3758.5,
   "ts": 1797922867
- },
- "log:bet:0x96537ec480e72827a00e930cdde44a6bd33855d0:0x019a749fd90e2b5e3426375f82ab63928f000000000000000000000000000000:0": {
-  "cash": 8395.48360026653,
-  "ts": 1797921955
  },
  "log:bet:0x96537ec480e72827a00e930cdde44a6bd33855d0:0x01be81523f9a459746e3e09ecbdfdbf5c2000000000000000000000000000000:0": {
   "cash": 5375.016500000001,
@@ -1070,10 +1058,10 @@
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
   "last": 0.0015,
   "ref": 0.0015,
-  "ts": 1798526743
+  "ts": 1798527663
  },
  "report:hourly": {
-  "ts": 1798495269
+  "ts": 1798527663
  },
  "site:variational:api": {
   "snap": {
@@ -1081,7 +1069,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1798526743
+  "ts": 1798527663
  },
  "site:variational:app": {
   "snap": {
@@ -1110,7 +1098,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1798526743
+  "ts": 1798527663
  },
  "site:variational:index": {
   "snap": {
@@ -1188,7 +1176,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1798526743
+  "ts": 1798527663
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1230,7 +1218,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1798526743
+  "ts": 1798527663
  },
  "site:variational:telegram": {
   "snap": {
@@ -1255,7 +1243,7 @@
    "495": "Welcome back to the Variational biweekly update! The metrics included in this update are from 12/25/26. Product \u2022 The most recent mainnet release was 0.43.2 \u25e6 Mobile/tablet design enhancements \u25e6 Improved error messaging: close all, min quantity tick \u25e6 Optimized market 24h price change display, including 24h change for swaps \u25e6 Various trading API improvements Community \u2022 Variational is entering a long-term strategic partnership with Circle, backed by a $300M commitment. Omni will become Arc\u2019s fl\u2026",
    "496": "New accounts made on the Omni testnet are now created on Arc. Test USDC can be deposited from Arc testnet, Arbitrum Sepolia, and more. This phase of the migration will be rolled out to the Omni mainnet in the coming days. Existing Omni accounts will be unaffected in this phase. Create a new account on the Omni testnet to test for yourself: https://omni.testnet.variational.io"
   },
-  "ts": 1798526743
+  "ts": 1798527663
  },
  "site:variational:token": {
   "snap": [
@@ -1273,6 +1261,6 @@
    "The initial circulating float of the VAR token is expected to consist of the Genesis Distribution tokens delivered to eligible users at TGE, together with a small portion of Ecosystem tokens used for initial token liquidity.",
    "Read more on X.<br>"
   ],
-  "ts": 1798526743
+  "ts": 1798527663
  }
 }
