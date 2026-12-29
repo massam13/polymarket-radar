@@ -11,10 +11,6 @@
   "cash": 1493.84,
   "ts": 1798254939
  },
- "bet:0x22a06abd2d7a443d0e2d60142e78e3fcf154b6f5:0x018ac0a72a04707e8a9dd4867ea65d5e7a000000000000000000000000000000:1": {
-  "cash": 9850.0,
-  "ts": 1797963340
- },
  "bet:0x2783ffbaf3c8b7e2381937541fd8c2507c58b7f2:0xf36edb44b661bacc57be95ed6a7062809e91a0aec6802f16aac62398dbbce69e:0": {
   "cash": 15975.22,
   "ts": 1798323340
@@ -54,14 +50,6 @@
  "bet:0x69096a6dabb8ab59ee7ecf5ec16e09a93d3be6e6:0x656235664464bcadcc586acb871051dadb7c7343b7e805a5eccc02815e20d7df:0": {
   "cash": 1000.0,
   "ts": 1798452942
- },
- "bet:0x6feffbf89a8fab36913d8f329007d3f42bb80325:0x033aaadfa7ae7e1f8741b3f39f4419c74eb3c40e900d7071d2a49851c5822e58:1": {
-  "cash": 26016.03,
-  "ts": 1797962467
- },
- "bet:0x6feffbf89a8fab36913d8f329007d3f42bb80325:0x2babfad04bfc361eb85f62620b5cab6ffc8a0164e5a2b1ded9338d2ad156460f:1": {
-  "cash": 6607.12,
-  "ts": 1797962467
  },
  "bet:0x703194d3ba520d989b94b4f112a297914e863dc5:0x019ae48ed742833d2268a89a14ffb7b98a000000000000000000000000000000:1": {
   "cash": 1089.16,
@@ -250,10 +238,6 @@
  "log:bet:0x225b7c9aaf6108ded29b9fda9939aa671ef6422a:0x67f3f8d0a0ecdfc008c99650284a4674388a8c3029b0eb7ca0abd65dde8d996f:1": {
   "cash": 1764.942918215721,
   "ts": 1797966067
- },
- "log:bet:0x22a06abd2d7a443d0e2d60142e78e3fcf154b6f5:0x018ac0a72a04707e8a9dd4867ea65d5e7a000000000000000000000000000000:1": {
-  "cash": 9850.0,
-  "ts": 1797963340
  },
  "log:bet:0x24b9bb9e36183e2086169cb5a0e733762df959a6:0x3de0f3d7d7efb40cde68e814d40a0b232832083653c8e78260eb999baa967de0:0": {
   "cash": 12000.00000077063,
@@ -463,10 +447,6 @@
   "cash": 1000.000001068851,
   "ts": 1798452942
  },
- "log:bet:0x6bab41a0dc40d6dd4c1a915b8c01969479fd1292:0x2babfad04bfc361eb85f62620b5cab6ffc8a0164e5a2b1ded9338d2ad156460f:1": {
-  "cash": 19411.36999958,
-  "ts": 1797962467
- },
  "log:bet:0x6cae4cee8c86251e3d3883d3f835ba8897f33aa9:0x174ea87d011bfd0b230efc45e0b4d0756d38af91f0ffbab70013a582603c2be8:0": {
   "cash": 2179.0111110000003,
   "ts": 1798275662
@@ -482,14 +462,6 @@
  "log:bet:0x6f87226f46d8511fb169fdba58589e8184d9f277:0xe6d5e5da83874cd82c9b651a8a5d4fc541a800a295fb62e85124b4f5a04a4b7d:0": {
   "cash": 1600.0,
   "ts": 1797965141
- },
- "log:bet:0x6feffbf89a8fab36913d8f329007d3f42bb80325:0x033aaadfa7ae7e1f8741b3f39f4419c74eb3c40e900d7071d2a49851c5822e58:1": {
-  "cash": 26016.029,
-  "ts": 1797962467
- },
- "log:bet:0x6feffbf89a8fab36913d8f329007d3f42bb80325:0x2babfad04bfc361eb85f62620b5cab6ffc8a0164e5a2b1ded9338d2ad156460f:1": {
-  "cash": 6607.12,
-  "ts": 1797962467
  },
  "log:bet:0x703194d3ba520d989b94b4f112a297914e863dc5:0x019ae48ed742833d2268a89a14ffb7b98a000000000000000000000000000000:1": {
   "cash": 1089.163226,
@@ -1034,7 +1006,7 @@
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
   "last": 0.0005,
   "ref": 0.0005,
-  "ts": 1798567261
+  "ts": 1798568142
  },
  "report:hourly": {
   "ts": 1798567261
@@ -1045,7 +1017,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1798567261
+  "ts": 1798568142
  },
  "site:variational:app": {
   "snap": {
@@ -1074,7 +1046,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1798567261
+  "ts": 1798568142
  },
  "site:variational:index": {
   "snap": {
@@ -1152,7 +1124,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1798567261
+  "ts": 1798568142
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1194,7 +1166,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1798567261
+  "ts": 1798568142
  },
  "site:variational:telegram": {
   "snap": {
@@ -1219,7 +1191,7 @@
    "495": "Welcome back to the Variational biweekly update! The metrics included in this update are from 12/25/26. Product \u2022 The most recent mainnet release was 0.43.2 \u25e6 Mobile/tablet design enhancements \u25e6 Improved error messaging: close all, min quantity tick \u25e6 Optimized market 24h price change display, including 24h change for swaps \u25e6 Various trading API improvements Community \u2022 Variational is entering a long-term strategic partnership with Circle, backed by a $300M commitment. Omni will become Arc\u2019s fl\u2026",
    "496": "New accounts made on the Omni testnet are now created on Arc. Test USDC can be deposited from Arc testnet, Arbitrum Sepolia, and more. This phase of the migration will be rolled out to the Omni mainnet in the coming days. Existing Omni accounts will be unaffected in this phase. Create a new account on the Omni testnet to test for yourself: https://omni.testnet.variational.io"
   },
-  "ts": 1798567261
+  "ts": 1798568142
  },
  "site:variational:token": {
   "snap": [
@@ -1237,6 +1209,6 @@
    "The initial circulating float of the VAR token is expected to consist of the Genesis Distribution tokens delivered to eligible users at TGE, together with a small portion of Ecosystem tokens used for initial token liquidity.",
    "Read more on X.<br>"
   ],
-  "ts": 1798567261
+  "ts": 1798568142
  }
 }
