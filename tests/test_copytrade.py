@@ -79,6 +79,40 @@ class TestCopie(unittest.TestCase):
         self.assertAlmostEqual(pos["cost"], 2.0)
         self.assertEqual(self.st["books"]["live"]["open"], {})  # pas de réel sans trader
 
+    def test_compte_inactif_pas_relu_en_boucle(self):
+        """Son dernier ordre a plus de 24 h : signalé une fois, pas à chaque passage, même après une lecture ratée."""
+        a = act(NOW, 50, 0.48)
+        run(self.st, [a] + self.hist, now=NOW + 5)
+        n = len(self.st["log"])
+
+        def ko(w):
+            raise OSError("réseau")
+        for i in range(4):
+            t = NOW + 90000 + 5 * i
+            if i == 2:
+                ct.check(t, self.st, fetch=ko, get_market=lambda c: OPEN, get_book=lambda k: BOOK, leaders=ct.LEADERS)
+            else:
+                run(self.st, [a] + self.hist, now=t)
+        self.assertEqual(len(self.st["log"]), n)
+        self.assertNotIn("ordre trop ancien", self.st["stats"]["skips"])
+        run(self.st, [act(NOW + 90100, 50, 0.48, token="T2", cid="C2"), a] + self.hist, now=NOW + 90102)
+        self.assertIn(f"{P}|T2", self.st["books"]["sim"]["open"])  # il rejoue : copié normalement
+        run(self.st, [act(NOW + 90100, 50, 0.48, token="T2", cid="C2"), a] + self.hist, now=NOW + 90110)
+        self.assertEqual(len(self.st["fills"]), 1)  # le vieil ordre n'est plus relu : oublié
+
+    def test_journal_nettoye_une_seule_fois(self):
+        import json
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "s.json"
+            vieux = [f"30/12 11:13:{s} ignoré (ordre vu {s} s après) : X achète « Y » 9 $ à 58% · Z" for s in (48, 53, 58)]
+            p.write_text(json.dumps({"log": ["a"] + vieux + ["b"], "stats": {"skips": {"ordre trop ancien": 900, "prix hors 20–70¢": 800, "marché fermé": 2}}}))
+            st = ct.load_state(p)
+            self.assertEqual(st["log"], ["a", vieux[0], "b"])
+            self.assertEqual(st["stats"]["skips"], {"marché fermé": 2})
+            st["stats"]["skips"]["ordre trop ancien"] = 1
+            ct.save_state(st, p)
+            self.assertEqual(ct.load_state(p)["stats"]["skips"]["ordre trop ancien"], 1)
+
     def test_tes_propres_ordres(self):
         """Tes achats et ventes sont annoncés (👤), une fois chacun ; ceux du bot (1 $) ne le sont pas deux fois."""
         me = [act(NOW - 4000, 20, 0.4, token="OLD")]

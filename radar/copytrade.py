@@ -87,6 +87,17 @@ def load_state(path: Path | None = None) -> dict:
     st["stats"].setdefault("lags", [])           # [ts, compte, secondes entre son ordre et notre copie]
     st["stats"].setdefault("live_skips", {})     # réel seulement : plafond du jour, ordre refusé…
     st["stats"].setdefault("live_lags", [])
+    if not st.get("relus_nets"):  # une fois : efface les traces des vieux ordres réécrits en boucle (corrigé le 30/12/2026)
+        st["relus_nets"] = True
+        for k in ("ordre trop ancien", "prix hors 20–70¢", "mise trop petite"):  # compteurs gonflés par la boucle
+            st["stats"]["skips"].pop(k, None)
+        seen, log = set(), []
+        for x in st["log"]:
+            what = x.split(") : ", 1)[-1] if " ignoré (" in x else None  # même ordre, quelle que soit l'heure
+            if what is None or what not in seen:
+                log.append(x)
+            seen.add(what)
+        st["log"] = log
     return st
 
 
@@ -294,9 +305,11 @@ def check(now: int, st: dict, fetch=None, get_market=None, get_book=None, trader
     get_market, get_book = get_market or market_info, get_book or book
     msgs: list[str] = []
     leaders = current_leaders() if leaders is None else leaders
+    reread, failed = set(), False  # ordres encore dans la fenêtre relue ; un compte illisible à ce passage
     for (wallet, name), acts in zip(leaders.items(), fetch_all(fetch, leaders)):
         if isinstance(acts, Exception):
             print(f"::warning title=Copie KO::{name} : {type(acts).__name__}: {acts}"[:300], flush=True)
+            failed = True
             continue
         acts = [a for a in acts if str(a.get("type", "")).upper() == "TRADE"]
         last = st["last"].get(wallet)
@@ -305,6 +318,7 @@ def check(now: int, st: dict, fetch=None, get_market=None, get_book=None, trader
         for a in fresh:
             st["fills"][fill_id(a)] = pm._ts(a.get("timestamp"))
         st["last"][wallet] = max([pm._ts(a.get("timestamp")) for a in acts] + [last or 0, now if last is None else 0])
+        reread |= {fill_id(a) for a in acts if pm._ts(a.get("timestamp")) > st["last"][wallet] - LOOKBACK}
         if last is None:
             continue  # premier passage : on part de maintenant
         for mv in group(fresh):
@@ -316,7 +330,9 @@ def check(now: int, st: dict, fetch=None, get_market=None, get_book=None, trader
             except Exception as e:
                 note(st, now, f"{name} · {mv['title'][:50]} : erreur {type(e).__name__}: {e}"[:300])
     msgs += retry_sells(now, st, get_book, trader)
-    st["fills"] = {k: v for k, v in st["fills"].items() if v > now - 86400}
+    # On oublie un ordre après 24 h, sauf s'il est encore relu (compte inactif) : sinon il redeviendrait « nouveau » à chaque passage.
+    if not failed:
+        st["fills"] = {k: v for k, v in st["fills"].items() if v > now - 86400 or k in reread}
     return msgs
 
 
