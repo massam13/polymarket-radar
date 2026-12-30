@@ -703,10 +703,6 @@
   "cash": 2891.6302499999997,
   "ts": 1798486258
  },
- "log:bet:0xb89f5425341719d298dc2f5b9a92374f5fde1c44:0x94f240d042917cabd55f0bcbcac7d4d2accd4436773bf91596f76572cac643cb:0": {
-  "cash": 1218.386560101942,
-  "ts": 1798026340
- },
  "log:bet:0xb92c0b158b292077b25d600977c9eb143cd38b20:0x90ba5eeb935da5a2e7d16ee635ae441f95b5b62fd0db9336eb9f8a59645bf714:0": {
   "cash": 4818.330002909999,
   "ts": 1798281939
@@ -985,7 +981,7 @@
   "ts": 1798629343
  },
  "report:hourly": {
-  "ts": 1798628477
+  "ts": 1798632065
  },
  "site:variational:api": {
   "snap": {
