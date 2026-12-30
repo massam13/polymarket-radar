@@ -12,7 +12,6 @@ DEFAULT = {
     "0x77266604e63f5caf08d19caebae0c563ce064aee": "0x77266604",
 }
 WALLET = re.compile(r"0x[0-9a-f]{40}")
-MAX_FOLLOWED = 20  # monté de 15 à 20 le 20/12 à la demande de Tim
 
 
 def load(path: Path) -> dict[str, str]:
@@ -31,8 +30,6 @@ def change(path: Path, wallet: str, on: bool, name: str | None = None) -> tuple[
         return False, "adresse invalide"
     cur = load(path)
     if on:
-        if wallet not in cur and len(cur) >= MAX_FOLLOWED:
-            return False, f"déjà {MAX_FOLLOWED} comptes copiés : retires-en un d'abord"
         cur[wallet] = (name or cur.get(wallet) or wallet[:10])[:40]
     else:
         if wallet in cur and len(cur) == 1:

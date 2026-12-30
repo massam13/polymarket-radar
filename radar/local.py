@@ -56,7 +56,7 @@ def main() -> int:
     ap.add_argument("--test", action="store_true", help="envoie seulement un message de test sur Telegram")
     args = ap.parse_args()
     if args.test:
-        sent = notify.send("⚡ <b>Veille locale branchée</b> : doc Variational + cote, toutes les 30 s.", as_html=True)
+        sent = notify.send("⚡ <b>Veille locale branchée</b> : prête (aucun site ni marché suivi pour l'instant).", as_html=True)
         print("Envoyé sur : " + (", ".join(sent) or "rien (clé ou conversation absente du trousseau)"))
         return 0 if sent else 1
     return run(args.dry_run)

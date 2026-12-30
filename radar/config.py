@@ -27,7 +27,7 @@ TRAP_ALERT_NEW = _num("TRAP_ALERT_NEW", 0) > 0      # 1 : alerter aussi dès la 
 WATCH_ENABLED = _num("WATCH_ENABLED", 0) > 0  # alertes 👁 « Compte surveillé » coupées le 19/12 à la demande de Tim (1 pour relancer)
 
 # --- Veille de sites (radar/sitewatch.py) ---
-SITEWATCH_ENABLED = _num("SITEWATCH_ENABLED", 1) > 0  # doc et app Variational (ajouté le 07/12, coupé le 15/12, remis le 18/12)
+SITEWATCH_ENABLED = _num("SITEWATCH_ENABLED", 0) > 0  # doc et app Variational, coupé le 30/12 à la demande de Tim (1 pour relancer)
 
 # --- Paris suspects ---
 MIN_GROUP_CASH = _num("MIN_GROUP_CASH", 1000)      # mise cumulée minimale d'un compte sur une issue
@@ -87,6 +87,7 @@ EXCLUDED_TAGS = {
     "hockey", "crypto-prices", "up-or-down", "weather", "temperature", "mentions", "tweet-markets",
 }
 EXCLUDED_TITLE_PATTERNS = [
+    r"\bvariational\b",                     # plus rien sur Variational (Tim, 30/12)
     r"\bup or down\b",
     r"\bvs\.?\s",
     r"\bo/u\b",
