@@ -63,6 +63,10 @@
   "cash": 7292.95,
   "ts": 1798009266
  },
+ "bet:0xaee255d57363180ce19552d804f6950d93bcab79:0x3242b643a0452825cb80a26cf8b775a0fc4dc5b473a0923664f00fb88951ebc4:0": {
+  "cash": 2546.37,
+  "ts": 1798601475
+ },
  "bet:0xb624310b4ce6a83558a7e57a42ffcf39043025d1:0x90ba5eeb935da5a2e7d16ee635ae441f95b5b62fd0db9336eb9f8a59645bf714:0": {
   "cash": 5622.0,
   "ts": 1798204558
@@ -667,6 +671,10 @@
   "cash": 1529.9200000000003,
   "ts": 1798002944
  },
+ "log:bet:0xaee255d57363180ce19552d804f6950d93bcab79:0x3242b643a0452825cb80a26cf8b775a0fc4dc5b473a0923664f00fb88951ebc4:0": {
+  "cash": 2546.3680000000004,
+  "ts": 1798601475
+ },
  "log:bet:0xb5d19b53c973be1097119c9ddc48fcb18fff6e35:0x4c325469d9b516ef4e6b8f73a81a12607dec075e3c2fd454f91765aaeafc4760:0": {
   "cash": 1074.81717,
   "ts": 1798323340
@@ -990,7 +998,7 @@
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
   "last": 0.0015,
   "ref": 0.0005,
-  "ts": 1798600545
+  "ts": 1798601475
  },
  "report:hourly": {
   "ts": 1798581660
@@ -1001,7 +1009,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1798600545
+  "ts": 1798601475
  },
  "site:variational:app": {
   "snap": {
@@ -1030,7 +1038,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1798600545
+  "ts": 1798601475
  },
  "site:variational:index": {
   "snap": {
@@ -1108,7 +1116,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1798600545
+  "ts": 1798601475
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1150,7 +1158,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1798600545
+  "ts": 1798601475
  },
  "site:variational:telegram": {
   "snap": {
@@ -1175,7 +1183,7 @@
    "495": "Welcome back to the Variational biweekly update! The metrics included in this update are from 12/25/26. Product \u2022 The most recent mainnet release was 0.43.2 \u25e6 Mobile/tablet design enhancements \u25e6 Improved error messaging: close all, min quantity tick \u25e6 Optimized market 24h price change display, including 24h change for swaps \u25e6 Various trading API improvements Community \u2022 Variational is entering a long-term strategic partnership with Circle, backed by a $300M commitment. Omni will become Arc\u2019s fl\u2026",
    "496": "New accounts made on the Omni testnet are now created on Arc. Test USDC can be deposited from Arc testnet, Arbitrum Sepolia, and more. This phase of the migration will be rolled out to the Omni mainnet in the coming days. Existing Omni accounts will be unaffected in this phase. Create a new account on the Omni testnet to test for yourself: https://omni.testnet.variational.io"
   },
-  "ts": 1798600545
+  "ts": 1798601475
  },
  "site:variational:token": {
   "snap": [
@@ -1194,6 +1202,6 @@
    "100% of profits directed to the Omni treasury will be used to buy and burn VAR tokens.",
    "Read more on X."
   ],
-  "ts": 1798600545
+  "ts": 1798601475
  }
 }
