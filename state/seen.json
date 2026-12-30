@@ -303,6 +303,10 @@
   "cash": 1369.5436661230463,
   "ts": 1798342253
  },
+ "log:bet:0x3e1ae1659d7b9c05a1ea14c3ce6fa909170f9732:0xe6d5e5da83874cd82c9b651a8a5d4fc541a800a295fb62e85124b4f5a04a4b7d:0": {
+  "cash": 2873.696,
+  "ts": 1798610466
+ },
  "log:bet:0x3e7a5b2a424212cc461e0ffd5d883e1021c8d775:0x80ebf0a88a44bf737d4047b3accd7108285c69b84257e5c684bdc4c715c81139:0": {
   "cash": 1617.060000625029,
   "ts": 1798445763
@@ -992,9 +996,9 @@
   "ts": 1798442140
  },
  "price:will-variational-launch-a-token-by-december-31-2026-577-621": {
-  "last": 0.0015,
+  "last": 0.0005,
   "ref": 0.0005,
-  "ts": 1798609539
+  "ts": 1798610466
  },
  "report:hourly": {
   "ts": 1798581660
@@ -1005,7 +1009,7 @@
    "not yet available to any users": true,
    "soon be deprecated": true
   },
-  "ts": 1798609539
+  "ts": 1798610466
  },
  "site:variational:app": {
   "snap": {
@@ -1034,7 +1038,7 @@
    ],
    "schedule_end": "2027-01-06"
   },
-  "ts": 1798609539
+  "ts": 1798610466
  },
  "site:variational:index": {
   "snap": {
@@ -1112,7 +1116,7 @@
    "https://docs.variational.io/variational-protocol/overview.md": "Overview",
    "https://docs.variational.io/~gitbook/mcp": "MCP server"
   },
-  "ts": 1798609539
+  "ts": 1798610466
  },
  "site:variational:roadmap": {
   "snap": {
@@ -1154,7 +1158,7 @@
    "Quoting upgrade to tighten spreads": true,
    "Setting for TP/SL trigger prices to be based on quoted, mark, or index prices": true
   },
-  "ts": 1798609539
+  "ts": 1798610466
  },
  "site:variational:telegram": {
   "snap": {
@@ -1179,7 +1183,7 @@
    "495": "Welcome back to the Variational biweekly update! The metrics included in this update are from 12/25/26. Product \u2022 The most recent mainnet release was 0.43.2 \u25e6 Mobile/tablet design enhancements \u25e6 Improved error messaging: close all, min quantity tick \u25e6 Optimized market 24h price change display, including 24h change for swaps \u25e6 Various trading API improvements Community \u2022 Variational is entering a long-term strategic partnership with Circle, backed by a $300M commitment. Omni will become Arc\u2019s fl\u2026",
    "496": "New accounts made on the Omni testnet are now created on Arc. Test USDC can be deposited from Arc testnet, Arbitrum Sepolia, and more. This phase of the migration will be rolled out to the Omni mainnet in the coming days. Existing Omni accounts will be unaffected in this phase. Create a new account on the Omni testnet to test for yourself: https://omni.testnet.variational.io"
   },
-  "ts": 1798609539
+  "ts": 1798610466
  },
  "site:variational:token": {
   "snap": [
@@ -1198,6 +1202,6 @@
    "100% of profits directed to the Omni treasury will be used to buy and burn VAR tokens.",
    "Read more on X."
   ],
-  "ts": 1798609539
+  "ts": 1798610466
  }
 }
