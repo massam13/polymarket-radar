@@ -9,7 +9,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import chain, config, notify, pricewatch, report, sitewatch, traps, watch
+from . import chain, config, notify, pricewatch, rebuy, report, sitewatch, traps, watch
 from . import polymarket as pm
 from .scoring import (crashed, crowd_wallets, discounted, fmt_usd, group_buys, hedged, is_longshot, is_news_topic, price_context, is_same_day_market, market_move, move_drivers,
                       prelim_score, score_bet, score_parts, theme_burst, theme_clusters, theme_keys, too_early)
@@ -348,6 +348,15 @@ def run(lookback_min: int, dry_run: bool) -> int:
     for key, text in (watch.check(seen, now) if config.WATCH_ENABLED else []):
         alerts.append({"kind": "watch", "key": f"{key}:{now}", "text": text, "html": True})
 
+    # 3 a) « Il a remis » : comptes récents déjà repérés qui remettent sur la même issue
+    if config.REBUY_ENABLED:
+        try:
+            fired = {a["key"] for a in alerts if a["kind"] == "bet"}
+            for key, text in rebuy.check(seen, now, report.load_jsonl(CANDIDATES_FILE), fired):
+                alerts.append({"kind": "rebuy", "key": f"{key}:{now}", "text": text, "html": True})
+        except Exception as e:
+            print(f"::warning title=Remises KO::{type(e).__name__}: {e}"[:300])
+
     # 3 bis) Pièges de règlement : nouveaux marchés qui ne comptent que les faits postérieurs à leur création
     if config.TRAPS_ENABLED:
         for key, text in traps.check(seen, now):
@@ -367,7 +376,7 @@ def run(lookback_min: int, dry_run: bool) -> int:
         print("\n" + a["text"])
         channels = [] if dry_run else notify.send(a["text"], as_html=a.get("html", False))
         a["sent_to"], a["ts"] = channels, now
-        if a["kind"] not in ("watch", "site", "price"):  # leur état est déjà dans seen (clé sans l'horodatage)
+        if a["kind"] not in ("watch", "site", "price", "rebuy"):  # leur état est déjà dans seen (clé sans l'horodatage)
             seen[a["key"]] = {"ts": now, "cash": a.get("cash", 0)}
     if not dry_run:
         save_seen(seen, now)

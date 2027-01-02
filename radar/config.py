@@ -43,6 +43,16 @@ CONTEXT_MIN_SCORE = _num("CONTEXT_MIN_SCORE", 45)  # au-dessus, on regarde la co
 WATCH_MIN_CASH = _num("WATCH_MIN_CASH", 50)        # en dessous, on ignore (poussière, arrondis)
 
 # --- Rapport horaire (paris notés sous le seuil d'alerte, avec ce qui leur a manqué) ---
+# « Il a remis » : comptes récents déjà repérés qui remettent sur la même issue
+REBUY_ENABLED = _num("REBUY_ENABLED", 1) > 0
+REBUY_DAYS = _num("REBUY_DAYS", 30)              # durée du suivi après le repérage
+REBUY_MIN_SCORE = _num("REBUY_MIN_SCORE", 45)
+REBUY_MAX_AGE = _num("REBUY_MAX_AGE", 30)        # âge du compte (jours) quand il a été repéré
+REBUY_MAX_MARKETS = _num("REBUY_MAX_MARKETS", 5)
+REBUY_MIN_CASH = _num("REBUY_MIN_CASH", 500)     # $ remis depuis le dernier signalement
+REBUY_FACTOR = _num("REBUY_FACTOR", 2)           # …et total au moins doublé
+REBUY_MAX_SOLD = _num("REBUY_MAX_SOLD", 0.1)     # part revendue, ou misée sur l'issue opposée, tolérée
+REBUY_MAX_END = _num("REBUY_MAX_END", 45)        # le marché finit dans moins de … jours
 REPORT_EVERY_MIN = _num("REPORT_EVERY_MIN", 60)    # 0 pour couper le rapport
 REPORT_EMPTY = _num("REPORT_EMPTY", 0) > 0         # 1 pour envoyer aussi « rien à signaler » en journée
 REPORT_FIRST_HOUR = int(_num("REPORT_FIRST_HOUR", 8))   # heure de Paris : rapport de nuit à 8 h…
