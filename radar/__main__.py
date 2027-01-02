@@ -11,9 +11,10 @@ from pathlib import Path
 
 from . import chain, config, notify, pricewatch, report, sitewatch, traps, watch
 from . import polymarket as pm
-from .scoring import (crowd_wallets, fmt_usd, group_buys, hedged, is_longshot, is_news_topic, price_context, is_same_day_market, market_move, move_drivers,
-                      prelim_score, score_bet, score_parts, theme_burst, theme_clusters, theme_keys)
+from .scoring import (crashed, crowd_wallets, discounted, fmt_usd, group_buys, hedged, is_longshot, is_news_topic, price_context, is_same_day_market, market_move, move_drivers,
+                      prelim_score, score_bet, score_parts, theme_burst, theme_clusters, theme_keys, too_early)
 
+WAIT_MAX_H = 4  # au-delà, un pari en attente est abandonné
 STATE = Path(__file__).resolve().parent.parent / "state"
 SEEN_FILE, ALERTS_FILE, CANDIDATES_FILE = STATE / "seen.json", STATE / "alerts.jsonl", STATE / "candidates.jsonl"
 
@@ -65,6 +66,12 @@ def bet_message(g, score, why, market, now: int | None = None, context: dict | N
     if pc:
         lines.append(f"Cote de l'issue : {pc['ref']:.1%} 24 h avant → {pc['before']:.1%} juste avant le pari"
                      if pc.get("ref") is not None else f"Cote juste avant le pari : {pc['before']:.1%}")
+        if discounted(pc):
+            lines.append(f"⚠️ Favori bradé : payé {pc['paid']:.1%} alors qu'il cotait {pc['before']:.1%}, "
+                         f"revenu à {pc['after']:.1%} depuis")
+        elif crashed(pc):
+            lines.append(f"⚠️ Cote effondrée juste avant le pari : {pc['before']:.1%} → payé {pc['paid']:.1%}"
+                         + (f", {pc['after']:.1%} depuis" if pc.get("after") is not None else ""))
     crowd = (context or {}).get("crowd_new")
     if crowd is not None and not config.CROWD_PTS:
         lines.append(f"Autres comptes neufs (< {config.CROWD_NEW_DAYS:.0f} j) sur la même issue en 24 h : {crowd}")
@@ -140,6 +147,9 @@ def bet_context(g, market: dict | None, profiles: dict, now: int) -> dict:
         if token:
             hist = pm.price_history(token, g.first_ts - int((config.RUNUP_HOURS + 1) * 3600), g.first_ts + 60)
             ctx["price"] = price_context(hist, g.first_ts, paid=g.avg_price)
+            if crashed(ctx["price"]):  # la cote est-elle remontée depuis ? (favori bradé ou vraie nouvelle)
+                later = [p for t, p in pm.price_history(token, g.last_ts, now, 1) if t > g.last_ts]
+                ctx["price"]["after"] = later[-1] if later else None
     except Exception as e:
         print(f"::warning title=Cote KO::{type(e).__name__}: {e}"[:300])
     try:
@@ -157,10 +167,19 @@ def bet_context(g, market: dict | None, profiles: dict, now: int) -> dict:
     return ctx
 
 
+def waiting_lookback(seen: dict, now: int, lookback_min: int) -> int:
+    """Un pari mis en attente (favori bradé ?) doit rester dans la fenêtre relue, même si le scan suivant tarde :
+    GitHub espace parfois les scans de 2 h. Plafond : WAIT_MAX_H."""
+    firsts = [v.get("first_ts", now) for k, v in seen.items()
+              if k.startswith("wait:") and now - v.get("first_ts", 0) < WAIT_MAX_H * 3600]
+    return max([lookback_min] + [(now - f) // 60 + 2 for f in firsts])
+
+
 def run(lookback_min: int, dry_run: bool) -> int:
     now = int(time.time())
-    since = now - lookback_min * 60
     seen = load_seen()
+    lookback_min = waiting_lookback(seen, now, lookback_min)
+    since = now - lookback_min * 60
     alerts: list[dict] = []
     stats = {"trades": 0, "makers": 0, "groups": 0, "news_candidates": 0, "wallets_checked": 0, "markets_scanned": 0}
 
@@ -247,6 +266,11 @@ def run(lookback_min: int, dry_run: bool) -> int:
         ctx = None
         if score >= config.CONTEXT_MIN_SCORE:
             ctx = bet_context(g, market, profiles, now)
+            seen.pop("wait:" + g.key, None)
+            if too_early(ctx.get("price"), g.last_ts, now):
+                seen["wait:" + g.key] = {"ts": now, "first_ts": g.first_ts}
+                print(f"  ⏳  favori bradé ou vraie chute ? on attend le prochain scan : {g.title[:60]}")
+                continue
             score, why = score_bet(g, wallet, market, burst, ctx)
         parts = score_parts(g, wallet, market, burst, ctx)
         print(f"  {score:3d}  {fmt_usd(g.cash):>10}  @{g.avg_price:.3f}  {g.title[:70]}")
@@ -259,7 +283,7 @@ def run(lookback_min: int, dry_run: bool) -> int:
                                    "outcome": g.outcome, "wallet": g.wallet, "condition_id": g.condition_id,
                                    "event_slug": g.event_slug, "first_ts": g.first_ts, "last_ts": g.last_ts,
                                    "age_days": wallet.get("age_days"), "price_ref": pc.get("ref"),
-                                   "price_before": pc.get("before"), "crowd_new": (ctx or {}).get("crowd_new"),
+                                   "price_before": pc.get("before"), "price_after": pc.get("after"), "crowd_new": (ctx or {}).get("crowd_new"),
                                    "why": why, "name": g.pseudonym, "fills": g.fills, "busy": wallet.get("busy"), "since_days": wallet.get("since_days"),
                                    "markets_traded": wallet.get("markets_traded"), "context_checked": ctx is not None,
                                    "parts": [{k: p[k] for k in ("k", "pts", "max", "note")} for p in parts]})

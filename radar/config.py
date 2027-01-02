@@ -56,6 +56,8 @@ RUNUP_MILD = (0.03, 1.25, -7)      # +3 pts et x1,25 : -7
 STABLE_PTS = _num("STABLE_PTS", 5)  # cote stable avant le pari : +5
 # La cote est relevée toutes les heures : on compare aussi le dernier relevé au prix payé, pour voir une chute de la dernière heure
 CRASH = (0.05, 1.5)                # -5 pts et divisée par 1,5 : pas de bonus « cote stable »
+DISCOUNT_MIN_BEFORE = _num("DISCOUNT_MIN_BEFORE", 0.5)  # favori juste avant, payé une fraction puis remonté : bradé, pas improbable
+DISCOUNT_WAIT_MIN = _num("DISCOUNT_WAIT_MIN", 25)  # …et on lui laisse ce temps pour remonter avant d'alerter (fenêtre relue : 60 min)
 CRASH_COUNT = (0.10, 2.0)          # élection, dernières 24 h : -10 pts et divisée par 2 = le dépouillement va contre l'issue…
 CRASH_COUNT_PTS = _num("CRASH_COUNT_PTS", -40)  # …et le pari parie contre le comptage : -40
 # Hors élections, pas de malus : des initiés achètent aussi une issue qui vient de chuter avant l'échéance (grâce de Jim Biden)

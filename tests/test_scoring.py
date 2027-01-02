@@ -157,6 +157,38 @@ class TestSujets(unittest.TestCase):
         self.assertIn("effondrée juste avant", why)
         self.assertEqual(runup_points(price_context([(0, 0.095), (86400, 0.075)], 86400 + 60, paid=0.10))[0], 5)  # initié qui pousse la cote
 
+    def test_favori_brade(self):
+        # 02/01/27 : « No » Liban / accord de La Mecque à 92 %, payé 11,9 % dans un trou du carnet
+        from radar.__main__ import bet_message
+        from radar.scoring import BuyGroup, price_context, score_bet
+        g = BuyGroup("0xw", "0xc", "No", 1, "Will Lebanon join the Mecca Agreement by December 31, 2027?", "s", "", "",
+                     cash=11_540, shares=96_784, fills=3, first_ts=86400 + 60, last_ts=86400 + 180)
+        wallet = {"age_days": 0.3, "markets_traded": 1, "busy": False, "volume_by_market": {"0xc": 11_540}}
+        pc = price_context([(0, 0.92), (86400, 0.92)], g.first_ts, paid=g.avg_price)
+        def rate(after):
+            ctx = {"price": {**pc, "after": after}}
+            score, why = score_bet(g, wallet, None, None, ctx)
+            return score, " ".join(why), bet_message(g, score, why, {}, context=ctx, watchlist={})
+        from radar.scoring import too_early
+        t = g.last_ts
+        self.assertTrue(too_early({**pc, "after": 0.165}, t, t + 13 * 60))   # pas encore remonté : on attend
+        self.assertFalse(too_early({**pc, "after": 0.66}, t, t + 20 * 60))   # remonté : tranché
+        self.assertFalse(too_early({**pc, "after": 0.13}, t, t + 28 * 60))   # toujours bas : vraie chute, on alerte
+        self.assertFalse(too_early({**pc, "before": 0.12}, t, t + 60))       # issue déjà improbable : pas d'attente
+        from radar.__main__ import waiting_lookback
+        self.assertEqual(waiting_lookback({}, t, 60), 60)
+        attente = {"wait:bet:x": {"ts": t, "first_ts": t}, "bet:y": {"ts": t, "cash": 1}}
+        self.assertEqual(waiting_lookback(attente, t + 119 * 60, 60), 121)   # scan en retard de 2 h : on relit jusque-là
+        self.assertEqual(waiting_lookback(attente, t + 5 * 3600, 60), 60)    # trop vieux : abandonné
+        brade, chute, inconnu = rate(0.90), rate(0.13), rate(None)
+        self.assertNotIn("improbable", brade[1])
+        self.assertIn("Favori bradé", brade[2])
+        self.assertEqual(chute[0] - brade[0], 24)      # vraie nouvelle : la cote reste basse, la note ne change pas
+        self.assertIn("improbable", chute[1])
+        self.assertIn("Cote effondrée", chute[2])
+        self.assertEqual(inconnu[0], chute[0])
+        self.assertIn("Cote effondrée", inconnu[2])
+
     def test_election_premier_ministre(self):
         from radar.scoring import is_election
         self.assertTrue(is_election("Will Benjamin Netanyahu be the next Prime Minister of Israel?"))

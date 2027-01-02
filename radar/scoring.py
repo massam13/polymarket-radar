@@ -186,6 +186,30 @@ def price_context(history: list[tuple[int, float]], first_ts: int, hours: float 
     return {"before": before[-1], "ref": ref[-1] if ref else None, "hours": hours, "paid": paid}
 
 
+def crashed(pc: dict | None) -> bool:
+    """Prix payé très en dessous de la cote juste avant le pari."""
+    if not pc or pc.get("paid") is None:
+        return False
+    before, paid = pc["before"], pc["paid"]
+    return before - paid >= config.CRASH[0] and before / max(paid, 0.005) >= config.CRASH[1]
+
+
+def discounted(pc: dict | None) -> bool:
+    """Favori bradé : l'issue dominait juste avant, a été payée une fraction de sa cote, puis est remontée.
+    C'est un trou dans le carnet d'ordres, pas un pari sur une issue improbable. Si la cote n'est pas remontée
+    (ou qu'on ne le sait pas), une vraie nouvelle a pu la faire tomber : on ne touche à rien."""
+    if not crashed(pc) or pc["before"] < config.DISCOUNT_MIN_BEFORE or pc.get("after") is None:
+        return False
+    return pc["after"] >= (pc["before"] + pc["paid"]) / 2
+
+
+def too_early(pc: dict | None, last_ts: int, now: int) -> bool:
+    """Favori payé une fraction de sa cote et pas encore remonté : on attend le scan suivant pour trancher.
+    (02/01/27 : « No » Liban, 92 % → 11,9 %, encore à 16 % au bout de 13 min, 66 % au bout de 20.)"""
+    return (crashed(pc) and pc["before"] >= config.DISCOUNT_MIN_BEFORE and not discounted(pc)
+            and now - last_ts < config.DISCOUNT_WAIT_MIN * 60)
+
+
 def crash_points(ctx: dict | None, counting: bool = False) -> tuple[int | None, str | None]:
     """Chute entre le dernier relevé horaire et le prix payé : l'issue vient de s'effondrer.
     Pas de bonus « cote stable » ; malus seulement pendant un dépouillement (`counting`) : le pari va contre le comptage."""
@@ -285,7 +309,12 @@ def score_parts(g: BuyGroup, wallet: dict, market: dict | None, theme_cash: floa
         parts.append({"k": k, "pts": int(pts), "max": mx, "why": why if pts else None, "note": note})
 
     lp = _longshot_pts(g.avg_price)
-    add("cote", lp, 30, f"issue jugée improbable ({g.avg_price:.1%})", f"issue à {g.avg_price:.1%}")
+    pc = (context or {}).get("price")
+    if discounted(pc):
+        add("cote", 0, 30, None, f"favori bradé ({pc['before']:.1%} juste avant, payé {pc['paid']:.1%}, "
+                                 f"revenu à {pc['after']:.1%})")
+    else:
+        add("cote", lp, 30, f"issue jugée improbable ({g.avg_price:.1%})", f"issue à {g.avg_price:.1%}")
 
     cash = max(g.cash, theme_cash or 0)
     sp = _size_pts(cash)
